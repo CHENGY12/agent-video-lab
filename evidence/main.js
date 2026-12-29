@@ -47,6 +47,8 @@ function matView(){
  ${note('40 段视频的 80 个分数与同机原始实现逐项一致。重放仓库 7 个历史示例，最大概率差为 0.03125。'+link('../index.html#case-M0001','回看 M0001'))}`
 }
 function compView(){
+ const progress=d.judgeProgress?.R3.dynamic_attribute;
+ const paused=progress?`共享 GPU 显存不足，评审暂停。R3 动态属性共 ${progress.eligible} 题，已完成 ${progress.completed} 题，另有 ${progress.partial} 题已部分作答。复算包保存了 ${progress.checkpoint_turns} 条逐问记录和续跑脚本。未完成的分项不计均分。`:'当前尚无完整分项。';
  const keys=['spatial','motion','numeracy','consistent_attribute','dynamic_attribute','action','interaction'], names=['空间','运动绑定','计数','静态属性','动态属性','动作绑定','交互'];
  const cells=x=>keys.map(k=>fmt(x[k],4));
  const comparisons=d.compPairs.filter(x=>x.later==='R3'&&x.earlier==='R0').map(x=>row([names[keys.indexOf(x.dimension)]||x.dimension,x.n_pairs,x.higher,x.lower,x.ties,interval({delta:+x.delta,lo:+x.ci_lower,hi:+x.ci_upper},4)]));
@@ -54,8 +56,8 @@ function compView(){
  const refs=d.compRefs.map(x=>row([x.model.replace(' (4 rounds, Gemini-3-Pro)',' ×4'),...cells(x),link(x.url,x.source)]));
  return `<h3>T2V-CompBench · 每项 200 题</h3><p>${link('https://github.com/KaiyueSun98/T2V-CompBench/tree/dd5eff7b93af0550b9efa2bdabbb21b3b017ceda','项目评测代码')}按任务选择检测、分割、跟踪、深度模型或 LLaVA 34B。K1045 已改写，交互最多 199 条可比原题。每项只在相应任务完成后展示，分值范围 0–1。</p>
  ${table(['本地执行',...names],stages.map((t,i)=>row([t,...cells(d.comp[t])],i===3)))}
- ${note('渲染程序可以读取对象名称、数量及位置等标注。图标轮廓清晰、便于检测。R3 的 134 道平面空间题均分 0.9103，66 道前后深度题均分 0.4536。运动绑定同样分化，165 道单对象题为 0.6713，35 道双对象题为 0.4383。上游按目录顺序匹配遮罩，其中 15 道双对象题次序颠倒。按名称匹配后R3 从 0.6305 变为 0.6666，初版也从 0.6553 变为 0.6888，修改前后的方向没有改变。'+link('../index.html#case-K1201','回看 K1201'))}
- ${Object.values(d.judgeRows.R3).some(x=>x)?detail('LLaVA 34B 有效回答数和分母',table(['任务',...stages],keys.slice(3).map((k,i)=>row([names[i+3],...stages.map(t=>{const x=d.judgeRows[t][k];return x?x.valid+' / '+x.processed:'—'})])))):'<p>静态属性、动态属性、动作绑定和交互采用另一套 LLaVA 34B 评审。当前尚无完整分项。</p>'}
+ ${note('渲染程序可以读取对象名称、数量及位置等标注。图标轮廓清晰、便于检测。R3 的 134 道平面空间题均分 0.9103，66 道前后深度题均分 0.4536。运动绑定同样分化，165 道单对象题为 0.6713，35 道双对象题为 0.4383。上游按目录顺序匹配遮罩，其中 15 道双对象题次序颠倒。按名称匹配后，R3 从 0.6305 变为 0.6666，初版也从 0.6553 变为 0.6888，修改前后的方向没有改变。'+link('../index.html#case-K1201','回看 K1201'))}
+ ${Object.values(d.judgeRows.R3).some(x=>x)?detail('LLaVA 34B 有效回答数和分母',table(['任务',...stages],keys.slice(3).map((k,i)=>row([names[i+3],...stages.map(t=>{const x=d.judgeRows[t][k];return x?x.valid+' / '+x.processed:'—'})])))):`<p>静态属性、动态属性、动作绑定和交互使用 LLaVA 34B 评审。${paused}</p>`}
  <h4>修改前后 · 同题变化</h4>${table(['R3 − R0','题数','升','降','平','差值 · 95% CI'],comparisons)}
  <h4>外部结果 · 原论文与复测</h4><p>VQQA 改写提示词四轮，Agent 修改绘图程序三轮。表中保留同一模型在不同来源的报告，各研究的取样、生成提示和分辨率有差异。</p>
  ${table(['模型',...names,'来源'],refs.filter((_,i)=>highlight.includes(d.compRefs[i].model)))}
