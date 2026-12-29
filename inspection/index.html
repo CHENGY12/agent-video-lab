@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="screen.css">
 <script defer src="reviewLab.js"></script>
 <script defer src="metrics.js"></script>
+<script defer src="packages.js"></script>
+<script defer src="localMovies.js"></script>
 <script defer src="screen.js"></script>
 </head>
 <body>
@@ -24,7 +26,7 @@
 <section id="studio">
 <div class="eyeline">01　 /　 SCREENING ROOM</div>
 <h2>检查代理看到了什么？</h2>
-<div class="filters"><select aria-label="选择题库" id="suite"><option value="">全部题库</option></select><select id="status" aria-label="最终结果"><option value="">全部结果</option><option value="showcase">可播放全片</option><option value="direct">初稿通过</option><option value="repaired">修改后通过</option><option value="failed">改满仍未通过</option></select><select id="issue" aria-label="曾出现的问题"><option value="">全部问题</option></select><input id="query" type="search" placeholder="搜索编号或英文提示词" aria-label="搜索编号或题目"></div>
+<div class="filters"><select aria-label="选择题库" id="suite"><option value="">全部题库</option></select><select id="status" aria-label="最终结果"><option value="">全部结果</option><option value="showcase">可播放全片</option><option value="local">本地已载入</option><option value="direct">初稿通过</option><option value="repaired">修改后通过</option><option value="failed">改满仍未通过</option></select><select id="issue" aria-label="曾出现的问题"><option value="">全部问题</option></select><input id="query" type="search" placeholder="搜索编号或英文提示词" aria-label="搜索编号或题目"></div>
 <div class="row choose"><div id="nfound"></div><select id="case" aria-label="选择题目"></select><button aria-label="上一题" id="back">←</button><button aria-label="下一题" id="next">→</button></div>
 <div class="board">
 <div class="row"><strong class="code" id="code"></strong><small id="info"></small><b id="state"></b></div>
@@ -35,8 +37,10 @@
 <div class="row trace"><b id="takeTitle"></b><small id="hint"></small></div>
 <div id="edits"></div>
 <div class="notes"><div><div class="tag">制作记录</div><h3 id="tool"></h3><div id="intervention" lang="en"></div></div><div><div class="tag" id="verdict"></div><div id="feedback"></div></div></div>
+<div class="diagnostic" id="measured"></div><div id="second"></div>
 <div class="row actions"><button id="share">复制该题链接</button><a id="archiveLink" href="#archive">下载该题原片档案 ↓</a><a id="link05" href="../scale/">上轮同题 ↗</a></div>
 </div>
+<div class="packLoad"><button id="loadZip">载入本地原片 ZIP</button><input hidden id="zip" type="file" accept=".zip" multiple><small id="loaded" role="status">下载任一题库的原片包，直接载入即可同步播放该库每一版。只在本机读取，无需解压。</small></div>
 <div class="row shortcuts" id="pins"></div>
 <p class="faint" id="policy"></p>
 </section>

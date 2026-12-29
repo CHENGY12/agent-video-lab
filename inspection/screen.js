@@ -87,12 +87,12 @@ function chooseTake(i,change){
   $('feedback').append(n)
  }
  if(v.play){
-  for(const [k,pl]of players.entries()){
-   const target=path(v.id,k?i:0)
-   if(pl.getAttribute('src')!==target){pl.src=target;pl.load()}
-   pl.onloadedmetadata=()=>{if(idx===nonce)pl.currentTime=goal}
-  }
+  openMovies(players,[path(v.id,0),path(v.id,i)],()=>idx===nonce,()=>goal).catch(e=>set('loaded',e.message))
  }
+ const mm=S?.perMovie?.[v.id]?.[i]
+ set('measured',mm?'封存后独立计算　·　CLIP 文本匹配 '+fmt(mm/1e5,5):'')
+ const rr=S?.reviews?.[v.id]||[]
+ $('second').replaceChildren(...rr.map(t=>el('p',t)))
  if(change){
   const u=new URL(location.href);u.searchParams.set('id',v.id);u.searchParams.set('v',i);u.hash='studio'
   history.replaceState(null,'',u)
@@ -116,7 +116,7 @@ function show(v,change=true,request){
   img.src='strips/'+Math.floor(v.index/28)+'.webp'
  }
  set('takeTitle','审片记录 · '+v.h.length+' 版')
- set('hint',v.play?'左侧或上方为初稿，可逐版同步对照':'点击各版查看原始意见')
+ set('hint',v.play?(!last?'初稿直接通过，两侧为同一版本':'左侧或上方为初稿，可逐版同步对照'):'点击各版查看原始意见')
  $('edits').replaceChildren()
  v.h.forEach(([_,q],i)=>{
   const b=el('button',i||'初稿',q.length?'':'pass')
@@ -132,7 +132,7 @@ function show(v,change=true,request){
 }
 function filter(target,change=true,ver){
  const s=$('suite').value,m=$('status').value,z=$('issue').value,tk=$('query').value.trim().toLowerCase()
- items=list.filter(v=>(!s||v.s===s)&&(!m||(m==='showcase'?v.play:v.status===m))&&(!z||v.h.some(e=>e[1].some(n=>n[0]===+z)))&&(!tk||(v.id+' '+v.p).toLowerCase().includes(tk)))
+ items=list.filter(v=>(!s||v.s===s)&&(!m||(m==='showcase'?v.play:m==='local'?v.local:v.status===m))&&(!z||v.h.some(e=>e[1].some(n=>n[0]===+z)))&&(!tk||(v.id+' '+v.p).toLowerCase().includes(tk)))
  const block=document.createDocumentFragment()
  for(const v of items)block.append(new Option(v.id+'　'+v.p,v.id))
  if(!items.length)block.append(new Option('没有匹配的题目',''))
@@ -170,7 +170,7 @@ for(const k of roll){
  btn.onclick=()=>{vid.pause();for(const id of ['query','status','issue','suite'])$(id).value='';filter(byId[k]);$('studio').scrollIntoView()}
  btn.append(vid,name);$('roll').append(btn)
 }
-set('policy','可播放 '+R.featured.length+' 题的全部版本，包含按固定哈希抽取的不同退修类型、上轮案例和人工发现的漏检。其余题目提供首末版画面与逐版审片原文。制作记录描述所用的程序，具体改动因场景而异。')
+set('policy','网页自带 '+R.featured.length+' 题的全部版本，包含按固定哈希抽取的不同退修类型、上轮案例和额外发现的漏检。其余题目提供首末版画面与逐版审片原文。制作记录描述所用的程序，具体改动因场景而异。')
 filter(byId[query.get('id')]||byId[R.featured[0]],false,query.has('v')?+query.get('v'):undefined)
 sync()
 function curve(){
@@ -224,3 +224,27 @@ if(R.packs.length)table(['题库','范围','题数','版本总数','完整档案
  const a=el('a',fmt(p.bytes/1e6)+' MB ↓');a.href=url+p.file
  return [suites[p.suite],p.first+' – '+p.last,fmt(p.prompts),fmt(p.clips),a]
 }),$('packs'))
+
+$('loadZip').onclick=()=>$('zip').click()
+$('zip').onchange=async()=>{
+ const files=[...$('zip').files]
+ if(!files.length)return
+ $('loadZip').disabled=true
+ const errors=[],added=[]
+ for(const f of files){
+  set('loaded','正在校验 '+f.name)
+  try{
+   const meta=await checkPack(f)
+   for(const shot of list)if(shot.s===meta.suite){shot.play=true;shot.local=true}
+   added.push(meta.suite)
+  }catch(e){errors.push(e.message)}
+ }
+ if(added.length){
+  for(const id of ['query','issue','suite'])$(id).value=''
+  $('status').value='local'
+  filter(added.includes(chosen?.s)?chosen:list.find(x=>x.s===added[0]))
+ }
+ const loaded=list.filter(x=>x.local)
+ set('loaded','本地可播放 '+fmt(loaded.length)+' 题，'+fmt(localMovies.size)+' 段。点击修改轮次切换版本。'+errors.join(' '))
+ $('loadZip').disabled=false;$('zip').value=''
+}
