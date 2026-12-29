@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101213">
+<title>审片代理能让视频变好吗？ · Agent Video Lab 06</title>
+<meta name="description" content="给 4,550 条提示词逐一试拍，检查代理只看题面与当前视频。每次退修都留下画面证据，最多修改 10 次，失败片同样评测。">
+<link rel="stylesheet" href="screen.css">
+<script defer src="reviewLab.js"></script>
+<script defer src="metrics.js"></script>
+<script defer src="screen.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="../" class="logo">AGENT VIDEO LAB <b>06</b></a><nav><a href="#studio">逐题放映</a><a href="#budget">修改轮数</a><a href="#bench">同题评测</a><a href="#archive">原始数据</a></nav><a class="pill" href="report.pdf">读报告 ↗</a></div></header>
+<main class="wrap">
+<section class="intro">
+<div class="eyeline">STUDY 06　 /　 BLIND REVIEW</div>
+<div class="duo top"><h1>改到第 10 次，<br>还差在哪<span>？</span></h1>
+<div><p>让一个没看过评分规则的代理审片。它只看题目和这一版视频，发现问题就退回重拍。通过即停，改满十次仍没通过的也参加评测。</p><a class="cta" href="#studio">看初稿和退修记录　↓</a> <a href="../scale/">上轮实验 ↗</a></div></div>
+<div class="filmroll" id="roll" aria-label="点击样片查看审片记录"></div>
+<div class="counts" id="totals"></div>
+</section>
+<section id="studio">
+<div class="eyeline">01　 /　 SCREENING ROOM</div>
+<h2>检查代理看到了什么？</h2>
+<div class="filters"><select aria-label="选择题库" id="suite"><option value="">全部题库</option></select><select id="status" aria-label="最终结果"><option value="">全部结果</option><option value="showcase">可播放全片</option><option value="direct">初稿通过</option><option value="repaired">修改后通过</option><option value="failed">改满仍未通过</option></select><select id="issue" aria-label="曾出现的问题"><option value="">全部问题</option></select><input id="query" type="search" placeholder="搜索编号或英文提示词" aria-label="搜索编号或题目"></div>
+<div class="row choose"><div id="nfound"></div><select id="case" aria-label="选择题目"></select><button aria-label="上一题" id="back">←</button><button aria-label="下一题" id="next">→</button></div>
+<div class="board">
+<div class="row"><strong class="code" id="code"></strong><small id="info"></small><b id="state"></b></div>
+<div id="brief" lang="en"></div>
+<div id="screen"><div class="paired"><div><video muted playsinline id="orig" preload="metadata"></video><b>初稿</b></div><div><video muted playsinline id="current" preload="metadata"></video><b id="mark">末稿</b></div></div>
+<div class="row playback"><button id="toggle">播放</button><input type="range" id="seek" min="0" max="3.9167" value="0" step=".083333" aria-label="播放位置"><output id="time">0.00 s</output><button id="speed">1×</button></div></div>
+<div id="strips"><div class="row stripLabels"><b>初稿</b><b>末稿</b></div><canvas width="480" height="45" id="contact"></canvas><div class="faint">初稿与末稿各取首帧、中间帧和末帧。下方轮次切换审片记录。原片可从本题档案下载。</div></div>
+<div class="row trace"><b id="takeTitle"></b><small id="hint"></small></div>
+<div id="edits"></div>
+<div class="notes"><div><div class="tag">制作记录</div><h3 id="tool"></h3><div id="intervention" lang="en"></div></div><div><div class="tag" id="verdict"></div><div id="feedback"></div></div></div>
+<div class="row actions"><button id="share">复制该题链接</button><a id="archiveLink" href="#archive">下载该题原片档案 ↓</a><a id="link05" href="../scale/">上轮同题 ↗</a></div>
+</div>
+<div class="row shortcuts" id="pins"></div>
+<p class="faint" id="policy"></p>
+</section>
+<section id="budget">
+<div class="eyeline">02　 /　 STOPPING RULE</div>
+<h2>每多改一次，能多放行多少？</h2>
+<div class="duo"><p>初稿记为第 0 版。已经通过的片子不再重拍。预算曲线保留它们的最终版本，让每一个预算点都覆盖相同的题目。</p><select id="cohort" aria-label="选择统计分组"><option value="original">七套公开题 · 未改写</option><option value="all">全部题目</option><option value="adapted">改写题</option><option value="custom">自建压力测试</option></select></div>
+<div class="board">
+<div class="row chartTitle"><strong>累计放行率</strong><small id="base"></small></div>
+<div id="bars"></div><div id="detail"></div><div id="readout"></div></div>
+<h3>逐项检查</h3>
+<div class="faint">比较初稿与末稿收到的意见。同一段片子可以有多个问题。某项意见消失，也可能是其他问题挡住了判断。</div>
+<div id="issues"></div>
+</section>
+<section id="bench"><div class="eyeline">03　 /　 PAIRED RESULTS</div><h2>哪些问题修好了？</h2>
+<div id="metrics"></div></section>
+<section id="archive"><div class="eyeline">04　 /　 OPEN MATERIALS</div><h2>复查每一次决定</h2>
+<div class="duo"><p>每次提交都有新的随机编号。Qwen2.5-VL-3B 读取按时间排列的 8 帧，运动程序核查全部 48 帧。检查代理看不到题库、前几版视频、修改次数和分数。所有成片均由代码与图形工具生成，分辨率为 512 × 288，每秒 12 帧，时长 4 秒。</p><p>制作端使用程序化场景与部分题面标注，按退修标签、意见和问题时段选择预写的调整方案。部分方案使用此前的渲染帧或动画作为输入。审片代理可能误认物体、漏看短动作，也可能把材质风格当成主体错误。放行率只描述这套代理的判断。</p></div>
+<div class="row downloads"><a href="report.pdf">报告 PDF</a><a href="overleaf.zip">Overleaf 源码</a><a href="survival.csv">分轮统计</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/download/study-06/inspection.zip">逐题记录与检查代码</a><a href="unresolved.csv.gz">未通过原因</a><a href="README.md">检查细则</a><a href="TRIALS.md">开发样片记录</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/tag/study-06">完整数据与代码 ↗</a></div>
+<div id="packs"></div>
+<p class="faint">有 1 题发生角色命名冲突，另 8 题的重拍与此前画面重复。这 9 题启用了补救程序，未送审的重复画面不占修改次数。<a href="technical.json">查看异常记录</a>。视频归档包含每题的全部版本、原始审片记录与文件校验值。<a href="start.json">查看开拍前登记的代码版本</a> · <a href="seal.json">查看评分前封存清单</a></p>
+</section>
+<footer class="row"><a href="../">AGENT VIDEO LAB</a><span>06 / 盲审与重拍</span><a href="#top">返回顶部 ↑</a></footer>
+</main>
+</body></html>
