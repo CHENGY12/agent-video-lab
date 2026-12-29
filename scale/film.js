@@ -134,7 +134,7 @@ function background(i){
 $('bg0').onclick=()=>background(0);$('bg3').onclick=()=>background(3);
 const cond=['完整场景','中性背景','仅底图','编码解码后'];
 $('background').innerHTML=table(['摄影风格差','R0','R3','R3 − R0'],cond.map((c,i)=>[c,fmt(S.back[0][i]),fmt(S.back[1][i]),signed(S.back[1][i]-S.back[0][i],2)]))+'<p class="fine">表中只汇总七套公开原题各 32 道，共 224 道。R3 原帧与中性背景相差 10.22，编码再解码也改变了 7.03。风格分对画面处理很敏感。</p>';
-const intro={gen:'同一套 799 条文本作为检索候选，每段取八帧。R@1 为正确文本排第一的比例。公开模型使用存档视频重新打分，包含非公开架构的参照系统。这是本地检索实验。',mat:'使用作者发布的 VideoCon-Physics 语义与物理概率，均乘 100。四个扩散模型沿用公布的逐条结果。只保留与旧版数据对齐的 268 道共同题。',vp2:'语义和物理常识各自达到 4/5 记通过，联合要求两者同时通过。公开模型引用作者逐视频自动评审。579 道题使用相同 ID，各系统的生成参数、提示增强和片长可能不同。',comp:'每一列各有 200 道独立原题，分值 0 至 1。新版与旧版采用同一评测实现。其余行为论文中报告的整列结果，缺项留空。不同论文对同一模型的结果可能不同。'};
+const intro={gen:'同一套 799 条文本作为检索候选，每段取八帧。R@1 为正确文本排第一的比例。公开模型使用存档视频重新打分，包含非公开架构的参照系统。这是本地检索实验。',mat:'使用作者发布的 VideoCon-Physics 语义与物理概率，均乘 100。四个扩散模型沿用公布的逐条结果。只保留与旧版数据对齐的 268 道共同题。',vp2:'语义和物理常识各自达到 4/5 记通过，联合要求两者同时通过。公开模型引用作者逐视频自动评审。579 道题使用相同 ID，各系统的生成参数、提示增强和片长可能不同。',comp:'每一列各有 200 道独立原题，分值 0 至 1。新版与旧版采用同一评测实现。其余行为论文中报告的整列结果。R3 的运动绑定比初稿高 0.0764，和旧版差 −0.0194，配对区间跨过零。35 道双物体题中有 14 道的掩码目录顺序和标注相反。按名称对齐后为 0.6302，仅作敏感性检查。'};
 const tabnames={gen:'GenAI · 检索',mat:'VideoPhy',vp2:'VideoPhy-2',comp:'组合能力'};
 function panel(name){
  for(const el of $('tabs').children)el.classList.toggle('selected',el.dataset.key===name);
@@ -151,8 +151,8 @@ function panel(name){
 }
 for(const [id,name] of Object.entries(tabnames)){const a=document.createElement('button');a.textContent=name;a.dataset.key=id;a.onclick=()=>panel(id);$('tabs').append(a)}
 panel('vp2');
-$('ecRows').innerHTML=table(['EvalCrafter','画质','语义','运动','时序','总分'],X.axes.map(r=>[r[0].replace('Previous','旧版'),...r.slice(1).map(x=>fmt(x))]))+'<p class="fine">本地行按 623 条未改写的元数据题汇总，公开行按 EvalCrafter 当时榜单，名称后是年和月。17 项数据齐备才计算总分。窗口内可能需要左右滚动。</p>';
-$('phyRows').innerHTML=table(['PhyGenBench','旧版 R3','R0','R1','R2','R3','Kling'],X.phy.map((r,i)=>[i?'多帧':'单帧',...r.slice(1).map(x=>fmt(x,3))]))+'<p class="fine">每列 160 题，0 至 3 分。Kling 取自上游逐题记录。缺少可授权使用的整段视频权重，无法合成总分。</p>';
+$('ecRows').innerHTML=table(['EvalCrafter','画质','语义','运动','时序','总分'],X.axes.map(r=>[r[0].replace('Previous','旧版'),...r.slice(1).map(x=>fmt(x))]))+'<p class="fine">本地行按 623 条未改写的元数据题汇总，公开行按 EvalCrafter 当时榜单，名称后是年和月。17 项均已复算，第二次修改时总分最高。共用同一组参考图后，R3 总分较旧版高 13.18 分，单项 SD-Score 下降 0.0082。仅看 536 道文本逐字匹配题，R3 总分高 13.08 分。</p>';
+$('phyRows').innerHTML=table(['PhyGenBench','旧版 R3','R0','R1','R2','R3','Kling'],X.phy.map((r,i)=>[i?'多帧':'单帧',...r.slice(1).map(x=>fmt(x,3))]))+'<p class="fine">每列 160 题，0 至 3 分。单帧和多帧比初稿分别提高 0.238 和 0.194 分，两项仍低于旧版。Kling 取自上游逐题记录。缺少整段视频评估所需的受限权重，无法合成总分。</p>';
 
 const dest='https://github.com/CHENGY12/agent-video-lab/releases/download/study-05/';
 $('download').innerHTML=table(['题库','总题数','原题','原片','评测覆盖','下载'],Object.entries(suiteNames).map(([k,name])=>{const arc=R.archives[k];return [name,arc.prompts,k==='count'?'自建':R.groups[k].n,arc.clips,S.status[k],'<a href="'+dest+arc.file+'">'+Math.round(arc.bytes/1e6)+' MB ↓</a>']}));
