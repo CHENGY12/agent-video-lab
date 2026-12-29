@@ -50,14 +50,14 @@ function compView(){
  const keys=['spatial','motion','numeracy','consistent_attribute','dynamic_attribute','action','interaction'], names=['空间','运动绑定','计数','静态属性','动态属性','动作绑定','交互'];
  const cells=x=>keys.map(k=>fmt(x[k],4));
  const comparisons=d.compPairs.filter(x=>x.later==='R3'&&x.earlier==='R0').map(x=>row([names[keys.indexOf(x.dimension)]||x.dimension,x.n_pairs,x.higher,x.lower,x.ties,interval({delta:+x.delta,lo:+x.ci_lower,hi:+x.ci_upper},4)]));
- const highlight=['Kling-1.0','Gen-3','Wan2.2-A14B','Wan2.1-14B','HunyuanVideo','CogVideoX-5B','PixVerse-V3'];
- const refs=d.compRefs.map(x=>row([x.model,...cells(x),link(x.url,x.source)]));
+ const highlight=['Veo 3.1','Veo 3.1 + VQQA (4 rounds, Gemini-3-Pro)','Kling-1.0','Gen-3','Wan2.2-A14B','Wan2.1-14B','HunyuanVideo','CogVideoX-5B','PixVerse-V3'];
+ const refs=d.compRefs.map(x=>row([x.model.replace(' (4 rounds, Gemini-3-Pro)',' ×4'),...cells(x),link(x.url,x.source)]));
  return `<h3>T2V-CompBench · 每项 200 题</h3><p>${link('https://github.com/KaiyueSun98/T2V-CompBench/tree/dd5eff7b93af0550b9efa2bdabbb21b3b017ceda','项目评测代码')}按任务选择检测、分割、跟踪、深度模型或 LLaVA 34B。K1045 已改写，交互最多 199 条可比原题。每项只在相应任务完成后展示，分值范围 0–1。</p>
  ${table(['本地执行',...names],stages.map((t,i)=>row([t,...cells(d.comp[t])],i===3)))}
- ${note('渲染程序可以读取对象名称、数量及位置等标注。图标轮廓清晰、便于检测。R3 的 134 道平面空间题均分 0.9103，66 道前后深度题均分 0.4536。运动绑定同样分化，165 道单对象题为 0.6713，35 道双对象题为 0.4383。上游按目录顺序匹配遮罩，其中 15 道双对象题次序颠倒。按名称匹配后整体从 0.6305 变为 0.6666，只作敏感性检查。'+link('../index.html#case-K1201','回看 K1201'))}
+ ${note('渲染程序可以读取对象名称、数量及位置等标注。图标轮廓清晰、便于检测。R3 的 134 道平面空间题均分 0.9103，66 道前后深度题均分 0.4536。运动绑定同样分化，165 道单对象题为 0.6713，35 道双对象题为 0.4383。上游按目录顺序匹配遮罩，其中 15 道双对象题次序颠倒。按名称匹配后R3 从 0.6305 变为 0.6666，初版也从 0.6553 变为 0.6888，修改前后的方向没有改变。'+link('../index.html#case-K1201','回看 K1201'))}
  ${Object.values(d.judgeRows.R3).some(x=>x)?detail('LLaVA 34B 有效回答数和分母',table(['任务',...stages],keys.slice(3).map((k,i)=>row([names[i+3],...stages.map(t=>{const x=d.judgeRows[t][k];return x?x.valid+' / '+x.processed:'—'})])))):'<p>静态属性、动态属性、动作绑定和交互采用另一套 LLaVA 34B 评审。当前尚无完整分项。</p>'}
  <h4>修改前后 · 同题变化</h4>${table(['R3 − R0','题数','升','降','平','差值 · 95% CI'],comparisons)}
- <h4>外部结果 · 原论文与复测</h4><p>保留同一模型在不同来源的多次报告。取样数、生成提示、分辨率等并未统一。</p>
+ <h4>外部结果 · 原论文与复测</h4><p>VQQA 改写提示词四轮，Agent 修改绘图程序三轮。表中保留同一模型在不同来源的报告，各研究的取样、生成提示和分辨率有差异。</p>
  ${table(['模型',...names,'来源'],refs.filter((_,i)=>highlight.includes(d.compRefs[i].model)))}
  ${detail('展开所有公开记录',table(['模型',...names,'来源'],refs))}`
 }
@@ -65,7 +65,9 @@ function evView(){
  const labels={original:'未改写 623 题',matched:'与评分脚本逐字一致 536 题',all:'含改写共 700 题',adapted:'只看改写 77 题'};
  return `<h3>EvalCrafter · 四条评测轴</h3>
  <p>${link('https://github.com/evalcrafter/EvalCrafter/blob/1275bda05e74f295ad2585e3ebde8e95a81a15af/eval_from_metrics.py','原始回归公式')}将 17 个指标组合为四条轴。623 条沿用元数据原文，其中 87 条与评分脚本中的文件有字面差异。77 条角色与人物题经过改写。剩余 623 条中，唯一带身份标签的 E0089 只要求一位女士弹尤克里里，标签却指定了名人。该项距离每增加 0.1，文本对齐和总分就下降 11.34 分。因此合计只展示公式输出，不作榜单排名。</p>
- <select id="evScope" aria-label="统计口径">${Object.entries(labels).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><div id="evCurrent"></div>
+ <h4>R3 · 同一轮的三种统计口径</h4>
+ ${table(['口径','视觉','文本对齐','运动','时间','合计'],['original','matched','all'].map(k=>row([labels[k],...['quality','t2v_align','motion','temporal','total'].map(f=>fmt(d.ev[k].r3.axes[f]))],k==='original')))}
+ <h4>按口径查看四轮与分项</h4><select id="evScope" aria-label="统计口径">${Object.entries(labels).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><div id="evCurrent"></div>
  ${note('四轮的 50 道运动幅度题均被判为慢动作。22 道慢动作全对，28 道大幅运动全错。运动回归的三个输入权重均为负数，需要结合原始幅度读分。'+link('../index.html#case-E0000','回看 E0000'))}
  <h4>论文对照 · 按来源分列</h4>
  <p>MILD 表 2 提供四轴结果，未逐项列出样本量。SCMAPR 使用 700 题，未指明 Wan2.2 的子型号。VideoRepair 取完整套件的表 13。</p>
