@@ -1,0 +1,8 @@
+{
+  "comp": "https://github.com/KaiyueSun98/T2V-CompBench/tree/dd5eff7b93af0550b9efa2bdabbb21b3b017ceda/prompts",
+  "phy": "https://github.com/OpenGVLab/PhyGenBench/blob/f8642cb796f3bcb01f0b7c1b2ec53b75d357c739/PhyGenBench/prompts.json",
+  "mat": "https://huggingface.co/datasets/videophysics/videophy_test_public/blob/7841cc96c45b068eba84f42b95494530a8502b06/videophy_test_public.csv",
+  "tc": "https://github.com/weixi-feng/TC-Bench/blob/56008f57f213e9b701554f538948a828020b9621/t2v_prompts.json",
+  "ocr": "https://github.com/evalcrafter/EvalCrafter/blob/1275bda05e74f295ad2585e3ebde8e95a81a15af/metadata.json",
+  "vb": "https://github.com/Vchitect/VBench/tree/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490"
+}

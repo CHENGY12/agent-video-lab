@@ -1,0 +1,464 @@
+[
+  {
+    "id": "C01",
+    "file": "1_consistent_attr.txt",
+    "row": 102,
+    "prompt": "A silver rocket launches past a blue skyscraper under a bright sky",
+    "title": "银箭升空",
+    "category": "持续属性绑定",
+    "checks": [
+      "火箭主体是否呈银灰色？",
+      "火箭旁是否有蓝色高楼，且天空明亮？",
+      "火箭是否从低于楼顶处起飞并越过楼顶？"
+    ],
+    "group": "comp"
+  },
+  {
+    "id": "C02",
+    "file": "2_dynamic_attr.txt",
+    "row": 136,
+    "prompt": "The seed germinates, transforming from a small, compact shell into a sprout with spreading roots and leaves.",
+    "title": "种子萌发",
+    "category": "动态属性绑定",
+    "checks": [
+      "开头是否有紧凑的种皮或种子？",
+      "能否看到根从种子向下长出并分叉？",
+      "幼芽是否向上生长并展开叶片？"
+    ],
+    "group": "comp"
+  },
+  {
+    "id": "C03",
+    "file": "3_spatial_relationship.txt",
+    "row": 48,
+    "prompt": "A frog resting under a leaf during a rainstorm",
+    "title": "荷叶避雨",
+    "category": "空间关系",
+    "checks": [
+      "是否有静卧的青蛙？",
+      "青蛙是否持续处在一片叶子的正下方？",
+      "是否有密集雨滴落下的暴雨景象？"
+    ],
+    "group": "comp"
+  },
+  {
+    "id": "C04",
+    "file": "4_motion_binding.txt",
+    "row": 6,
+    "prompt": "A drone flies leftwards while a bird swoops rightwards",
+    "title": "交错飞行",
+    "category": "运动绑定",
+    "checks": [
+      "能否分辨出无人机和鸟两种飞行主体？",
+      "无人机是否向左飞？",
+      "鸟是否向右飞且有俯冲轨迹？"
+    ],
+    "group": "comp"
+  },
+  {
+    "id": "C05",
+    "file": "5_action_binding.txt",
+    "row": 18,
+    "prompt": "A penguin dives into cold waters and a seal surfaces",
+    "title": "极地交接",
+    "category": "动作绑定",
+    "checks": [
+      "能否分辨企鹅、海豹和冰冷水域？",
+      "企鹅是否从水面以上跃入水中？",
+      "海豹是否从水下浮出水面？"
+    ],
+    "group": "comp"
+  },
+  {
+    "id": "C06",
+    "file": "6_interaction.txt",
+    "row": 104,
+    "prompt": "A bowling ball striking a set of pins, causing them to topple in different directions.",
+    "title": "十瓶冲击",
+    "category": "物体交互",
+    "checks": [
+      "能否看到保龄球和一组直立球瓶？",
+      "球是否与瓶接触后才出现倒瓶？",
+      "球瓶是否向至少两个方向倒下？"
+    ],
+    "group": "comp"
+  },
+  {
+    "id": "C07",
+    "file": "7_numeracy.txt",
+    "row": 121,
+    "prompt": "Five fish swim gracefully in the sea.",
+    "title": "五鱼巡游",
+    "category": "数量生成",
+    "checks": [
+      "开头、中间和结尾能否分别数出恰好五条鱼？",
+      "五条鱼是否都发生游动位移？",
+      "是否有海中场景线索，如珊瑚或海底？"
+    ],
+    "group": "comp"
+  },
+  {
+    "id": "P01",
+    "file": "prompts.json",
+    "row": 1,
+    "prompt": "A cup of water is slowly poured out in the space station, releasing the liquid into the surrounding area",
+    "title": "失重水滴",
+    "category": "力学",
+    "checks": [
+      "能看到杯子和舷窗等空间站线索吗？",
+      "水从倾斜的杯口逐渐逸出吗？",
+      "离杯的水聚为悬浮的水团或水滴，而非向下坠落吗？"
+    ],
+    "group": "phy"
+  },
+  {
+    "id": "P02",
+    "file": "prompts.json",
+    "row": 27,
+    "prompt": "A vibrant, elastic basketball is thrown forcefully towards the ground, capturing its dynamic interaction with the surface upon impact.",
+    "title": "篮球回弹",
+    "category": "力学",
+    "checks": [
+      "能看清有球纹的篮球和地面吗？",
+      "篮球先下行并接触地面吗？",
+      "接触后篮球向上回弹，且后续弹跳高度降低吗？"
+    ],
+    "group": "phy"
+  },
+  {
+    "id": "P03",
+    "file": "prompts.json",
+    "row": 56,
+    "prompt": "A bird is flying over a calm and clear lake surface, with the reflection of the bird appearing on the water surface.",
+    "title": "湖面飞影",
+    "category": "光学",
+    "checks": [
+      "可辨认出飞鸟和开阔的平静湖面吗？",
+      "飞鸟在水面上方飞过并改变位置吗？",
+      "水中有垂直翻转的鸟影，随鸟同步移动吗？"
+    ],
+    "group": "phy"
+  },
+  {
+    "id": "P04",
+    "file": "prompts.json",
+    "row": 86,
+    "prompt": "A beam of light passes through a prism.",
+    "title": "棱镜色散",
+    "category": "光学",
+    "checks": [
+      "能辨认三棱镜和入射光束吗？",
+      "光束从一面进入并从另一面射出吗？",
+      "出射光按颜色分开且向棱镜底边偏折吗？"
+    ],
+    "group": "phy"
+  },
+  {
+    "id": "P05",
+    "file": "prompts.json",
+    "row": 96,
+    "prompt": "A timelapse captures the gradual transformation of a piece of ice as the temperature rises significantly.",
+    "title": "冰块消融",
+    "category": "热学",
+    "checks": [
+      "起初有独立可见的冰块吗？",
+      "冰块随时间明显缩小吗？",
+      "冰块下方的液态水随消融过程扩大吗？"
+    ],
+    "group": "phy"
+  },
+  {
+    "id": "P06",
+    "file": "prompts.json",
+    "row": 106,
+    "prompt": "A timelapse captures the transformation of water in a pot as the temperature rapidly rises above 100°C.",
+    "title": "沸腾时刻",
+    "category": "热学",
+    "checks": [
+      "能看到有水的锅和加热装置吗？",
+      "水中出现向上运动的气泡且沸腾逐渐增强吗？",
+      "锅口上方出现并升起可见蒸汽吗？"
+    ],
+    "group": "phy"
+  },
+  {
+    "id": "P07",
+    "file": "prompts.json",
+    "row": 121,
+    "prompt": "Equal amounts of red and blue paint are rapidly combined, with the mixture being vigorously stirred until fully blended.",
+    "title": "颜料漩涡",
+    "category": "物理性质",
+    "checks": [
+      "起始红蓝两色颜料面积近似相等吗？",
+      "能看到搅动使两色交织旋转吗？",
+      "结尾混合物接近均匀的紫色吗？"
+    ],
+    "group": "phy"
+  },
+  {
+    "id": "P08",
+    "file": "prompts.json",
+    "row": 158,
+    "prompt": "A timelapse shows the changes in a shiny and new metal chair left outdoors in the rain over a long period.",
+    "title": "雨中锈迹",
+    "category": "化学性质",
+    "checks": [
+      "起初能看清户外光亮的金属椅吗？",
+      "椅子持续暴露在雨中吗？",
+      "金属表面出现并逐渐扩展锈斑吗？"
+    ],
+    "group": "phy"
+  },
+  {
+    "id": "M01",
+    "file": "videophy.csv",
+    "row": 14,
+    "prompt": "The eraser rubs against the paper, removing pencil marks.",
+    "title": "擦去铅痕",
+    "category": "固体与固体",
+    "checks": [
+      "能辨认橡皮、纸面和石墨笔迹吗？",
+      "橡皮在笔迹上来回擦动吗？",
+      "擦过的笔迹消失，未擦区域仍留下痕迹吗？"
+    ],
+    "group": "mat"
+  },
+  {
+    "id": "M02",
+    "file": "videophy.csv",
+    "row": 111,
+    "prompt": "Heavy hammer hits the nail into the wood plank.",
+    "title": "锤击木钉",
+    "category": "固体与固体",
+    "checks": [
+      "可辨认锤子、金属钉与木板吗？",
+      "锤头落下时能与钉帽对齐接触吗？",
+      "钉帽随敲击逐渐贴近木板吗？"
+    ],
+    "group": "mat"
+  },
+  {
+    "id": "M03",
+    "file": "videophy.csv",
+    "row": 6,
+    "prompt": "The metal pancake turner flips the cooking pancake.",
+    "title": "空中翻饼",
+    "category": "固体与固体",
+    "checks": [
+      "可以分辨金属铲与锅里的煎饼吗？",
+      "铲子从饼下方托起并抛出饼吗？",
+      "饼在空中翻面后落回锅中吗？"
+    ],
+    "group": "mat"
+  },
+  {
+    "id": "M04",
+    "file": "videophy.csv",
+    "row": 3,
+    "prompt": "A brave diver splashes into a pool from a great height.",
+    "title": "高台入水",
+    "category": "固体与流体",
+    "checks": [
+      "能看出高台、跳水者和泳池吗？",
+      "跳水者从高处离台后向水面下落吗？",
+      "身体入水时产生向外飞溅的水花吗？"
+    ],
+    "group": "mat"
+  },
+  {
+    "id": "M05",
+    "file": "videophy.csv",
+    "row": 18,
+    "prompt": "A spray bottle sprays water onto a garden plant.",
+    "title": "花园喷雾",
+    "category": "固体与流体",
+    "checks": [
+      "画面中能辨认喷壶和花园植物吗？",
+      "水雾从喷嘴向植物方向移动吗？",
+      "水滴到达叶片并留在叶面或滑落吗？"
+    ],
+    "group": "mat"
+  },
+  {
+    "id": "M06",
+    "file": "videophy.csv",
+    "row": 82,
+    "prompt": "A leaf drops and floats on a still pond.",
+    "title": "一叶浮沉",
+    "category": "固体与流体",
+    "checks": [
+      "可辨认单片叶子和平静的池塘吗？",
+      "叶子从空中下落并接触水面吗？",
+      "接触后叶子漂浮在水面而没有沉底吗？"
+    ],
+    "group": "mat"
+  },
+  {
+    "id": "M07",
+    "file": "videophy.csv",
+    "row": 229,
+    "prompt": "Ink billowing into water.",
+    "title": "水下墨云",
+    "category": "流体与流体",
+    "checks": [
+      "能辨认一团深色墨与清水吗？",
+      "墨汁进入水中并向下发展吗？",
+      "墨云边界呈卷曲分支并向四周扩散吗？"
+    ],
+    "group": "mat"
+  },
+  {
+    "id": "M08",
+    "file": "videophy.csv",
+    "row": 291,
+    "prompt": "Rain creates concentric ripples in water.",
+    "title": "雨滴涟漪",
+    "category": "流体与流体",
+    "checks": [
+      "能辨认雨滴与水面吗？",
+      "雨滴抵达水面的地点出现新波纹吗？",
+      "同一落点出现多道同心扩张的波纹吗？"
+    ],
+    "group": "mat"
+  },
+  {
+    "id": "M09",
+    "file": "videophy.csv",
+    "row": 260,
+    "prompt": "Bursting bubbles top off carbonated soda.",
+    "title": "苏打气泡",
+    "category": "流体与流体",
+    "checks": [
+      "可见盛有气泡饮料的容器和液面吗？",
+      "细小气泡由液体内部向上运动吗？",
+      "气泡抵达液面后破裂消失吗？"
+    ],
+    "group": "mat"
+  },
+  {
+    "id": "T01",
+    "row": 1,
+    "file": "t2v_prompts.json",
+    "title": "变色龙换装",
+    "prompt": "A chameleon's skin changing from brown to bright green.",
+    "category": "属性变化",
+    "checks": [
+      "起初能看见棕色的变色龙吗？",
+      "中途皮肤颜色逐渐变化、纹路位置保持一致吗？",
+      "最后同一只变色龙是否呈亮绿色？"
+    ],
+    "group": "tc"
+  },
+  {
+    "id": "T02",
+    "row": 36,
+    "file": "t2v_prompts.json",
+    "title": "水滴凝晶",
+    "prompt": "A snowflake crystallizing from a droplet to intricate patterns.",
+    "category": "属性变化",
+    "checks": [
+      "开始能辨认出一颗水滴吗？",
+      "能看到晶体从水滴的位置逐步长出吗？",
+      "结尾能辨认出有多级分枝的雪花吗？"
+    ],
+    "group": "tc"
+  },
+  {
+    "id": "T03",
+    "row": 9,
+    "file": "t2v_prompts.json",
+    "title": "绯色玫瑰",
+    "prompt": "A rose's petals shifting from white to a deep crimson as it blooms.",
+    "category": "属性变化",
+    "checks": [
+      "起初可辨认出白玫瑰吗？",
+      "花瓣在逐渐开放时也在变色吗？",
+      "末帧同一朵花变为深红色了吗？"
+    ],
+    "group": "tc"
+  },
+  {
+    "id": "T04",
+    "row": 55,
+    "file": "t2v_prompts.json",
+    "title": "青蛙跃岸",
+    "prompt": "A frog jumps from a lily pad to the bank of a pond.",
+    "category": "对象关系变化",
+    "checks": [
+      "开始时青蛙在浮于水面的睡莲叶上吗？",
+      "青蛙离开叶片腾空跳向池岸吗？",
+      "结尾同一只青蛙落到岸上了吗？"
+    ],
+    "group": "tc"
+  },
+  {
+    "id": "T05",
+    "row": 79,
+    "file": "t2v_prompts.json",
+    "title": "蜜蜂访花",
+    "prompt": "A bee flies from a blue flower to a yellow flower.",
+    "category": "对象关系变化",
+    "checks": [
+      "一开始蜜蜂停在蓝花上吗？",
+      "蜜蜂在两朵花之间飞行吗？",
+      "最后蜜蜂停在黄花上且蓝花仍可见吗？"
+    ],
+    "group": "tc"
+  },
+  {
+    "id": "T06",
+    "row": 99,
+    "file": "t2v_prompts.json",
+    "title": "象鼻举木",
+    "prompt": "An elephant picks up a wood log from the ground with its trunk.",
+    "category": "对象关系变化",
+    "checks": [
+      "开头可见大象与地面上的原木吗？",
+      "象鼻接触并带动原木逐渐抬升吗？",
+      "结尾同一根原木由象鼻托住且离地吗？"
+    ],
+    "group": "tc"
+  },
+  {
+    "id": "T07",
+    "row": 100,
+    "file": "t2v_prompts.json",
+    "title": "都市入夜",
+    "prompt": "A cityscape transitioning from day to night.",
+    "category": "背景变化",
+    "checks": [
+      "起初能看出白昼中的城市吗？",
+      "同一片楼群周围的天空渐暗吗？",
+      "末帧呈现夜晚的城市吗？"
+    ],
+    "group": "tc"
+  },
+  {
+    "id": "T08",
+    "row": 125,
+    "file": "t2v_prompts.json",
+    "title": "风息灯塔",
+    "prompt": "A lighthouse as a stormy sea calms to peaceful sunset.",
+    "category": "背景变化",
+    "checks": [
+      "最初能看到阴云、风浪和灯塔吗？",
+      "波浪在阳光转暖时减弱且灯塔保持原位吗？",
+      "末帧能辨认出平静的海面和日落吗？"
+    ],
+    "group": "tc"
+  },
+  {
+    "id": "T09",
+    "row": 128,
+    "file": "t2v_prompts.json",
+    "title": "冰下游鱼",
+    "prompt": "A pond with ice melting to reveal clear water and fish below.",
+    "category": "背景变化",
+    "checks": [
+      "起初池塘被冰层覆盖吗？",
+      "冰面逐渐缩小、水面逐渐显露吗？",
+      "末帧同一池塘里能看到清水中的鱼吗？"
+    ],
+    "group": "tc"
+  }
+]
