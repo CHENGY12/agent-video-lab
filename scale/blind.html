@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1011">
+<title>双片盲看 · Agent Video Lab 05</title>
+<link rel="stylesheet" href="film.css">
+<style>
+.wrap{max-width:1100px}header{position:static}main{padding:35px 0 70px}.topline{justify-content:space-between;flex-wrap:wrap}.bar{font:14px var(--mono);color:var(--mint)}h1{font-size:clamp(28px,4.6vw,56px);margin:.32em 0}h2{font-size:clamp(18px,2.1vw,28px);line-height:1.42;margin:17px 0}select,button{min-width:0;max-width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 10px}.card{min-width:0;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#171f1f}.card b{letter-spacing:.02em;font-weight:500;display:block;padding:7px 12px;font-size:14px}.card canvas{width:100%;display:block;aspect-ratio:16/9}.grid legend{padding:0 5px;color:#eff7f6;font-weight:500}
+#source{opacity:0;pointer-events:none;position:absolute;width:1px;height:1px}
+fieldset{border:1px solid var(--line);border-radius:13px;min-width:0;padding:11px 14px 16px;margin:0}fieldset div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}fieldset button{padding:10px 4px;font-size:14px}button[aria-pressed=true],.action{color:#111e19;background:var(--mint);font-weight:600}button:disabled{opacity:.42}.line{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:16px 0}.line input{flex:1;min-width:80px;width:auto;accent-color:var(--mint)}.line button:last-child{margin-left:auto}.answer{margin-top:15px}.answer p{color:var(--mint)}#prompt{min-height:45px}.rule{border-top:1px solid var(--line);margin:28px 0 18px;padding-top:16px}.rule h2{margin:4px 0 8px}.summary-table{overflow:auto}.summary-table table{font-size:14px}.fine{max-width:920px}.row small{color:var(--muted)}.nav{min-height:64px}.nav>a:last-child{margin-left:auto}.menu{display:flex;gap:12px;flex-wrap:wrap}.menu select{padding:8px 12px}
+@media(max-width:680px){main{padding-top:20px}.grid{grid-template-columns:100%;gap:10px}.card b{position:absolute;top:7px;left:7px;padding:3px 7px;background:#0b1214cf;border-radius:6px;font-size:12px}fieldset{padding:6px 9px 10px}.menu{gap:6px}.menu select{font-size:14px}.nav{min-height:58px}.line{gap:7px}#prompt{font-size:16px;min-height:0}.line button{padding:8px}.line span{font-size:13px}.topline{gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../"><i></i>AGENT VIDEO LAB <em>05</em></a><a class="link" href="./">回到放映室 ↗</a></div></header>
+<main class="wrap">
+<div class="topline"><div class="eyebrow">BLIND PAIRS　/　双片盲看</div><div id="count" class="bar"></div></div>
+<h1>哪段更像实拍<span>？</span></h1>
+<p class="fine">两个版本同题同步，甲乙位置随机。先分别判断摄影感和题意，再揭晓版本。每组内随机抽取，答过的题目不再出现。</p>
+<div class="menu"><select id="sample" aria-label="抽题范围"><option value="all">公开原题 · 4,066 题</option><option value="featured">精选原尺寸 · 定向选例</option><option value="reshoot">专项返工 · 7 题</option></select>
+<select id="pair" aria-label="对照方案"><option value="04">旧版末轮 × CG R3</option><option value="14">CG 初稿 × CG R3</option><option value="45">CG R3 × 自动选片 A</option><option value="05">旧版末轮 × 自动选片 A</option><option value="56" disabled>自动选片 A × 专项返工</option></select></div>
+<h2 id="prompt"></h2>
+<div class="grid"><div class="card"><b id="a">甲</b><canvas width="512" height="288" id="canvasA" aria-label="甲片"></canvas></div><div class="card"><b id="b">乙</b><canvas width="512" height="288" id="canvasB" aria-label="乙片"></canvas></div></div>
+<video id="source" preload="auto" muted playsinline loop aria-hidden="true"></video>
+<div class="line"><button id="pause">播放</button><input id="seek" type="range" min="0" max="3.99" step=".01" value="0" aria-label="同步进度"><span id="stamp" class="bar"></span><button id="slow">1×</button></div>
+<div class="grid"><fieldset><legend>哪段更像摄影机拍的？</legend><div id="photo"></div></fieldset><fieldset><legend>哪段更符合完整提示词？</legend><div id="match"></div></fieldset></div>
+<div class="line"><button id="vote" class="action">记录并揭晓</button><button id="next">跳过 →</button></div>
+<div aria-live="polite" id="reveal" class="answer"></div>
+<p id="quality" class="fine"></p>
+<div class="rule"><div class="topline"><h2>本机记录</h2><button id="export">导出 CSV ↓</button></div><div id="tally" class="summary-table"></div></div>
+<p class="fine" id="local">选择只保存在当前浏览器。页面不上传投票。甲乙版本在同一视频中同步播放，公开原题使用压缩预览。自动选片若保留 R3，在与 R3 的比较中会得到完全相同的画面。精选和专项返工按案例挑选，结果不能代表全库。</p>
+</main>
+<script src="library.js"></script><script src="featured.js"></script><script src="selection.js"></script><script src="extra.js"></script><script src="blind.js"></script>
+</body></html>

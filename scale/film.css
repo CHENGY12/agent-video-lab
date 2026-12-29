@@ -32,3 +32,5 @@ section{padding:90px 0;border-bottom:1px solid var(--line)}section.intro{padding
 .weights summary{font-size:14px;color:var(--mint);cursor:pointer}.weights[open] summary{margin-bottom:12px}.weights{margin-top:12px}
 
 #otherPanels{margin:22px 0}#otherPanels summary{color:var(--mint);cursor:pointer;margin-bottom:13px}
+
+.blindLink{color:var(--mint);display:inline-block;margin-top:16px;font-size:15px}.blindLink:hover{color:white}#viewer h2+.row{gap:22px;font-size:14px;margin:0 0 16px}#guardTable{margin-top:18px}
