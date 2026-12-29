@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1013">
+<title>语义与物理，改进会同步吗？ · Agent Video Lab</title>
+<meta name="description" content="用多种评分器复核 11,016 段代码生成的视频，加入 3,592 段新动画与逐题模型对照。查阅官方评测覆盖、逐条分数与失败案例。">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="../index.html"><img alt="" src="../assets/mark.svg">Agent Video Lab</a><nav><a href="#audit">五套复核</a><a href="#actions">动作物理</a><a href="#search">语义检索</a><a href="#screen">对照放映</a><a href="#files">数据</a></nav><a class="pdf" href="report.pdf">研究报告 ↗</a></div></header>
+<main>
+<div class="wrap hero">
+<div><div class="eyebrow"><i></i> STUDY 03　/　评测复核</div>
+<h1>越改越像，<br>也越<em>合理</em>吗？</h1>
+<p>在 VideoPhy 的 344 道原题上，代码修改三轮后，视频更贴近文字描述，物理常识得分却下降了。</p>
+<div class="buttons"><a class="cta" href="#audit">查看五套评分　↓</a><a href="#screen">逐题看视频　↘</a></div></div>
+<div class="plot card"><div class="rail"><b>VideoCon-Physics</b><span>344 × 4　/　0–100</span></div>
+<div id="curve"></div>
+<div class="duo"><div>语义贴合度 <b>+6.05</b><span>95% CI　+3.42 至 +8.69</span></div><div>物理常识 <b>−2.48</b><span>95% CI　−4.04 至 −0.94</span></div></div>
+</div>
+</div>
+<div class="strip"><div class="wrap totals"><div><b>11,016</b>五套基准原视频</div><div><b>3,592</b>三组新增视频</div><div><b>3,200</b>公开模型视频重测</div><div><b>1,796</b>新增逐题双版预览</div></div></div>
+<section id="audit" class="wrap">
+<div class="eyebrow">01　/　EVALUATOR AUDIT</div>
+<h2>同一批视频，换把尺子</h2>
+<p>前一期让本地视觉语言模型根据六帧给出匹配分。这次按各项目发布的协议分别评分。先看每套实际完成了什么，再比较模型。横线表示缺项或分母不适用。</p>
+<div class="choices" id="bench"></div>
+<article class="card" id="auditBody" aria-live="polite"></article>
+<div class="read"><a href="../index.html#results">回看四轮主实验 ↗</a><a href="../pilot.html">独立 VBench 记录 ↗</a><a href="evidence.zip">逐条结果与复算脚本 ↓</a></div>
+</section>
+<div class="band"><section id="actions" class="wrap">
+<div class="eyebrow">02　/　VIDEOPHY-2</div>
+<h2>有了动作，物理就对了吗？</h2>
+<p>591 道题描述投掷、跳跃、倾倒等动作。首版沿用通用场景程序。看过 29 道预览后，第二版增加了 17 类动作规则，536 道的画面发生了变化。</p>
+<div class="card feature"><div class="filters" id="vpFilters"></div><div id="vp"></div></div>
+<div class="read"><a href="#pair-V0001">看射箭 V0001 ↘</a><a href="#pair-V0301">看分错动作的披萨 V0301 ↘</a><a href="https://videophy2.github.io/">官方评分与模型表 ↗</a></div>
+</section></div>
+<section id="search" class="wrap">
+<div class="eyebrow">03　/　GENAI-BENCH · VIDEO 800</div>
+<h2>只看画面，能找回原题吗？</h2>
+<p>用相同代码读取六组各 800 段视频。排除一道改写题后，给每段视频配 799 个候选句子。R@1 表示原题排第一的比例，R@5 表示排进前五的比例。修改后 135 段发生变化。</p>
+<div class="card feature"><div class="rail"><div><b>检索与画面变化</b><span id="genN"></span></div><select id="genSkill" aria-label="选择技能"></select></div>
+<div class="split"><div id="genPlot"></div><div id="genTable"></div></div><div id="genDelta" class="note"></div>
+<div id="agreement"><details><summary>检索分和人类偏好有多一致？</summary><p>对四个公开模型，排除同题人类均分并列的组合后，剩下 3,768 对。用更高的 CLIP 文本相似度预测人类更喜欢哪一段，符合率为 62.02%（按题聚类抽样，95% 区间 60.11%–63.91%）。两版智能体视频均没有人类评分。</p></details></div></div>
+<div class="read"><a href="https://huggingface.co/datasets/zhiqiulin/GenAI-Bench-800/tree/22bb97341224f58e0b080111b9c2f775999ffdaa">公开模型视频与标注 ↗</a><a href="#pair-G00432">看 GenAI 样例 ↘</a></div>
+</section>
+<div class="band"><section class="wrap" id="counts">
+<div class="eyebrow">04　/　自建遮挡实验</div><h2>一帧数对，能连续数对 48 帧吗？</h2>
+<p>把同一组行人、蝴蝶或风筝放在交叉路径和独立轨道上。每种组合取 3 种光照、3 种运动和 3 种场景变化，共 405 对。检测器数画面中可分离的彩色标记，重合时会漏计。</p>
+<div class="card feature"><div class="rail"><b>整段计数正确率</b><select id="threshold" aria-label="检测阈值"><option value="count">初始阈值</option><option value="strict">收紧红色阈值</option></select></div><div id="countTable"></div></div>
+</section></div>
+<section id="screen" class="wrap">
+<div class="eyebrow">05　/　SIDE BY SIDE</div><h2>同步看两版</h2>
+<p>全部 1,796 对都可检索，包括画面没变和得分变差的题目。左右两版共用时间轴。</p>
+<div class="filters"><select id="suite" aria-label="题库"><option value="V">VideoPhy-2</option><option value="G">GenAI-Bench</option><option value="C">遮挡计数</option></select><select id="match" aria-label="画面修改"><option value="">全部题目</option><option value="y">画面有变化</option><option value="n">画面未变</option></select><input id="keyword" type="search" placeholder="搜编号、英文描述或类别" aria-label="搜编号、描述或类别"><button id="random">随机一题 ↗</button></div>
+<div class="cinema card">
+<div class="rail"><button id="prev" aria-label="上一题">←</button><select id="filmID" aria-label="选择题号"></select><span id="counter"></span><button id="next" aria-label="下一题">→</button></div>
+<div id="player">
+<h3 id="caption"></h3><small id="info"></small>
+<div class="labels"><b id="left"></b><b id="right"></b></div>
+<video controls loop muted playsinline preload="metadata" id="movie" aria-label="两次实验同步回放"></video>
+<div class="labels stats"><b id="before"></b><b id="after"></b></div><div id="trail"></div>
+<div class="rail"><span>04 S　/　12 FPS</span><a id="copy" href="#screen">复制本题链接</a></div>
+</div></div>
+</section>
+<div class="band"><section class="wrap" id="files">
+<div class="eyebrow">06　/　DOWNLOADS</div>
+<h2>数据和复现</h2>
+<p>这是智能体编写共享渲染代码、回看样例并修改规则的实验。程序可见题目，部分套件还用了结构化标注。所有外部模型都来自作者的公开记录或公开成片。没有在同一算力预算下重新调用商业视频生成服务。</p>
+<div class="files"><a href="report.pdf">研究报告 PDF <span>英文全文 ↗</span></a><a href="summary-zh.md">中文实验摘要 <span>Markdown ↗</span></a><a href="evidence.zip">评分、代码、版本与校验 <span>ZIP ↓</span></a><a href="https://github.com/CHENGY12/agent-video-lab/releases/tag/study-03">3,592 段原始成片 <span>GitHub ↗</span></a><a href="overleaf.zip">LaTeX 源文件 <span>ZIP ↓</span></a><a href="https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fchengy12.github.io%2Fagent-video-lab%2Fevidence%2Foverleaf.zip">导入 Overleaf <span>新建项目 ↗</span></a></div>
+<p class="fine">95% 区间按题配对重采样。区间反映题目之间的差异，未计入多次生成、评审器偏差、事后调参与多重比较的不确定性。</p>
+</section></div>
+</main>
+<footer class="wrap bar"><a href="../index.html">← Agent Video Lab</a><a href="https://github.com/CHENGY12/agent-video-lab">GitHub ↗</a><a href="#">回到顶部 ↑</a></footer>
+<script src="evidence.js"></script><script src="film.js"></script><script src="main.js"></script></body></html>

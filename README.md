@@ -1,5 +1,17 @@
 # Agent Video Lab
 
+## Study 03 · Which improvements survive a change of evaluator?
+
+[Interactive comparisons](https://chengy12.github.io/agent-video-lab/evidence/) · [Updated paper](evidence/report.pdf) · [中文实验摘要](evidence/summary-zh.md) · [Open in Overleaf](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fchengy12.github.io%2Fagent-video-lab%2Fevidence%2Foverleaf.zip) · [Code and score tables](evidence/evidence.zip) · [New videos](https://github.com/CHENGY12/agent-video-lab/releases/tag/study-03)
+
+The official VideoCon-Physics evaluator scored all 344 VideoPhy prompts across four revisions. Semantic adherence went up 6.05 points, while physical commonsense went down 2.48. With the VideoPhy-2 AutoEval model, only 11 of 591 revised animations passed both checks. An initial set of 98 scenes without planned foreground subjects or text received perfect physical scores, yet failed every semantic check.
+
+The [scorecard](evidence/summary-zh.md) gives denominators and omissions for each benchmark. The analyses distinguish full automatic evaluators, ported components, a local replacement judge, released row-level data, and literature values. There is no single cross-protocol ranking.
+
+The new chapter also includes same-code evaluation of 3,200 public GenAI-Bench clips, a paired counting stress test, temporal controls and 1,796 synchronized pairs. Every score is tied to its original test set or stated subset. No external model clips or weights are included.
+
+## Study 02 · Four revisions
+
 [Interactive study](https://chengy12.github.io/agent-video-lab/) · [11-page report](full/report.pdf) · [中文摘要](full/summary-zh.md) · [Open in Overleaf](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fchengy12.github.io%2Fagent-video-lab%2Ffull%2Foverleaf.zip) · [Full-resolution clips](https://github.com/CHENGY12/agent-video-lab/releases/tag/full-v1)
 
 Four Codex sessions authored animation programs for five public prompt collections. The authors reviewed selected frames and changed shared code between four complete renders. The site puts the four versions of every row on the same timeline. Open index.html offline in a browser with H.264 playback, or follow a case such as [K0261](https://chengy12.github.io/agent-video-lab/#case-K0261) or [T0050](https://chengy12.github.io/agent-video-lab/#case-T0050).

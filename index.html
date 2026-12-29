@@ -3,24 +3,29 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1013">
 <title>Agent Video Lab · 写代码做视频，改几次才有效？</title>
-<meta name="description" content="五套公开视频基准的 2,754 道任务，11,016 段程序动画。逐题同步查看四轮修改、盲评结果与失败案例。">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="full/style.css">
+<meta name="description" content="五套公开视频基准的 2,754 道任务，11,016 段程序动画。新增官方评审复核、模型对照、动作物理及 3,592 段新片。">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="full/style.css?v=3">
 </head>
 <body>
 <header><div class="shell navbar"><a href="#top" class="brand"><img alt="" src="assets/mark.svg">Agent Video Lab</a>
-<nav><a href="#results">轮次效应</a><a href="#explore">对照放映</a><a href="#protocol">评测边界</a><a href="pilot.html">先导实验与 VBench ↗</a></nav>
-<a href="full/report.pdf" class="pill">研究报告 <b>↗</b></a></div></header>
+<nav><a style="color:var(--accent)" href="evidence/index.html">模型对照 ↗</a><a href="#results">轮次效应</a><a href="#explore">对照放映</a><a href="#protocol">评测边界</a><a href="pilot.html">先导实验与 VBench ↗</a></nav>
+<a href="evidence/report.pdf" class="pill">研究报告 <b>↗</b></a></div></header>
 <main id="top">
 <section class="shell hero">
 <div class="lead"><div class="kicker"><i></i> STUDY 02　/　LLM × CODE × TOOLS</div>
 <h1>写代码做视频，<br><em>越改越好吗？</em></h1>
 <p>让智能体渲染短片，回看画面，再改三次程序。<br>在 2,676 道原题上，平均匹配分从 <b>2.43</b> 升到 <b>2.61</b>，<br>但有 <b class="coral">41.2%</b> 的题目得分下降。</p>
-<div class="actions"><a class="primary" href="#explore">逐题看四版 <span>↓</span></a><a href="#results">查看统计结果　↘</a></div></div>
+<div class="actions"><a class="primary" href="#explore">逐题看四版 <span>↓</span></a><a href="evidence/index.html">模型对照与复核 ↗</a></div></div>
 <div class="feature film"><div class="deck"><span><i></i> 同步回放　 /　<small id="heroID"></small></span><span>04 S　 12 FPS</span></div>
 <div class="quad"><video muted playsinline loop preload="auto" id="heroVid" aria-label="四轮视频同步播放"></video><b>R0</b><b>R1</b><b>R2</b><b>R3</b></div>
 <div class="deck"><button class="play" id="heroPlay" aria-label="播放或暂停">Ⅱ</button><a href="#explore" id="heroName"></a><div class="radios" id="heroChoices"></div></div></div>
 </section>
 <div class="shell facts"><div><b>05</b><span>公开题库<br>逐行覆盖</span></div><div><b>2,754</b><span>生成任务<br>含 78 道改写</span></div><div><b>11,016</b><span>原片文件<br>四轮全部解码</span></div><div><b>10,109</b><span>不同像素序列<br>保留未变化版本</span></div></div>
+<div class="shell">
+<a href="evidence/index.html" class="study03"><div><div class="kicker">STUDY 03　 /　 新评测</div>
+<h3>更贴近文字，物理分却下降了</h3><p>复核五套基准，加入模型对照和 1,796 对新预览。查看哪些分数可比。</p></div>
+<div class="change">语义 <b>+6.05</b><br>物理 <b class="loss">−2.48</b></div>
+<span>进入模型对照 ↗</span></a></div>
 <section class="shell section" id="results">
 <div class="kicker">01　 /　 REVISION EFFECT</div>
 <div class="head"><h2>第几次修改最有用？</h2><div class="tabs" id="metric"><button data-k="judge" class="on">模型匹配分</button><button data-k="clip">CLIP 相似度</button><button data-k="mad">帧差</button></div></div>
@@ -53,7 +58,7 @@
 </section>
 <section class="shell section" id="download"><div class="kicker">04　 /　 OPEN MATERIALS</div><h2>从一帧追到一行结果</h2>
 <p class="intro">预览将四版拼成 640 × 360 同步画面。原片均为静音 H.264、512 × 288、12 fps、4 秒。每个下载包附逐条清单、输入、种子和 SHA-256。</p>
-<div class="resources"><div><h3>研究报告</h3><a href="full/report.pdf">完整 PDF ↗</a><a href="https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fchengy12.github.io%2Fagent-video-lab%2Ffull%2Foverleaf.zip">导入 Overleaf ↗</a><a href="full/overleaf.zip">LaTeX 项目包 ↓</a><a href="full/summary-zh.md">中文摘要 ↗</a></div>
+<div class="resources"><div><h3>研究报告</h3><a href="evidence/report.pdf">完整 PDF ↗</a><a href="https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fchengy12.github.io%2Fagent-video-lab%2Fevidence%2Foverleaf.zip">导入 Overleaf ↗</a><a href="evidence/overleaf.zip">LaTeX 项目包 ↓</a><a href="evidence/summary-zh.md">新评测中文摘要 ↗</a><a href="full/summary-zh.md">四轮实验中文摘要 ↗</a></div>
 <div><h3>逐条证据</h3><a href="full/data/videos.csv">11,016 条明细 ↓</a><a href="full/data/raw.jsonl" download>原始模型输出 ↓</a><a href="full/data/categories.json">分类统计 ↗</a><a href="full/data/ocr.json">文字识别明细 ↗</a></div>
 <div><h3>复现与下载</h3><a href="https://github.com/CHENGY12/agent-video-lab">GitHub 仓库 ↗</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/tag/full-v1">五组原始视频 ↗</a><a href="full/reproduce.zip">生成和评测代码 ↓</a><a href="full/data/SHA256SUMS">压缩包校验值 ↗</a></div></div></section></main>
 <footer><div class="shell"><span>Agent Video Lab　/　02</span><a href="full/Noto-Emoji-LICENSE.txt">图形素材 Noto Emoji · Apache 2.0</a><a href="#top">回到顶部 ↑</a></div></footer>
