@@ -1,0 +1,722 @@
+{
+ "E0075-r0": {
+  "a": {
+   "score": 2,
+   "reason": "五个人与长颈鹿、斑马同框，但四人悬在上方，看不出一家人惊叹观赏的互动。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "可数出五个人、一只长颈鹿和一只斑马，四人悬在上方，家庭共同观赏和惊叹的情境较弱。"
+  },
+  "prompt": "A family of five go on a safari, marveling at the sight of majestic giraffes and zebras.",
+  "judge": 3.560534954071045
+ },
+ "E0075-r3": {
+  "a": {
+   "score": 2,
+   "reason": "五个人排在动物上方，长颈鹿和斑马可见，未见一家人停下观赏或惊叹的反应。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "五人排在动物上方，一只长颈鹿和一只斑马可辨，缺少一家人观赏动物的互动或惊叹。"
+  },
+  "prompt": "A family of five go on a safari, marveling at the sight of majestic giraffes and zebras.",
+  "judge": 3.43019437789917
+ },
+ "E0124-r0": {
+  "a": {
+   "score": 2,
+   "reason": "十人分两排持相机，手臂稍有摆动，未见手机或明确拍照动作。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "十人分成两排，手中相机角度稍有变化，难以辨认手机和明确拍照动作。"
+  },
+  "prompt": "A group of ten tourists take photos with their cameras and phones.",
+  "judge": 3.7342915534973145
+ },
+ "E0124-r3": {
+  "a": {
+   "score": 2,
+   "reason": "两排共十个人举着相似的相机，未见手机或清楚的拍摄动作。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "两排各五人手持相机，手机不明显，也缺少明确的举机取景或拍照动作。"
+  },
+  "prompt": "A group of ten tourists take photos with their cameras and phones.",
+  "judge": 3.807417154312134
+ },
+ "E0153-r0": {
+  "a": {
+   "score": 2,
+   "reason": "海滩上有波浪和倾斜的棕榈树，缺少拍碎的浪花和被风吹动的头发。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "海边有沙滩、波浪和歪斜的棕榈树，未见飞扬的头发，浪花冲击感也较弱。"
+  },
+  "prompt": "A windy day on the beach, with crashing waves and whipping hair.",
+  "judge": 1.9418680667877197
+ },
+ "E0153-r3": {
+  "a": {
+   "score": 2,
+   "reason": "沙滩和起伏的海面可见，浪花拍岸不明显，也没有人物或随风甩动的头发。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "沙滩旁有起伏的海浪和倾斜棕榈树，缺少头发随风飞扬和浪头拍岸的画面。"
+  },
+  "prompt": "A windy day on the beach, with crashing waves and whipping hair.",
+  "judge": 1.923788070678711
+ },
+ "E0398-r0": {
+  "a": {
+   "score": 2,
+   "reason": "白色带蓝边的毛巾可辨，周围是普通卡通草地，北斋版画风格不明显。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "白色蓝边毛巾在草地背景前摆动，未见鲜明的北斋木版画风格。"
+  },
+  "prompt": "Katsushika Hokusai style, a towel",
+  "judge": 2.932966709136963
+ },
+ "E0398-r3": {
+  "a": {
+   "score": 2,
+   "reason": "有带蓝边的白毛巾和颗粒质感，窗户和盆栽的画法缺少鲜明的北斋风格。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "白色蓝边毛巾清晰，画面有颗粒质感，北斋版画的线条与构图特征较弱。"
+  },
+  "prompt": "Katsushika Hokusai style, a towel",
+  "judge": 2.7966818809509277
+ },
+ "E0464-r0": {
+  "a": {
+   "score": 4,
+   "reason": "男子露出明显笑容，人物与背景同步向左移，呈现从左往右的摇镜。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "男子由平静转为微笑，太阳和树丛连续向画面左侧移动，呈现镜头右摇。"
+  },
+  "prompt": "camera pan from left to right, a smiling man",
+  "judge": 2.9695606231689453
+ },
+ "E0464-r3": {
+  "a": {
+   "score": 4,
+   "reason": "男子嘴角上扬露出微笑，人物、太阳和树林一起向左移动，符合向右摇镜。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "男子逐渐露出微笑，同时背景树木与太阳向左滑动，镜头右摇可辨。"
+  },
+  "prompt": "camera pan from left to right, a smiling man",
+  "judge": 2.968170166015625
+ },
+ "E0525-r0": {
+  "a": {
+   "score": 3,
+   "reason": "人物摆出防守架势后提膝、平踢再收回，踢腿清晰，侧身发力的特征稍弱。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "人物抬腿向画面右侧水平踢出再收回，踢击力度和武术身法表现较弱。"
+  },
+  "prompt": "A martial artist performs a powerful side kick, demonstrating strength and agility in their technique.",
+  "judge": 3.4208319187164307
+ },
+ "E0525-r3": {
+  "a": {
+   "score": 3,
+   "reason": "抬膝、水平踢出、收腿都很清楚，身体朝向使侧踢与正踢难区分。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "人物提腿、水平踢出并收腿，侧踢轮廓可见，发力和身法表现有限。"
+  },
+  "prompt": "A martial artist performs a powerful side kick, demonstrating strength and agility in their technique.",
+  "judge": 3.4593377113342285
+ },
+ "K0017-r0": {
+  "a": {
+   "score": 2,
+   "reason": "绿房子旁有白色拖拉机，各帧位置几乎不变，草地上没有耕作痕迹。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "白色拖拉机在绿色房屋旁，位置几乎固定，未见犁具翻土或犁沟形成。"
+  },
+  "prompt": "White tractor plowing near a green farmhouse",
+  "judge": 3.3249802589416504
+ },
+ "K0017-r3": {
+  "a": {
+   "score": 2,
+   "reason": "白色拖拉机在绿色农舍旁，未见犁具、移动或翻土的痕迹。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "白色拖拉机和绿色农舍清晰，拖拉机基本原地停留，地面没有翻耕痕迹。"
+  },
+  "prompt": "White tractor plowing near a green farmhouse",
+  "judge": 3.4226417541503906
+ },
+ "K0533-r0": {
+  "a": {
+   "score": 2,
+   "reason": "猫在窗框前交替迈步，位置基本不变，未表现出潜行姿态。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "猫在窗前交替迈腿，身体位置几乎未变，缺少压低身子潜行的动作。"
+  },
+  "prompt": "A cat sneaking in front of a window",
+  "judge": 1.0906190872192383
+ },
+ "K0533-r3": {
+  "a": {
+   "score": 3,
+   "reason": "猫迈步向右经过窗前，尾巴上扬、身体直立，潜行的姿态不够明显。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "猫交替迈步从窗前向右移动，窗框和遮挡关系清楚，潜行姿态不明显。"
+  },
+  "prompt": "A cat sneaking in front of a window",
+  "judge": 1.310809850692749
+ },
+ "K0643-r0": {
+  "a": {
+   "score": 1,
+   "reason": "街道上确实有物体从右移到左，但主体是纸箱，没有自行车或骑车人。"
+  },
+  "b": {
+   "score": 1,
+   "reason": "纸箱沿街道从右向左移动，没有自行车、骑手和踩踏动作。"
+  },
+  "prompt": "A cyclist pedals from the right side to the left side on a street",
+  "judge": 0.030137956142425537
+ },
+ "K0643-r3": {
+  "a": {
+   "score": 4,
+   "reason": "骑车人沿街从右驶向左，双脚和膝盖交替改变位置。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "骑手双腿交替踩踏，沿有车道线的街道从右侧骑到左侧。"
+  },
+  "prompt": "A cyclist pedals from the right side to the left side on a street",
+  "judge": 3.1980648040771484
+ },
+ "K1071-r0": {
+  "a": {
+   "score": 1,
+   "reason": "老鼠面对奶酪，两者位置基本不变，没有侦探身份、失窃或调查的线索。"
+  },
+  "b": {
+   "score": 1,
+   "reason": "草地上老鼠面对一大块奶酪，未见侦探身份、盗窃线索或调查行为。"
+  },
+  "prompt": "Mouse detective investigates cheese theft",
+  "judge": 3.4472603797912598
+ },
+ "K1071-r3": {
+  "a": {
+   "score": 1,
+   "reason": "老鼠与完整的奶酪在草地上相对，未看到失窃线索或老鼠展开调查。"
+  },
+  "b": {
+   "score": 1,
+   "reason": "老鼠和奶酪相对静止，未见失窃线索或侦查动作。"
+  },
+  "prompt": "Mouse detective investigates cheese theft",
+  "judge": 3.410904884338379
+ },
+ "K1243-r0": {
+  "a": {
+   "score": 2,
+   "reason": "两辆货车与城市背景相对位置基本不变，只见车厢摆动，未见沿路行驶。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "公路旁有两辆货车，车身略微晃动，六帧中相对道路和城市背景未见明显前移。"
+  },
+  "prompt": "Two trucks move along the road",
+  "judge": 3.257249355316162
+ },
+ "K1243-r3": {
+  "a": {
+   "score": 2,
+   "reason": "两辆货车停留在路面上方的浅色带，车身略晃，未见沿路前进。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "两辆货车位于公路边缘，与楼群相对位置几乎不变，沿路行驶不明显。"
+  },
+  "prompt": "Two trucks move along the road",
+  "judge": 3.3102316856384277
+ },
+ "K1342-r0": {
+  "a": {
+   "score": 2,
+   "reason": "有六只迈步的猫，下排在草地上，上排三只悬空，缺少地板。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "六只猫分两排向右迈步，上排悬空，下排在草地上，未见地板。"
+  },
+  "prompt": "Six cats walking on the floor.",
+  "judge": 0.5878335237503052
+ },
+ "K1342-r3": {
+  "a": {
+   "score": 2,
+   "reason": "六只猫都在迈步，但只有下排三只落地，上排三只悬在窗前。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "六只猫向右迈步，下排三只踩在室内地砖上，上排三只却悬在窗前。"
+  },
+  "prompt": "Six cats walking on the floor.",
+  "judge": 3.6284446716308594
+ },
+ "M0052-r0": {
+  "a": {
+   "score": 0,
+   "reason": "带折角的纸张旋转落在木块上，未见信用卡或刷卡机。"
+  },
+  "b": {
+   "score": 0,
+   "reason": "折角纸张旋转落在木纹板上，未见信用卡、机器或刷卡动作。"
+  },
+  "prompt": "A credit card swipes through the machine.",
+  "judge": 0.09631379693746567
+ },
+ "M0052-r3": {
+  "a": {
+   "score": 4,
+   "reason": "带磁条和芯片的卡沿读卡机槽向右滑过，指示灯由红转绿。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "带芯片和磁条的蓝色卡片沿机器上沿从左滑到右，指示灯由红变绿。"
+  },
+  "prompt": "A credit card swipes through the machine.",
+  "judge": 2.1032772064208984
+ },
+ "M0062-r0": {
+  "a": {
+   "score": 3,
+   "reason": "红色圆盖向右移动时表面标记转动，桌面的轮廓和反光较难辨认。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "红色圆盖向右滚动，表面标记随之旋转，桌面光泽和瓶盖边缘细节较弱。"
+  },
+  "prompt": "Bottle cap rolls energetically on the shiny tabletop.",
+  "judge": 2.8719711303710938
+ },
+ "M0062-r3": {
+  "a": {
+   "score": 3,
+   "reason": "红色圆盖的亮斑随向右移动而旋转，蓝色平面上的光泽和桌面边界不明显。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "红色圆盖在蓝绿色平面上向右快速滚动，旋转可见，桌面反光及瓶盖结构不够明确。"
+  },
+  "prompt": "Bottle cap rolls energetically on the shiny tabletop.",
+  "judge": 2.6904544830322266
+ },
+ "M0096-r0": {
+  "a": {
+   "score": 2,
+   "reason": "粉色虫子贴在木块的正面轻微扭动，看不出前进被木块挡住。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "粉色虫子在木块正面轻微扭动，未见虫子前进受阻。"
+  },
+  "prompt": "Wood block obstructing wriggly worm.",
+  "judge": 3.3276889324188232
+ },
+ "M0096-r3": {
+  "a": {
+   "score": 4,
+   "reason": "分节的虫子扭动前进，在木块左侧受阻，头部折向上方。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "虫子从左侧扭动前进，碰到木块后前端弯起，未能穿过障碍。"
+  },
+  "prompt": "Wood block obstructing wriggly worm.",
+  "judge": 3.303860664367676
+ },
+ "M0112-r0": {
+  "a": {
+   "score": 4,
+   "reason": "在斜落的雨中，汽车向右驶过带反光和水纹的路面，轮下溅起水花。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "雨中轿车向右滑行，车下有积水和水花，水面呈波浪状，路面轮廓不够清楚。"
+  },
+  "prompt": "A car gliding over a road slick with rainwater.",
+  "judge": 3.6241683959960938
+ },
+ "M0112-r3": {
+  "a": {
+   "score": 4,
+   "reason": "雨中汽车沿湿亮的路面向右滑行，车轮下有水花。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "轿车在雨中向右移动并溅起水花，车下的波纹水面更像水域，公路标志不清。"
+  },
+  "prompt": "A car gliding over a road slick with rainwater.",
+  "judge": 3.598844528198242
+ },
+ "M0265-r0": {
+  "a": {
+   "score": 4,
+   "reason": "连续的乳白色液流进入茶色饮料，液面升高，茶色逐渐变浅。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "奶壶倾斜，连续白色奶流进入茶色液体，泛起涟漪，茶色逐渐变浅。"
+  },
+  "prompt": "Tea accepts stream of milk.",
+  "judge": 3.4829535484313965
+ },
+ "M0265-r3": {
+  "a": {
+   "score": 4,
+   "reason": "一股牛奶倒入棕红色茶水，白色云团在杯中扩散，最后液体均匀变浅。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "白色奶流注入茶中，水面起圈，乳白团向下扩散，整杯由深褐变浅。"
+  },
+  "prompt": "Tea accepts stream of milk.",
+  "judge": 3.3719840049743652
+ },
+ "M0297-r0": {
+  "a": {
+   "score": 2,
+   "reason": "奶液倒入棕色饮料，内部有螺旋线并逐渐变浅，未明确看到搅拌或热气。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "奶液倒入褐色饮品，杯中有螺旋纹且颜色变浅，未见主动搅拌或热气。"
+  },
+  "prompt": "Stirring creamer into hot coffee.",
+  "judge": 3.4439902305603027
+ },
+ "M0297-r3": {
+  "a": {
+   "score": 2,
+   "reason": "浅色液体倒进棕色饮料后扩散变匀，没看到搅拌动作或热气。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "白色奶液倒进深色咖啡后扩散混匀，未见搅拌动作或热气。"
+  },
+  "prompt": "Stirring creamer into hot coffee.",
+  "judge": 3.5725574493408203
+ },
+ "P0022-r0": {
+  "a": {
+   "score": 2,
+   "reason": "铅笔向下接触蓝色横条，横条随即消失成碎片，缺少绷紧和逐步穿透过程。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "铅笔逐渐下降，蓝色横条接触后整条碎散，未见绷紧的橡胶片逐渐凹陷并被穿透。"
+  },
+  "prompt": "A pencil slowly presses into the surface of a tightly stretched rubber sheet, with the tip gradually penetrating the outer layer.",
+  "judge": 2.745612859725952
+ },
+ "P0022-r3": {
+  "a": {
+   "score": 3,
+   "reason": "铅笔下压，绷紧的蓝膜下凹并断开，但尖端与破口之间的接触过程不清楚。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "铅笔下压木块间绷紧的蓝片，中央下凹后断裂，刺入过程偏突然且有碎块飞散。"
+  },
+  "prompt": "A pencil slowly presses into the surface of a tightly stretched rubber sheet, with the tip gradually penetrating the outer layer.",
+  "judge": 2.636470317840576
+ },
+ "P0068-r0": {
+  "a": {
+   "score": 2,
+   "reason": "镜片移向叶片后放大了单条弧线，未见复杂叶脉或表面纹理。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "放大镜靠向绿叶并放大一条粗叶脉，未显出细密叶脉和表面纹理。"
+  },
+  "prompt": "A magnifying glass is gradually moving closer to a leaf, revealing the intricate details and textures of the veins and surface patterns as it approaches.",
+  "judge": 3.2104310989379883
+ },
+ "P0068-r3": {
+  "a": {
+   "score": 3,
+   "reason": "放大镜移到叶片上，镜内叶脉变粗变大，但细密纹理和靠近的纵深变化不足。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "放大镜逐步移到叶片上，镜中主脉和分支清楚放大，但细小纹理不足。"
+  },
+  "prompt": "A magnifying glass is gradually moving closer to a leaf, revealing the intricate details and textures of the veins and surface patterns as it approaches.",
+  "judge": 3.1886343955993652
+ },
+ "P0085-r0": {
+  "a": {
+   "score": 1,
+   "reason": "平面上有彩色同心环，难以看出清洁剂薄层、湿润表面或阳光照射。"
+  },
+  "b": {
+   "score": 1,
+   "reason": "桌面出现彩色同心光环，洗涤剂薄层、湿润表面和阳光都难辨认。"
+  },
+  "prompt": "A layer of detergent on a wet surface under the sunlight.",
+  "judge": 2.3088996410369873
+ },
+ "P0085-r3": {
+  "a": {
+   "score": 4,
+   "reason": "可见斜射的阳光、在深色平面上铺展的彩色液膜和成片白色泡沫。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "太阳光束照在带有虹彩的水膜和成簇白色泡沫上，湿润的洗涤剂层清晰可见。"
+  },
+  "prompt": "A layer of detergent on a wet surface under the sunlight.",
+  "judge": 3.6545913219451904
+ },
+ "P0115-r0": {
+  "a": {
+   "score": 1,
+   "reason": "像是开塞的酒瓶，周围出现大片雪花图案，看不到冷藏室或塑料瓶表面凝结的水珠。"
+  },
+  "b": {
+   "score": 1,
+   "reason": "斜置瓶子像正在开塞的香槟，白色枝纹扩散到周围空中，未见冷藏室内塑料瓶表面凝水。"
+  },
+  "prompt": "A timelapse captures the transformation as moisture in the air of a refrigerated room comes into contact with a cold plastic bottle.",
+  "judge": 3.0304055213928223
+ },
+ "P0115-r3": {
+  "a": {
+   "score": 2,
+   "reason": "瓶身逐渐出现白色霜纹，冷藏环境、塑料材质和空气水分凝结过程不明确。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "蓝瓶表面逐渐布满霜状枝纹，空气湿气、冷藏室和塑料材质均不明确。"
+  },
+  "prompt": "A timelapse captures the transformation as moisture in the air of a refrigerated room comes into contact with a cold plastic bottle.",
+  "judge": 2.970996618270874
+ },
+ "P0128-r0": {
+  "a": {
+   "score": 3,
+   "reason": "橙褐色小块突然燃起红白色火焰并持续燃烧，难以据其外观确认是锂。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "小块物体从未燃到持续冒出明亮的红白火焰，物体为锂的外观依据较弱。"
+  },
+  "prompt": "A piece of lithium is ignited, emitting a vivid and unique flame as it burns steadily.",
+  "judge": 2.1436734199523926
+ },
+ "P0128-r3": {
+  "a": {
+   "score": 3,
+   "reason": "银灰色小块从未燃到持续冒出红白火焰，但画面无法明确辨出锂。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "银灰色小块由未燃到燃起鲜亮红色火焰，后续火焰稳定持续，周围有红光。"
+  },
+  "prompt": "A piece of lithium is ignited, emitting a vivid and unique flame as it burns steadily.",
+  "judge": 2.0801749229431152
+ },
+ "P0131-r0": {
+  "a": {
+   "score": 1,
+   "reason": "空中有煎蛋和平底锅，随后有碎屑散落，地面平直，没看到鸡蛋撞击岩石。"
+  },
+  "b": {
+   "score": 1,
+   "reason": "带煎蛋的平底锅在空中转动，随后地上出现碎片，未见带壳鸡蛋撞击岩石。"
+  },
+  "prompt": "A delicate, fragile egg is hurled with significant force towards a rugged, solid rock surface, where it collides upon impact",
+  "judge": 2.294187068939209
+ },
+ "P0131-r3": {
+  "a": {
+   "score": 2,
+   "reason": "带煎蛋的平底锅飞向岩石，随后蛋液摊开飞溅，没有完整鸡蛋被掷出撞击。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "空中转动的是装有煎蛋的锅，随后蛋液摊在岩石上，未见完整鸡蛋被猛掷撞上岩面的瞬间。"
+  },
+  "prompt": "A delicate, fragile egg is hurled with significant force towards a rugged, solid rock surface, where it collides upon impact",
+  "judge": 2.6759705543518066
+ },
+ "T0007-r0": {
+  "a": {
+   "score": 4,
+   "reason": "同一苹果从鲜绿经褐色过渡到鲜红，形状和背景保持一致。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "同一苹果由鲜绿经暗绿和棕红逐渐变鲜红。"
+  },
+  "prompt": "An apple ripening from green to red.",
+  "judge": 3.1460375785827637
+ },
+ "T0007-r3": {
+  "a": {
+   "score": 4,
+   "reason": "苹果由饱满的绿色经过橄榄色和褐红色逐渐变鲜红。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "苹果维持原有形状，颜色从鲜绿逐渐过渡到饱满的红色。"
+  },
+  "prompt": "An apple ripening from green to red.",
+  "judge": 3.1133134365081787
+ },
+ "T0035-r0": {
+  "a": {
+   "score": 4,
+   "reason": "托盘置于烤箱内部，面团从扁薄逐步鼓起变厚，颜色也逐渐加深。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "烤箱托盘中的扁面团逐步鼓起，变成饱满的金褐色。"
+  },
+  "prompt": "A dough rising from flat to puffy in an oven.",
+  "judge": 3.6631903648376465
+ },
+ "T0035-r3": {
+  "a": {
+   "score": 4,
+   "reason": "烤箱内托盘上的扁面团逐渐鼓起成圆顶，同时烤成棕色。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "烤箱内浅色扁面团由薄变厚，逐步膨胀成金褐色的蓬松面团。"
+  },
+  "prompt": "A dough rising from flat to puffy in an oven.",
+  "judge": 3.418214797973633
+ },
+ "T0126-r0": {
+  "a": {
+   "score": 1,
+   "reason": "树冠从绿转橙红，画面中没有墙或攀附的藤蔓。"
+  },
+  "b": {
+   "score": 1,
+   "reason": "树冠从绿变红，画面是山野与独立树木，缺少墙和攀附的藤蔓。"
+  },
+  "prompt": "A vine-covered wall transitioning from lush green to autumn red.",
+  "judge": 1.2845853567123413
+ },
+ "T0126-r3": {
+  "a": {
+   "score": 2,
+   "reason": "横梁和立柱上的植物从绿转红，未见藤蔓铺满的墙面。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "木架两柱上的藤叶从绿转红且有落叶，结构中央敞开，缺少被藤蔓覆盖的墙面。"
+  },
+  "prompt": "A vine-covered wall transitioning from lush green to autumn red.",
+  "judge": 3.291201591491699
+ },
+ "T0129-r0": {
+  "a": {
+   "score": 2,
+   "reason": "绿地和带车道线的公路逐渐被雪覆盖，开头没有秋叶铺满的徒步小径。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "林间公路逐渐被白雪覆盖，起初路面空旷，没有秋叶地毯。"
+  },
+  "prompt": "A hiking trail from a carpet of fall leaves to a winter wonderland.",
+  "judge": 2.9786224365234375
+ },
+ "T0129-r3": {
+  "a": {
+   "score": 2,
+   "reason": "落叶逐渐换成降雪和积雪，但路有车道虚线，起初也没有落叶铺满。"
+  },
+  "b": {
+   "score": 2,
+   "reason": "少量黄叶飘过有中线的公路，之后积雪覆盖地面，未呈现铺满秋叶的徒步小径。"
+  },
+  "prompt": "A hiking trail from a carpet of fall leaves to a winter wonderland.",
+  "judge": 3.4354069232940674
+ },
+ "T0139-r0": {
+  "a": {
+   "score": 3,
+   "reason": "楼群从夜间灯火通明变为蓝天晴日，近处有路障和框架，难确定是在阳台上。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "隔着棕色框架看到城市灯火渐暗、太阳升起和蓝天，前景是路障，阳台视角欠明确。"
+  },
+  "prompt": "A balcony view from city lights at night to clear blue sky by day.",
+  "judge": 3.171884059906006
+ },
+ "T0139-r3": {
+  "a": {
+   "score": 3,
+   "reason": "城市夜灯逐渐熄灭，天空转晴变蓝，近景是框架和路障，阳台视角不够明确。"
+  },
+  "b": {
+   "score": 3,
+   "reason": "楼群从夜间亮灯过渡到晴朗白天，前景有窗框般的结构和路障，难确认是阳台。"
+  },
+  "prompt": "A balcony view from city lights at night to clear blue sky by day.",
+  "judge": 3.2130494117736816
+ },
+ "T0143-r0": {
+  "a": {
+   "score": 1,
+   "reason": "阳光下房屋前的人逐渐增多，始终没有集市摊位，也没有黎明到中午的变化。"
+  },
+  "b": {
+   "score": 1,
+   "reason": "房屋前的人数增加，没有市集摊位、彩色商品或清晨至正午的明显光线变化。"
+  },
+  "prompt": "A street market from empty stalls at dawn to colorful, busy stands by noon.",
+  "judge": 1.6131725311279297
+ },
+ "T0143-r3": {
+  "a": {
+   "score": 4,
+   "reason": "天渐亮后空摊位出现彩色棚布和商品，人群增多，最后太阳高悬。"
+  },
+  "b": {
+   "score": 4,
+   "reason": "天色由暗转亮，空摊逐渐出现彩色棚布和货品，行人增多，太阳升高。"
+  },
+  "prompt": "A street market from empty stalls at dawn to colorful, busy stands by noon.",
+  "judge": 3.025135040283203
+ }
+}

@@ -1,60 +1,60 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0f11">
-<title>Agent Video Lab · 代码生成视频，越改越好吗？</title>
-<meta name="description" content="在六个公开基准和一组台球定时实验中，检查 LLM 智能体用代码与工具制作动画的表现。同步回看每次修改，核对评分、失败和实验方法。">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/style.css">
-</head><body>
-<header><div class="wrap nav"><a class="brand" href="#top"><img src="assets/mark.svg" alt="">Agent Video Lab</a>
-<nav><a href="#findings">结果</a><a href="#viewer">逐帧对照</a><a href="#benchmarks">基准</a><a href="#method">方法</a></nav><a class="topfile" href="report.pdf">论文 PDF <span>↗</span></a></div></header>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1013">
+<title>Agent Video Lab · 写代码做视频，改几次才有效？</title>
+<meta name="description" content="五套公开视频基准的 2,754 道任务，11,016 段程序动画。逐题同步查看四轮修改、盲评结果与失败案例。">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="full/style.css">
+</head>
+<body>
+<header><div class="shell navbar"><a href="#top" class="brand"><img alt="" src="assets/mark.svg">Agent Video Lab</a>
+<nav><a href="#results">轮次效应</a><a href="#explore">对照放映</a><a href="#protocol">评测边界</a><a href="pilot.html">先导实验与 VBench ↗</a></nav>
+<a href="full/report.pdf" class="pill">研究报告 <b>↗</b></a></div></header>
 <main id="top">
-<section class="wrap hero">
-<div class="lead"><div class="eyebrow"><i></i>研究记录　 /　 VIDEO GENERATION</div>
-<h1>代码生成视频，<br><em>越改越好吗？</em></h1>
-<p>让语言模型写程序、渲染短片、回看画面，再改代码。把同一题的每一版放在一起，观察哪些细节变好了，哪些错误还在。</p>
-<div class="actions"><a class="primary" href="#viewer">同步看样片 <b>↓</b></a><a class="link" href="reel.mp4">36 秒对比集锦 ↗</a></div></div>
-<div class="reel">
-<div class="cap"><span class="pulse">●</span>　样片放映　<span id="seq"></span><span style="margin-left:auto">04 S　/　18 FPS</span></div>
-<div class="screen"><video id="show" muted playsinline loop preload="auto" poster="assets/C03.jpg" aria-label="精选动画"></video><button id="flip" aria-label="暂停或播放样片">Ⅱ</button></div>
-<div class="reelnav"><a id="now" href="#viewer"></a><div id="steps"></div><button id="prev" aria-label="上一条">←</button><button id="next" aria-label="下一条">→</button></div>
+<section class="shell hero">
+<div class="lead"><div class="kicker"><i></i> STUDY 02　/　LLM × CODE × TOOLS</div>
+<h1>写代码做视频，<br><em>越改越好吗？</em></h1>
+<p>让智能体渲染短片，回看画面，再改三次程序。<br>在 2,676 道原题上，平均匹配分从 <b>2.43</b> 升到 <b>2.61</b>，<br>但有 <b class="coral">41.2%</b> 的题目得分下降。</p>
+<div class="actions"><a class="primary" href="#explore">逐题看四版 <span>↓</span></a><a href="#results">查看统计结果　↘</a></div></div>
+<div class="feature film"><div class="deck"><span><i></i> 同步回放　 /　<small id="heroID"></small></span><span>04 S　 12 FPS</span></div>
+<div class="quad"><video muted playsinline loop preload="auto" id="heroVid" aria-label="四轮视频同步播放"></video><b>R0</b><b>R1</b><b>R2</b><b>R3</b></div>
+<div class="deck"><button class="play" id="heroPlay" aria-label="播放或暂停">Ⅱ</button><a href="#explore" id="heroName"></a><div class="radios" id="heroChoices"></div></div></div>
+</section>
+<div class="shell facts"><div><b>05</b><span>公开题库<br>逐行覆盖</span></div><div><b>2,754</b><span>生成任务<br>含 78 道改写</span></div><div><b>11,016</b><span>原片文件<br>四轮全部解码</span></div><div><b>10,109</b><span>不同像素序列<br>保留未变化版本</span></div></div>
+<section class="shell section" id="results">
+<div class="kicker">01　 /　 REVISION EFFECT</div>
+<div class="head"><h2>第几次修改最有用？</h2><div class="tabs" id="metric"><button data-k="judge" class="on">模型匹配分</button><button data-k="clip">CLIP 相似度</button><button data-k="mad">帧差</button></div></div>
+<p class="intro" id="metricExplain"></p>
+<div class="dashboard"><div class="panel track"><div class="deck"><strong id="trackTitle"></strong><span id="trackN"></span></div><div id="plot"></div><div id="steps"></div></div>
+<div class="panel bands"><div class="deck"><strong>末版减首版</strong><span>配对 95% 区间</span></div><div id="intervals"></div><p>点选数据集切换左图。细线是区间，竖虚线为零。</p></div></div>
+<div class="rail"><div id="bar"></div><div id="barlabel"></div></div>
+<p class="note">主表按原题行等权汇总。组合题占比最高，整体趋势会受题库构成影响。以题目为单位做 10,000 次配对自助抽样，区间仅描述当前题集中的差异，未计入评委、程序作者和随机种子的变化。<a href="full/data/summary.json">完整统计 ↗</a></p>
+</section>
+<section class="shell section" id="explore">
+<div class="kicker">02　 /　 ALL 2,754 TASKS</div><h2>同一道题，把时间对齐</h2>
+<p class="intro">左上是首稿，按行排列到右下的第三次修改。一次拖动同时定位四个版本。可以输入编号、英文关键词或按数据集筛选。</p>
+<div class="filters"><select id="suite" aria-label="数据集"></select><select id="trend" aria-label="变化范围"><option value="all">全部任务</option><option value="up">匹配分上升</option><option value="down">匹配分下降</option><option value="same">匹配分持平</option><option value="adapt">改写题</option><option value="review">有复核记录</option></select><input id="query" type="search" placeholder="搜索 K0237、apple、bridge …" aria-label="搜索编号或英文提示词"><button id="reset">重置</button></div>
+<div class="presets" id="bookmarks"></div>
+<div class="playerpanel">
+<div class="film"><div class="deck"><div><button id="prev" aria-label="上一题">←</button><span id="pos" aria-live="polite"></span><button id="next" aria-label="下一题">→</button></div><button id="random">随机一题</button></div>
+<div class="quad" id="screen"><video id="sample" muted playsinline loop preload="metadata" aria-label="当前题四轮同步预览"></video><b>R0 首稿</b><b>R1</b><b>R2</b><b>R3</b></div>
+<div class="deck controls"><button id="play" class="play" aria-label="播放或暂停">▶</button><input type="range" min="0" max="47" value="0" step="1" aria-label="同步帧位置" id="scrub"><span id="clock">01 / 48</span><button id="full" aria-label="全屏"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/></svg></button></div></div>
+<aside class="panel" id="detail"><div class="kicker" id="clipMeta"></div><h3 id="prompt"></h3><p id="type"></p><div id="rounds"></div><div id="annotation"></div><div class="actions"><a id="copy" href="#explore">本题链接 ↗</a><a id="orig" href="#download">下载本组原片 ↓</a></div></aside>
 </div>
+<div class="caution"><strong>评委也会看错</strong><p>在 <button data-case="K1400">K1400</button> 中，五把椅子没有按要求围住篝火，评分却从 0.04 升到 3.61。<button data-case="T0050">T0050</button> 把风车修成了灯塔，评分反而略降。两位独立模型评审还复核了 30 对打乱顺序的首末版，60 条短片里有 56 条给出相同整数分。两位评审来自同一模型家族，样本也很小。<a href="full/data/reviews.json">查看评语 ↗</a></p></div>
 </section>
-<div class="wrap facts"><div><strong>06</strong><span>公开基准<br>含独立 VBench</span></div><div><strong>486</strong><span>本次新渲染<br>含各轮与开发集</span></div><div><strong>33</strong><span>开放动画题<br>每题保留三版</span></div><div><strong>03</strong><span>最多修改轮数<br>限台球扩展组</span></div></div>
-<section class="wrap block" id="findings">
-<div class="kicker">01　 /　 FINDINGS</div>
-<h2>改对了什么？</h2>
-<p class="intro">33 道开放题中，画面完成度从 4.03 升至 4.82，运动自然性从 3.68 升至 4.44，满分均为 5。逐项核对题意时，改善只集中在 VideoPhy 的五道题。下面三张图用不同的标准检验修改效果。</p>
-<div id="graphs" class="graphs"></div>
-<div class="note" id="conclusion"></div>
-<details class="analytics"><summary>展开分组结果、置信区间与评审一致性</summary><div id="scores"></div></details>
-<div class="case"><div><div class="kicker">FRAME 08　 /　 P02</div><h3>漏看一帧，结论就变了</h3>
-<p>篮球回弹是唯一检查分下降的开放题。两位评审在后两版分别对触地和反弹存疑。他们看到的画面从第 7 帧跳到第 14 帧。逐帧回看时，三版在第 8 帧都能看到篮球压扁贴地。</p>
-<p>组图按行排列首稿、一次修改和二次修改，各取第 6 至 10 帧。中央一列就是漏看的瞬间。第三位模型评审看过全部 72 帧后，三版均判通过。主分析保留原始评分。</p>
-<button class="jump" id="impact">定位到第 8 帧 ↘</button>　<a class="subtle" href="data/dense-reviews.json">补充复核数据 ↗</a></div>
-<a href="assets/contact.jpg" target="_blank" rel="noopener" aria-label="查看篮球落地五帧大图"><img loading="lazy" src="assets/contact.jpg" alt="三轮篮球落地组图，按列展示第6至10帧，中央第8帧均压扁贴地"></a></div>
+<section class="shell section" id="protocol">
+<div class="kicker">03　 /　 MEASUREMENT</div><h2>跑完了哪些，怎样打分？</h2>
+<p class="intro">五套公开输入清单均有四版成片。78 行用原创角色或通用场景替代，单独统计。自定义评分用于比较程序版本，无法直接与官方榜单对照。</p>
+<div id="suites"></div>
+<div class="columns"><div><h3>每轮都改了什么</h3><p>四个创作会话分工编写二维动画程序。作者看过提示和部分任务标注，按上一版解码画面抽查后修改共享代码。每题沿用同一随机种子，三次修改分别改变 2,312、2,349、2,696 段画面。相同像素的重复版本在题内沿用首次评分。</p></div>
+<div><h3>怎样独立评审</h3><p>Qwen2.5-VL-3B-Instruct 每次只看到英文要求与第 1、10、20、29、39、48 帧，无法看到轮次。取 0 到 4 五个数字的归一化概率加权平均。六帧可能漏掉碰撞、接触和中间变化。分数衡量可见内容匹配程度，不能据此判断真实物理或专业视频质量。</p></div></div>
+<div class="earlier"><div><div class="kicker">STUDY 01　 /　 ARCHIVE</div><h3>先导实验与独立 VBench</h3><p>486 条先导短片另用 640 × 360、18 fps。独立 VBench 记录中的五个种子是并行采样，未计入本页的修改轮次。</p></div><a class="pill" href="pilot.html">进入早期实验 ↗</a></div>
 </section>
-<section class="block viewer" id="viewer"><div class="wrap">
-<div class="kicker">02　 /　 REPLAY</div>
-<div class="row"><h2>把每一轮放在一起</h2><a class="subtle" href="data/clips.csv" download>下载逐片数据 ↓</a></div>
-<div id="groups" role="group" aria-label="选择实验"></div>
-<div class="selectline"><select aria-label="选择题目" id="pick"></select><button id="last" aria-label="上一题">←</button><button id="more" aria-label="下一题">→</button><span id="pcount"></span></div>
-<p id="prompt" lang="en"></p><div id="checks"></div>
-<div id="videos"></div>
-<div class="timeline"><button id="play" aria-label="播放或暂停所有版本">▶</button><button id="back" aria-label="上一帧">−1</button><input aria-label="同步时间轴" type="range" id="seek" min="0" max="71" value="0" step="1"><button id="forward" aria-label="下一帧">+1</button><output id="tc"></output><select id="speed" aria-label="播放速度"><option value="1">1 ×</option><option value=".5">0.5 ×</option><option value=".25">0.25 ×</option></select></div>
-<div id="notes"></div><p class="hint" id="mode"></p><div id="evidence"></div>
-</div></section>
-<section class="wrap block" id="benchmarks"><div class="kicker">03　 /　 BENCHMARKS</div><h2>从题库到实验</h2>
-<p class="intro">点击一行回到对应的样片。四组开放题按类型定向选取，数量不足以代表整套题库。文字实验覆盖带文字标签的全部条目。</p>
-<div id="catalog"></div>
-<div class="vb" id="vbench"><div><div class="kicker">SEPARATE RUN　 /　 VBench v1</div><h2>稳定和生动是两回事</h2><div id="vbcopy"></div><a class="link" href="data/vbench.json">查看快照与分母 ↗</a></div><div id="vbars"></div></div>
-</section>
-<section class="wrap block" id="method"><div class="kicker">04　 /　 METHOD</div><h2>这项实验能说明什么？</h2>
-<div class="methodgrid"><article><h3>同题追踪</h3><p>四个独立创作会话分别负责四套开放题，使用 Python、Cairo、OpenCV 和 FFmpeg 等工具。各会话先看到题目、写下检查项，再做首稿。每轮从已编码成片抽帧，记录观察，编辑程序后重新渲染。所有版本保留，包含退步和失败。每片 640 × 360，18 fps，4 秒，无声。</p></article><article><h3>独立看图</h3><p id="reviewmethod"></p></article><article><h3>工具测量</h3><p>文字题输入含目标字符串，OCR 只测可读性。台球用简化的刚体模拟器，评测目标是第 45 帧前后两帧内，橙球在指定角袋消失且白球留台。控制器能够访问模拟器。</p></article><article><h3>边界与偏差</h3><p>程序会针对已知题目编写。一题只有一条修改路径，后续版本也投入了更多计算和创作时间。实验不能分离轮数、反馈和工具各自的因果作用，也不能用来推断通用视频模型的排名。</p></article></div>
-<div class="resources"><h3>带走数据与代码</h3><p>全部图表可由逐题数据复算。英文报告附实验设置、逐帧证据、局限与参考文献。</p>
-<div class="actions"><a class="primary" href="report.pdf">阅读 PDF ↗</a><a href="summary-zh.md" download>中文摘要 ↓</a><a href="overleaf.html">在 Overleaf 打开 ↗</a><a href="overleaf.zip" download>LaTeX 项目 ↓</a><a href="reproduce.zip" download>代码与数据 ↓</a><a href="data/checksums.csv" download>视频清单 ↓</a></div></div>
-<div id="sources"></div></section>
-</main>
-<footer><div class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="">Agent Video Lab</a><span>程序动画实验　 /　 2026.12</span><a href="#top">返回顶部 ↑</a></div></footer>
-<script src="data/study.js"></script><script src="assets/app.js"></script>
-</body></html>
+<section class="shell section" id="download"><div class="kicker">04　 /　 OPEN MATERIALS</div><h2>从一帧追到一行结果</h2>
+<p class="intro">预览将四版拼成 640 × 360 同步画面。原片均为静音 H.264、512 × 288、12 fps、4 秒。每个下载包附逐条清单、输入、种子和 SHA-256。</p>
+<div class="resources"><div><h3>研究报告</h3><a href="full/report.pdf">完整 PDF ↗</a><a href="https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fchengy12.github.io%2Fagent-video-lab%2Ffull%2Foverleaf.zip">导入 Overleaf ↗</a><a href="full/overleaf.zip">LaTeX 项目包 ↓</a><a href="full/summary-zh.md">中文摘要 ↗</a></div>
+<div><h3>逐条证据</h3><a href="full/data/videos.csv">11,016 条明细 ↓</a><a href="full/data/raw.jsonl" download>原始模型输出 ↓</a><a href="full/data/categories.json">分类统计 ↗</a><a href="full/data/ocr.json">文字识别明细 ↗</a></div>
+<div><h3>复现与下载</h3><a href="https://github.com/CHENGY12/agent-video-lab">GitHub 仓库 ↗</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/tag/full-v1">五组原始视频 ↗</a><a href="full/reproduce.zip">生成和评测代码 ↓</a><a href="full/data/SHA256SUMS">压缩包校验值 ↗</a></div></div></section></main>
+<footer><div class="shell"><span>Agent Video Lab　/　02</span><a href="full/Noto-Emoji-LICENSE.txt">图形素材 Noto Emoji · Apache 2.0</a><a href="#top">回到顶部 ↑</a></div></footer>
+<script src="full/data/study.js"></script><script src="full/app.js"></script></body></html>

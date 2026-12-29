@@ -1,10 +1,36 @@
 # Agent Video Lab
 
-How much does a video improve when a code-writing agent sees its output and edits the program? Explore 486 silent four-second clips and the paired evidence behind them. The Chinese interface and embedded metadata also work offline. Open `index.html` in a browser with H.264 support.
+[Interactive study](https://chengy12.github.io/agent-video-lab/) · [11-page report](full/report.pdf) · [中文摘要](full/summary-zh.md) · [Open in Overleaf](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fchengy12.github.io%2Fagent-video-lab%2Ffull%2Foverleaf.zip) · [Full-resolution clips](https://github.com/CHENGY12/agent-video-lab/releases/tag/full-v1)
 
-[Interactive comparison](index.html) · [Nine-page paper](report.pdf) · [中文摘要](summary-zh.md) · [36-second reel](reel.mp4) · [Overleaf project](overleaf.zip) · [Source and reproduction package](reproduce.zip)
+Four Codex sessions authored animation programs for five public prompt collections. The authors reviewed selected frames and changed shared code between four complete renders. The site puts the four versions of every row on the same timeline. Open index.html offline in a browser with H.264 playback, or follow a case such as [K0261](https://chengy12.github.io/agent-video-lab/#case-K0261) or [T0050](https://chengy12.github.io/agent-video-lab/#case-T0050).
 
-## Scope
+## Study 02 · Full input coverage
+
+| Collection | Rows rendered | Original prompts retained | Four versions | Mean score change on original rows |
+| --- | ---: | ---: | ---: | ---: |
+| T2V-CompBench | 1,400 | 1,399 | 5,600 | +0.207 |
+| PhyGenBench | 160 | 160 | 640 | +0.191 |
+| VideoPhy, distinct captions | 344 | 344 | 1,376 | +0.047 |
+| TC-Bench, text to video | 150 | 150 | 600 | +0.142 |
+| EvalCrafter | 700 | 623 | 2,800 | +0.168 |
+| Total | 2,754 | 2,676 | 11,016 | +0.173 |
+
+The round-blind six-frame Qwen2.5-VL-3B-Instruct judge gave an average expected match score of 2.434, 2.491, 2.569 and 2.607 out of four. The paired mean gain was 0.173 with a 95% row bootstrap interval of [0.145, 0.202]. The median gain was 0.026. Scores fell on 1,102 original rows. The VideoPhy interval includes zero.
+
+These are task-aware, stylized programs developed on the public inputs, including selected annotations. We report 78 substitutions separately. The comparison uses local evaluation protocols, together with two reproduced EvalCrafter CLIP components. It does not establish official leaderboard results or generalization to unseen prompts.
+
+- [Per-clip scores and hashes](full/data/videos.csv), [paired intervals](full/data/summary.json), [category breakdown](full/data/categories.json) and [raw local inference records](full/data/raw.jsonl)
+- [Two masked model reviews of 60 clips](full/data/reviews.json), [OCR output](full/data/ocr.json) and [preview checks](full/data/preview-checks.json)
+- [Renderer, model evaluation and replay package](full/reproduce.zip), [report sources](full/overleaf.zip) and [master archive checksums](full/data/SHA256SUMS)
+- [Noto Emoji artwork](https://github.com/googlefonts/noto-emoji/tree/3f09871afd5de7289104b2feb6192f5c196af32a/2D/svg), rasterized and partly recolored, with its [Apache 2.0 license](full/Noto-Emoji-LICENSE.txt)
+
+## Study 01 · Pilot and separate VBench snapshot
+
+How much does a video improve when a code-writing agent sees its output and edits the program? Explore 486 silent four-second clips and the paired evidence behind them. The Chinese interface and embedded metadata also work offline. Open `pilot.html` in a browser with H.264 support.
+
+[Interactive comparison](pilot.html) · [Nine-page paper](report.pdf) · [中文摘要](summary-zh.md) · [36-second reel](reel.mp4) · [Overleaf project](overleaf.zip) · [Source and reproduction package](reproduce.zip)
+
+### Scope
 
 | Experiment | Evaluation units | Clips |
 | --- | ---: | ---: |
@@ -14,13 +40,13 @@ How much does a video improve when a code-writing agent sees its output and edit
 
 The separate [VBench snapshot](data/vbench.json) is reported for context. Its 6,610 dimension-level records cover 4,590 distinct videos. Seeds are not revision rounds. No cross-benchmark aggregate is used.
 
-## Findings
+### Findings
 
 Checklist performance rose from 187/198 to 196/198 individual decisions. Five prompt-level gains came from VideoPhy. The only loss was sensitive to frame sampling. On the 40 text test cases, full-frame OCR passed all five time points on 8, 18 and 19 clips. The post hoc reading experiment changed location, deskewing, scale and segmentation, with much higher results. For the 48 fresh shots, the four controllers succeeded within two frames on 12, 36, 36 and 48 layouts.
 
 These are task-aware procedural animations. The authors knew the prompts. The experiment uses customized checks and does not supply official leaderboard scores, blind human judgments or compute-matched causal estimates.
 
-## Files
+### Files
 
 - [Data and checksums](data/checksums.csv) provide 486 independent file digests and decoded metadata. [Clip data](data/clips.csv) connect them with their respective evaluation units.
 - [Original reviews](data/reviews.json) and [post hoc full-frame review](data/dense-reviews.json) retain separate judgments. [Source snapshots](data/references.json) identify the benchmark inputs.
