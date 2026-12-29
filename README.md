@@ -1,5 +1,12 @@
 # Agent Video Lab
 
+## When should a video agent change tools?
+
+[Study 05 screening room](https://chengy12.github.io/agent-video-lab/scale/) · [Report](scale/report.pdf) · [Overleaf source](scale/overleaf.zip) · [Data](scale/data.zip) · [Render kit](scale/render-kit.zip) · [Full movies](https://github.com/CHENGY12/agent-video-lab/releases/tag/study-05)
+
+A four-pass CG rerun produced 18,200 movies from 4,550 prompts. Another 13,679 alternatives test per-case selection. Seven custom reshoots revisit visible failures. The page synchronizes the previous final, R0–R3 and the automatic choice for every prompt. Published systems use archived evidence. The hand-tuned cases remain separate from the main experiment.
+
+
 ## How close can code get to live action?
 
 [Screening room](https://chengy12.github.io/agent-video-lab/realism/) · [Revised edit](realism/cut.mp4) · [Four-way comparison](realism/compare.mp4) · [Report](realism/report.pdf) · [Reproduction kit](realism/render-kit.zip)

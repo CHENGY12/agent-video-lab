@@ -1,0 +1,242 @@
+panel,model,setting,measure,source_value,display_multiplier,display_value,display_scale,source,url
+comp,ModelScope,base,spatial,0.4118,1,0.4118,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,ModelScope,base,motion,0.2408,1,0.2408,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,ModelScope,base,numeracy,0.1986,1,0.1986,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,ZeroScope,base,spatial,0.4287,1,0.4287,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,ZeroScope,base,motion,0.2454,1,0.2454,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,ZeroScope,base,numeracy,0.2408,1,0.2408,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,AnimateDiff,base,spatial,0.392,1,0.392,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,AnimateDiff,base,motion,0.2227,1,0.2227,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,AnimateDiff,base,numeracy,0.1767,1,0.1767,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Show-1,base,spatial,0.4544,1,0.4544,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Show-1,base,motion,0.2291,1,0.2291,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Show-1,base,numeracy,0.3086,1,0.3086,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,VideoCrafter2,base,spatial,0.4838,1,0.4838,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,VideoCrafter2,base,motion,0.2259,1,0.2259,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,VideoCrafter2,base,numeracy,0.333,1,0.333,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,T2V-Turbo-V2,base,spatial,0.5025,1,0.5025,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,T2V-Turbo-V2,base,motion,0.2556,1,0.2556,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,T2V-Turbo-V2,base,numeracy,0.3261,1,0.3261,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Latte,base,spatial,0.434,1,0.434,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Latte,base,motion,0.2155,1,0.2155,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Latte,base,numeracy,0.232,1,0.232,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Open-Sora 1.2,base,spatial,0.5063,1,0.5063,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Open-Sora 1.2,base,motion,0.2468,1,0.2468,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Open-Sora 1.2,base,numeracy,0.3719,1,0.3719,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,CogVideoX-5B,base,spatial,0.5172,1,0.5172,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,CogVideoX-5B,base,motion,0.2658,1,0.2658,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,CogVideoX-5B,base,numeracy,0.3706,1,0.3706,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Mochi,base,spatial,0.548,1,0.548,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Mochi,base,motion,0.2334,1,0.2334,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Mochi,base,numeracy,0.2718,1,0.2718,0-1,"T2V-CompBench, CVPR 2025, Table 2",https://openaccess.thecvf.com/content/CVPR2025/papers/Sun_T2V-CompBench_A_Comprehensive_Benchmark_for_Compositional_Text-to-video_Generation_CVPR_2025_paper.pdf#page=8
+comp,Wan2.1-14B,base,spatial,0.5709,1,0.5709,0-1,"TTOM, ICLR 2026, Table 1",https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6
+comp,Wan2.1-14B,base,motion,0.2696,1,0.2696,0-1,"TTOM, ICLR 2026, Table 1",https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6
+comp,Wan2.1-14B,base,numeracy,0.5113,1,0.5113,0-1,"TTOM, ICLR 2026, Table 1",https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6
+comp,Wan2.1-14B + TTOM,test-time optimization,spatial,0.6275,1,0.6275,0-1,"TTOM, ICLR 2026, Table 1",https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6
+comp,Wan2.1-14B + TTOM,test-time optimization,motion,0.4922,1,0.4922,0-1,"TTOM, ICLR 2026, Table 1",https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6
+comp,Wan2.1-14B + TTOM,test-time optimization,numeracy,0.5881,1,0.5881,0-1,"TTOM, ICLR 2026, Table 1",https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6
+comp,CogVideoX-5B + TTOM,test-time optimization,spatial,0.6173,1,0.6173,0-1,"TTOM, ICLR 2026, Table 1",https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6
+comp,CogVideoX-5B + TTOM,test-time optimization,motion,0.4351,1,0.4351,0-1,"TTOM, ICLR 2026, Table 1",https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6
+comp,CogVideoX-5B + TTOM,test-time optimization,numeracy,0.5081,1,0.5081,0-1,"TTOM, ICLR 2026, Table 1",https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6
+comp,Wan2.2-T2V-A14B,base,spatial,61.63,0.01,0.6163,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B,base,motion,30.4,0.01,0.304,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B,base,numeracy,54.38,0.01,0.5438,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + official PE,official prompt enhancement,spatial,63.4,0.01,0.634,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + official PE,official prompt enhancement,motion,31.8,0.01,0.318,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + official PE,official prompt enhancement,numeracy,60.23,0.01,0.6023,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + anchored PE,anchored prompt enhancement,spatial,70.25,0.01,0.7025,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + anchored PE,anchored prompt enhancement,motion,43.03,0.01,0.4303,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + anchored PE,anchored prompt enhancement,numeracy,59.05,0.01,0.5905,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + anchored PE + schema-aligned DiT,prompt enhancement and fine-tuning,spatial,68.63,0.01,0.6863,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + anchored PE + schema-aligned DiT,prompt enhancement and fine-tuning,motion,49.06,0.01,0.4906,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + anchored PE + schema-aligned DiT,prompt enhancement and fine-tuning,numeracy,63.62,0.01,0.6362,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + CAPE-T2V,prompt enhancement and fine-tuning,spatial,70.43,0.01,0.7043,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + CAPE-T2V,prompt enhancement and fine-tuning,motion,48.82,0.01,0.4882,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-T2V-A14B + CAPE-T2V,prompt enhancement and fine-tuning,numeracy,62.83,0.01,0.6283,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3,base,spatial,53.02,0.01,0.5302,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3,base,motion,27.0,0.01,0.27,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3,base,numeracy,28.11,0.01,0.2811,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + official PE,official prompt enhancement,spatial,61.68,0.01,0.6168,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + official PE,official prompt enhancement,motion,34.91,0.01,0.3491,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + official PE,official prompt enhancement,numeracy,47.39,0.01,0.4739,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + anchored PE,anchored prompt enhancement,spatial,70.62,0.01,0.7062,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + anchored PE,anchored prompt enhancement,motion,33.36,0.01,0.3336,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + anchored PE,anchored prompt enhancement,numeracy,46.52,0.01,0.4652,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + anchored PE + schema-aligned DiT,prompt enhancement and fine-tuning,spatial,68.81,0.01,0.6881,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + anchored PE + schema-aligned DiT,prompt enhancement and fine-tuning,motion,34.17,0.01,0.3417,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + anchored PE + schema-aligned DiT,prompt enhancement and fine-tuning,numeracy,53.17,0.01,0.5317,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + CAPE-T2V,prompt enhancement and fine-tuning,spatial,70.65,0.01,0.7065,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + CAPE-T2V,prompt enhancement and fine-tuning,motion,34.68,0.01,0.3468,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,LTX-2.3 + CAPE-T2V,prompt enhancement and fine-tuning,numeracy,53.26,0.01,0.5326,0-1,"CAPE-T2V, Table 8",https://arxiv.org/html/2608.03046v1
+comp,Wan2.2-A14B,base,spatial,0.652,1,0.652,0-1,"GraphSteer, Table 1",https://arxiv.org/html/2611.37241v1
+comp,Wan2.2-A14B,base,numeracy,0.594,1,0.594,0-1,"GraphSteer, Table 1",https://arxiv.org/html/2611.37241v1
+comp,Wan2.2-A14B + GraphSteer,scene graph steering,spatial,0.674,1,0.674,0-1,"GraphSteer, Table 1",https://arxiv.org/html/2611.37241v1
+comp,Wan2.2-A14B + GraphSteer,scene graph steering,numeracy,0.597,1,0.597,0-1,"GraphSteer, Table 1",https://arxiv.org/html/2611.37241v1
+comp,Wan2.1-14B,base,spatial,0.569,1,0.569,0-1,"GraphSteer, Table 5",https://arxiv.org/html/2611.37241v1
+comp,Wan2.1-14B,base,numeracy,0.502,1,0.502,0-1,"GraphSteer, Table 5",https://arxiv.org/html/2611.37241v1
+comp,HunyuanVideo,base,spatial,0.61,1,0.61,0-1,"GraphSteer, Table 5",https://arxiv.org/html/2611.37241v1
+comp,HunyuanVideo,base,numeracy,0.313,1,0.313,0-1,"GraphSteer, Table 5",https://arxiv.org/html/2611.37241v1
+comp,HunyuanVideo + GraphSteer,scene graph steering,spatial,0.715,1,0.715,0-1,"GraphSteer, Table 5",https://arxiv.org/html/2611.37241v1
+comp,HunyuanVideo + GraphSteer,scene graph steering,numeracy,0.281,1,0.281,0-1,"GraphSteer, Table 5",https://arxiv.org/html/2611.37241v1
+comp,CogVideoX-5B,base,spatial,0.545,1,0.545,0-1,"GraphSteer, Table A6",https://arxiv.org/html/2611.37241v1
+comp,CogVideoX-5B,base,motion,0.243,1,0.243,0-1,"GraphSteer, Table A6",https://arxiv.org/html/2611.37241v1
+comp,CogVideoX-5B,base,numeracy,0.278,1,0.278,0-1,"GraphSteer, Table A6",https://arxiv.org/html/2611.37241v1
+comp,CogVideoX-5B + GraphSteer,scene graph steering,spatial,0.631,1,0.631,0-1,"GraphSteer, Table A6",https://arxiv.org/html/2611.37241v1
+comp,CogVideoX-5B + GraphSteer,scene graph steering,motion,0.253,1,0.253,0-1,"GraphSteer, Table A6",https://arxiv.org/html/2611.37241v1
+comp,CogVideoX-5B + GraphSteer,scene graph steering,numeracy,0.346,1,0.346,0-1,"GraphSteer, Table A6",https://arxiv.org/html/2611.37241v1
+wisa,VideoCrafter2,,mat_sa,0.47,100,47,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,VideoCrafter2,,mat_pc,0.36,100,36,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,OpenSora,,mat_sa,0.21,100,21,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,OpenSora,,mat_pc,0.35,100,35,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,HunyuanVideo,,mat_sa,0.46,100,46,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,HunyuanVideo,,mat_pc,0.28,100,28,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Cosmos-Diffusion-7B,,mat_sa,0.52,100,52,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Cosmos-Diffusion-7B,,mat_pc,0.27,100,27,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Cosmos-Diffusion-7B,,phy_sa,0.41,100,41,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Cosmos-Diffusion-7B,,phy_pc,0.24,100,24,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B,,mat_sa,0.57,100,57,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B,,mat_pc,0.41,100,41,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B,,phy_sa,0.34,100,34,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B,,phy_pc,0.42,100,42,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B + PhyT2V,,mat_sa,0.59,100,59,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B + PhyT2V,,mat_pc,0.42,100,42,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B + PhyT2V,,phy_sa,0.38,100,38,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B + PhyT2V,,phy_pc,0.42,100,42,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B-WISA,,mat_sa,0.62,100,62,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B-WISA,,mat_pc,0.45,100,45,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B-WISA,,phy_sa,0.39,100,39,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,CogVideoX-5B-WISA,,phy_pc,0.45,100,45,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Wan2.1-14B,,mat_sa,0.54,100,54,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Wan2.1-14B,,mat_pc,0.31,100,31,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Wan2.1-14B,,phy_sa,0.39,100,39,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Wan2.1-14B,,phy_pc,0.28,100,28,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Wan2.1-14B-WISA,,mat_sa,0.6,100,60,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Wan2.1-14B-WISA,,mat_pc,0.36,100,36,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Wan2.1-14B-WISA,,phy_sa,0.42,100,42,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+wisa,Wan2.1-14B-WISA,,phy_pc,0.33,100,33,confidence x 100,WISA · 表 1,https://papers.nips.cc/paper_files/paper/2025/file/0856bc553d3e3b9827e5140d0ad3bf8d-Paper-Conference.pdf#page=8
+eval,ModelScope,base,quality,53.09,1,53.09,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,ModelScope,base,t2v_align,54.46,1,54.46,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,ModelScope,base,motion,52.47,1,52.47,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,ModelScope,base,temporal,57.8,1,57.8,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,ZeroScope,base,quality,53.41,1,53.41,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,ZeroScope,base,t2v_align,51.21,1,51.21,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,ZeroScope,base,motion,53.61,1,53.61,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,ZeroScope,base,temporal,58.91,1,58.91,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,VideoCrafter1,base,quality,60.85,1,60.85,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,VideoCrafter1,base,t2v_align,61.95,1,61.95,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,VideoCrafter1,base,motion,53.08,1,53.08,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,VideoCrafter1,base,temporal,55.89,1,55.89,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,Show-1,base,quality,52.19,1,52.19,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,Show-1,base,t2v_align,62.07,1,62.07,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,Show-1,base,motion,53.74,1,53.74,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,Show-1,base,temporal,60.83,1,60.83,score,"EvalCrafter, CVPR 2024, Table 2",https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_EvalCrafter_Benchmarking_and_Evaluating_Large_Video_Generation_Models_CVPR_2024_paper.pdf#page=6
+eval,Wan2.2-A14B,base,quality,66.47,1,66.47,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-A14B,base,t2v_align,60.22,1,60.22,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-A14B,base,motion,54.58,1,54.58,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-A14B,base,temporal,63.1,1,63.1,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-A14B,base,reported_total,244.37,1,244.37,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-5B,base,quality,61.48,1,61.48,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-5B,base,t2v_align,55.63,1,55.63,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-5B,base,motion,54.0,1,54,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-5B,base,temporal,61.93,1,61.93,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-5B,base,reported_total,233.04,1,233.04,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-14B,base,quality,66.25,1,66.25,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-14B,base,t2v_align,56.78,1,56.78,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-14B,base,motion,53.97,1,53.97,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-14B,base,temporal,63.93,1,63.93,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-14B,base,reported_total,240.93,1,240.93,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-1.3B,base,quality,65.78,1,65.78,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-1.3B,base,t2v_align,56.51,1,56.51,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-1.3B,base,motion,53.36,1,53.36,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-1.3B,base,temporal,63.22,1,63.22,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-1.3B,base,reported_total,238.87,1,238.87,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-13B,base,quality,64.08,1,64.08,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-13B,base,t2v_align,51.99,1,51.99,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-13B,base,motion,56.0,1,56,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-13B,base,temporal,65.04,1,65.04,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-13B,base,reported_total,237.11,1,237.11,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-2B,base,quality,56.31,1,56.31,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-2B,base,t2v_align,46.78,1,46.78,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-2B,base,motion,54.96,1,54.96,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-2B,base,temporal,62.76,1,62.76,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-2B,base,reported_total,220.81,1,220.81,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-1.3B + MILD,distillation,quality,66.84,1,66.84,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-1.3B + MILD,distillation,t2v_align,57.89,1,57.89,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-1.3B + MILD,distillation,motion,54.58,1,54.58,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-1.3B + MILD,distillation,temporal,63.79,1,63.79,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.1-1.3B + MILD,distillation,reported_total,243.1,1,243.1,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-5B + MILD,distillation,quality,63.76,1,63.76,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-5B + MILD,distillation,t2v_align,59.12,1,59.12,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-5B + MILD,distillation,motion,54.43,1,54.43,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-5B + MILD,distillation,temporal,62.79,1,62.79,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2-5B + MILD,distillation,reported_total,240.1,1,240.1,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-2B + MILD,distillation,quality,56.58,1,56.58,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-2B + MILD,distillation,t2v_align,48.41,1,48.41,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-2B + MILD,distillation,motion,55.3,1,55.3,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-2B + MILD,distillation,temporal,64.51,1,64.51,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,LTX-Video-2B + MILD,distillation,reported_total,224.8,1,224.8,score,"MILD, Table 2",https://arxiv.org/html/2609.34371v1
+eval,Wan2.2 (size unspecified),base,quality,65.17,1,65.17,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,Wan2.2 (size unspecified),base,t2v_align,73.05,1,73.05,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,Wan2.2 (size unspecified),base,motion,53.79,1,53.79,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,Wan2.2 (size unspecified),base,temporal,61.85,1,61.85,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,Wan2.2 (size unspecified) + SCMAPR,prompt refinement,quality,70.23,1,70.23,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,Wan2.2 (size unspecified) + SCMAPR,prompt refinement,t2v_align,76.94,1,76.94,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,Wan2.2 (size unspecified) + SCMAPR,prompt refinement,motion,54.85,1,54.85,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,Wan2.2 (size unspecified) + SCMAPR,prompt refinement,temporal,64.93,1,64.93,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,LaVie,base,quality,64.81,1,64.81,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,LaVie,base,t2v_align,69.6,1,69.6,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,LaVie,base,motion,53.19,1,53.19,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,LaVie,base,temporal,60.87,1,60.87,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,LaVie + SCMAPR,prompt refinement,quality,68.84,1,68.84,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,LaVie + SCMAPR,prompt refinement,t2v_align,75.42,1,75.42,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,LaVie + SCMAPR,prompt refinement,motion,53.87,1,53.87,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+eval,LaVie + SCMAPR,prompt refinement,temporal,62.56,1,62.56,score,"SCMAPR, ACL Findings 2026, Table 2",https://aclanthology.org/2026.findings-acl.345.pdf#page=6
+v2_human,Wan2.1-14B,expanded,joint,32.6,1,32.6,percent,VideoPhy-2 · 表 2,https://arxiv.org/html/2503.06800v1
+v2_human,Wan2.1-14B,expanded,hard,21.9,1,21.9,percent,VideoPhy-2 · 表 2,https://arxiv.org/html/2503.06800v1
+v2_human,CogVideoX-5B,expanded,joint,25.0,1,25.0,percent,VideoPhy-2 · 表 2,https://arxiv.org/html/2503.06800v1
+v2_human,CogVideoX-5B,expanded,hard,0.0,1,0.0,percent,VideoPhy-2 · 表 2,https://arxiv.org/html/2503.06800v1
+v2_human,Cosmos-Diffusion-7B,expanded,joint,24.1,1,24.1,percent,VideoPhy-2 · 表 2,https://arxiv.org/html/2503.06800v1
+v2_human,Cosmos-Diffusion-7B,expanded,hard,10.9,1,10.9,percent,VideoPhy-2 · 表 2,https://arxiv.org/html/2503.06800v1
+v2_human,HunyuanVideo-13B,original,joint,17.2,1,17.2,percent,VideoPhy-2 · 表 2,https://arxiv.org/html/2503.06800v1
+v2_human,HunyuanVideo-13B,original,hard,6.2,1,6.2,percent,VideoPhy-2 · 表 2,https://arxiv.org/html/2503.06800v1
+v2_human,VideoCrafter2,original,joint,10.5,1,10.5,percent,VideoPhy-2 · 表 2,https://arxiv.org/html/2503.06800v1
+v2_human,VideoCrafter2,original,hard,2.9,1,2.9,percent,VideoPhy-2 · 表 2,https://arxiv.org/html/2503.06800v1
+phyevolve,Cosmos-Predict2.5,,sa,28.3,1,28.3,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,Cosmos-Predict2.5,,pc,58.6,1,58.6,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,Cosmos-Predict2.5,,joint,22.7,1,22.7,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,Cosmos-Predict2.5,,hard,7.8,1,7.8,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,HunyuanVideo,,sa,25.3,1,25.3,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,HunyuanVideo,,pc,73.6,1,73.6,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,HunyuanVideo,,joint,22.5,1,22.5,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,HunyuanVideo,,hard,6.7,1,6.7,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,CogVideoX-5B,,sa,30.2,1,30.2,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,CogVideoX-5B,,pc,69.2,1,69.2,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,CogVideoX-5B,,joint,25.9,1,25.9,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,CogVideoX-5B,,hard,5.0,1,5.0,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,LTX-Video-2.5,,sa,28.8,1,28.8,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,LTX-Video-2.5,,pc,54.7,1,54.7,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,LTX-Video-2.5,,joint,22.2,1,22.2,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,LTX-Video-2.5,,hard,3.9,1,3.9,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,LTX-Video-2B,,sa,22.9,1,22.9,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,LTX-Video-2B,,pc,74.3,1,74.3,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,LTX-Video-2B,,joint,21.4,1,21.4,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,LTX-Video-2B,,hard,4.4,1,4.4,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,Wan2.2-TI2V-5B,,sa,29.6,1,29.6,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,Wan2.2-TI2V-5B,,pc,56.7,1,56.7,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,Wan2.2-TI2V-5B,,joint,24.9,1,24.9,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+phyevolve,Wan2.2-TI2V-5B,,hard,7.2,1,7.2,percent,PhyEvolve · 表 5,https://arxiv.org/html/2610.30717v1
+videophy_human,CogVideoX-5B,,sa,63.3,1,63.3,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,CogVideoX-5B,,pc,53.0,1,53,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,CogVideoX-5B,,joint,39.6,1,39.6,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,VideoCrafter2,,sa,48.5,1,48.5,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,VideoCrafter2,,pc,34.6,1,34.6,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,VideoCrafter2,,joint,19.0,1,19.0,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,CogVideoX-2B,,sa,47.2,1,47.2,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,CogVideoX-2B,,pc,34.1,1,34.1,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,CogVideoX-2B,,joint,18.6,1,18.6,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,LaVIE,,sa,48.7,1,48.7,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,LaVIE,,pc,28.0,1,28,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,LaVIE,,joint,15.7,1,15.7,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,OpenSora,,sa,18.0,1,18,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,OpenSora,,pc,23.5,1,23.5,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2
+videophy_human,OpenSora,,joint,4.9,1,4.9,percent,VideoPhy · 表 3,https://arxiv.org/html/2406.03520v2

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1011">
+<title>更像实拍，也更符合题意吗？ · Agent Video Lab 05</title>
+<meta name="description" content="7 套公开视频基准与 1 套自建压力测试。4,550 道题，18,200 段主实验视频和 13,679 段备选，逐条同步播放，对照旧版、修改轮数与公开扩散模型。">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../"><i></i>AGENT VIDEO LAB <em>05</em></a><nav><a href="#viewer">逐题对照</a><a href="#passes">修改轮数</a><a href="#routing">逐题换方案</a><a href="#published">公开模型</a><a href="#files">数据</a></nav><a class="link" href="report.pdf">研究报告 ↗</a></div></header>
+<main class="wrap">
+<section class="intro">
+<div class="eyebrow">STUDY 05　 /　 GENERATION AT SCALE</div>
+<div class="title"><h1>更像实拍，<br>也更符合题意吗<span>？</span></h1>
+<div class="summary"><p>逐题试拍后，六帧符合度从 1.75 升到 2.17，摄影风格分却下降了。换一套工具，哪些失误可以修好？</p><a class="button" href="#viewer">打开逐题放映室　↓</a> <a class="plain" href="reel.mp4">看 40 秒样片 ↗</a></div></div>
+<div class="hero"><video id="film" loop muted playsinline poster="poster.jpg" preload="metadata" src="compare.mp4" aria-label="旧方案末版与新版第三轮的同步样片"></video>
+<div class="tags"><b>旧版末轮</b><b>CG　/　R3</b></div><span class="middle"></span></div>
+<div class="caption"><button id="runFilm" aria-label="播放或暂停样片">Ⅱ</button><button id="heroId">M0302 ↗</button><span id="heroPrompt">Raindrops cause ripples in pond water.</span><small>精选 10 题 · 同步播放</small></div>
+<div class="stats"><div><strong>7 <span>+</span> 1</strong>公开基准与自建测试</div><div><strong>4,550</strong>同题对照</div><div><strong>18,200</strong>主实验 · 每题四版</div><div><strong>13,679</strong>额外候选 · 逐题试拍</div></div>
+</section>
+<section id="viewer">
+<div class="eyebrow">01　 /　 SCREENING ROOM</div>
+<h2>同一句话，六个版本</h2>
+<p class="dek">左右两侧可以独立选版本，共用同一条时间轴。用题号或英文关键词查找，也可以搜索方案名，或从整套题目中随机抽取。</p>
+<div class="tools"><select id="suite" aria-label="选择题库"><option value="">全部题库</option></select><input id="query" aria-label="题号或提示词" type="search" placeholder="如 M0049、a red apple、skateboard"><select id="caseSelect" aria-label="匹配的题目"></select><button id="shuffle">随机抽题 ⤨</button></div>
+<div class="show">
+<div class="topline"><div><b id="caseId"></b><span id="caseType"></span></div><div class="row"><button id="prev" aria-label="上一题">←</button><span id="position"></span><button id="next" aria-label="下一题">→</button></div></div>
+<h3 id="prompt"></h3>
+<div id="players"><div class="stage"><select aria-label="左侧版本" id="left"></select><canvas width="512" height="288" id="pane0"></canvas><div class="readout" id="meter0"></div></div><div class="stage"><select aria-label="右侧版本" id="right"></select><canvas width="512" height="288" id="pane1"></canvas><div class="readout" id="meter1"></div></div></div>
+<video playsinline muted loop preload="metadata" id="strip" aria-hidden="true"></video>
+<div class="track"><button id="play">播放</button><input id="seek" type="range" step="0.01" min="0" max="3.99" value="0" aria-label="同步进度"><span id="clock">0.00 / 4 s</span><button id="speed">1×</button></div>
+<div id="filmstrip"></div>
+<div class="caption"><span id="recipe"></span><button class="link" id="share">复制本题链接 ↗</button></div>
+<p class="fine" id="quality"></p><div id="takeLink" class="row"></div>
+<details class="weights"><summary>为什么选这个版本？</summary><div id="takeRanks"></div><p class="fine">在第 4、13、23、32、42 帧打分。综合分包含图文均值的 80% 与最弱帧的 20%，另计摄影风格奖励、旧片复用与异常运动扣分。比 R3 高出 0.0025 才换片。明确要求实拍感的提示排除浮雕，明确要求绘画的提示免除风格项和浮雕扣分。运动量为相邻画面像素平均绝对差。表中数值已四舍五入。</p></details>
+</div>
+<p class="fine">小窗从左至右依次为旧方案末版和 CG 初稿、修改一轮、两轮、三轮，最右为自动选出的版本 A。所有预览均从原片同步转码。各分数取自 512 × 288、12 fps、4 秒无声的原片。文字匹配是 CLIP 余弦相似度，摄影风格是模板差值，六帧评分范围为 0 至 4。缺失项显示为横线。</p>
+<div class="quick" id="quick"></div>
+</section>
+<section id="passes">
+<div class="eyebrow">02　 /　 REVISION HISTORY</div>
+<h2>哪一轮改得最有效？</h2>
+<p class="dek">在 4,066 道未改写的公开题上，CG 的平均图文匹配从 0.2470 提高到 0.2541。最大一步在 R1 到 R2。R2 到 R3 恰有 2,033 题上升、2,033 题下降。</p>
+<div class="split"><div class="chartcard"><div class="selectbar"><select id="cohort" aria-label="对比题库"></select><select id="measure" aria-label="选择指标"></select></div><div id="viz"></div><div id="effect"></div></div><div class="notes">
+<div><b>R0</b><span><strong>建立场景</strong>共享规则把提示词和部分标注转换成环境、几何体、角色与轨迹。</span></div>
+<div><b>R1</b><span><strong>接地与材质</strong>读取上版亮度、边界细节和运动量。使用反射、局部遮蔽和纹理。</span></div>
+<div><b>R2</b><span><strong>按题切换工具</strong>引入纹理网格、角色关节动作、水面和蒸汽。9 题转入专用物理场景。</span></div>
+<div><b>R3</b><span><strong>修正场景与运动</strong>调整道具、转场、镜头和阴影。对运动较快的通用场景进行子帧采样。</span></div>
+</div></div>
+<p class="fine">每轮同时改变代码、场景和计算预算。程序依据每条成片的测量结果调整部分参数，人工检查了部分画面。各题共享渲染代码和规则，开发时可见题目，部分场景也使用了给定标注。结果描述这条修改路径，无法单独估计增加一次智能体调用的因果效应。</p>
+</section>
+<section id="routing">
+<div class="eyebrow">03　 /　 MULTIPLE TAKES</div>
+<h2>换一种拍法，能救回多少？</h2>
+<p class="dek">每题从 R3 出发，额外试拍棚拍灯光、重新安排动作、旧片浮雕重光照三种方案。另有 29 题加入 Blender 路径追踪。用五帧比较题意、风格和稳定性，优势不足就保留 R3。</p>
+<div class="mixbox"><div class="mixbar" id="mixbar"></div><div class="row" id="methods"></div><p class="fine">点击一种方案可筛选放映室。19 道题采用了路径追踪候选。浮雕重光照调用了旧版成片，保留了较强的插画感。</p></div>
+<div class="box"><h4>逐题选择 A　/　同一道题，交给另一个模型复评</h4>
+<p id="verdict"></p><div id="policyTable"></div>
+<p class="fine">只统计未改写的公开题。六帧 Qwen 看的是另一组时刻，评分只用于复查。图文匹配和摄影风格都使用选片时的 CLIP 编码器，存在选择偏差。撤回浮雕或限制风格回退的结果属于事后敏感性分析。</p>
+<details><summary>查看各套基准、物理分与转场分</summary><div id="routeSuites"></div><div id="routeSpecial"></div></details>
+</div>
+<div id="retakes">
+<div class="eyebrow">FIELD NOTES　 /　 07 RESHOOTS</div>
+<h3>初选失败后，重新建模</h3>
+<p>自动结果里，扫地机变成了烤箱，刷墙的动作也没有出现。我们重新搭建两类场景，给侧刷、碎屑和漆层写了单独的运动与材质规则。以下 7 题是看过失败后挑出的案例，保留初选版参加全量统计。</p>
+<div class="row" id="retakeMenu"></div>
+<div class="pairlabels"><b>自动选片 A</b><b>专项返工 · Cycles</b></div>
+<video id="retake" preload="metadata" loop muted controls playsinline aria-label="自动选片与专项返工同步对照"></video>
+<p class="takePrompt" id="takePrompt"></p><div class="row" id="takeMetrics"></div><p class="fine" id="takeNote"></p>
+</div>
+</section>
+<section id="photography">
+<div class="eyebrow">04　 /　 REALISM CHECK</div>
+<h2>摄影感从哪里来？</h2>
+<div class="split"><figure><div class="triptych">完整场景<span>中性背景</span><span>仅底图</span></div><img id="bgImg" src="background_examples_r3.jpg" loading="lazy" alt="同一批提示的完整渲染、中性背景、仅背景三列样例"><figcaption><button id="bg0">查看初稿</button> <button id="bg3" class="selected">修改三轮</button> 每套按固定哈希顺序取首题</figcaption></figure>
+<div><p>用六条固定的英文描述，比较画面与实拍、三维动画和插画的相似度。更高表示更接近摄影描述。新版末轮相对旧版末轮提高 <b class="aqua">25.54</b>，4,066 题中有 3,854 题提高。</p>
+<div class="box"><h4>去掉背景再测一遍</h4><div id="background"></div><p class="fine">每套固定抽取 32 题，共 256 题。排除 9 个专用场景，初稿与末轮各抽 6 帧。中性背景保留了环境反射和部分特效，不能完全隔离前景质量。</p></div>
+<p>公开生成模型之间 3,768 对有明确人评高低的同题视频中，风格指标只有 <b class="warm">45.09%</b> 与人评偏好同向。人评未专门询问摄影真实性。本次 CG 视频尚无独立人类盲评。</p>
+<p class="fine">本轮使用 39 张 HDR 环境图。末轮 521 题引入纹理网格，还有 9 道专用题。其余大部分主体是简化几何和关节角色。实拍背景下，人物仍常像玩偶，物体会漂浮，动作也会失败。</p>
+<a class="link" href="../realism/">查看高预算四镜头试验 ↗</a></div></div>
+</section>
+<section id="published">
+<div class="eyebrow">05　 /　 PUBLISHED MODELS</div>
+<h2>和公开模型相差多远？</h2>
+<p class="dek">同题复测、作者公开逐题评分和论文汇总分分别展示。扩散模型作为参照。CG 成片全部由代码、图形工具与既有素材生成。EvalCrafter 的 SD-Score 单独使用扩散参考图。</p>
+<div id="tabs" class="row"></div><div class="box"><h4 id="panelTitle"></h4><div id="table"></div><p id="panelNote" class="fine"></p></div>
+<p>在 579 道共同的 VideoPhy-2 题目上，语义和物理同时达标的比例从 R3 的 1.55% 提高到自动选片的 2.25%，HunyuanVideo-13B 为 19.69%。</p><p>以组合计数为例，新版 R3 比旧版末轮低 0.1495，仍高于部分论文中的生成模型。这个检测器更容易识别某些简化、分离的物体。它的高分无法保证视频自然，也无法单独支持总体能力排名。</p>
+<details id="otherPanels"><summary>EvalCrafter 四个维度与 PhyGenBench 分项</summary><div id="ecRows"></div><div id="phyRows"></div></details><p class="fine">扩散模型文献与数据　<a href="https://arxiv.org/abs/2408.06072">CogVideoX</a>　<a href="https://arxiv.org/abs/2412.03603">HunyuanVideo</a>　<a href="https://arxiv.org/abs/2503.20314">Wan</a>　<a href="https://arxiv.org/abs/2406.03520">VideoPhy</a>　<a href="https://videophy2.github.io/">VideoPhy-2</a>　<a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6">TTOM 表 1</a>　<a href="paper-scores.csv">论文原表与来源 ↓</a></p>
+</section>
+<section id="files">
+<div class="eyebrow">06　 /　 OPEN LAB</div>
+<h2>从题目到原片</h2>
+<p class="dek">公开题 4,145 道，含 79 道改写。另有 405 道遮挡压力测试。下表每个压缩包内有四版 MP4、提示词、渲染记录和 SHA-256 校验值。</p>
+<div class="box"><div id="download"></div></div>
+<p class="fine" id="status"></p>
+<div class="row" id="alternates"></div><p class="fine">自动选片包是已有方案的副本。7 条专项返工片可从上方对照区逐条下载。所有试拍与返工均未改动四轮主实验。</p>
+<div class="resources"><a href="report.pdf">英文报告 PDF ↗</a><a href="summary-zh.md">中文摘要 ↗</a><a href="https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fchengy12.github.io%2Fagent-video-lab%2Fscale%2Foverleaf.zip">在 Overleaf 导入 ↗</a><a href="overleaf.zip">LaTeX 源文件 ↓</a><a href="data.zip">逐题成绩与统计 ↓</a><a href="render-kit.zip">生成与评估代码 ↓</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/tag/study-05">全部原片 ↗</a></div>
+<p class="fine">专用分支使用 Blender Cycles、解析几何、水波求解与粒子合成。素材来自 <a href="https://polyhaven.com/license">Poly Haven</a> 和 <a href="https://ambientcg.com/">ambientCG</a>。摄影模板、评审边界、失败样例和重放说明收录于报告及数据包。独立 VBench 会话未并入本次统计。</p>
+</section>
+<footer><a href="../">← 实验室首页</a><a href="../evidence/">旧版评测</a><a href="../realism/">写实试片</a><a href="https://github.com/CHENGY12/agent-video-lab">GitHub ↗</a></footer>
+</main>
+<script src="featured.js"></script><script src="library.js"></script><script src="results.js"></script><script src="snapshot.js"></script><script src="takes.js"></script><script src="selection.js"></script><script src="extra.js"></script><script src="film.js"></script></body></html>

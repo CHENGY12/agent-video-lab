@@ -1,0 +1,58 @@
+{
+  "vp2": {
+    "prompts": 591,
+    "clips": 2364,
+    "file": "cg-vp2.zip",
+    "bytes": 222531447,
+    "sha256": "d037b939fc77165f54d199bd90f64588b0fff4ee2a09dd64858da60692fd6c03"
+  },
+  "mat": {
+    "prompts": 344,
+    "clips": 1376,
+    "file": "cg-mat.zip",
+    "bytes": 126650646,
+    "sha256": "8b794620fe7bd312ca480006d54c721113e5672186a271e345a6b09af7f419a2"
+  },
+  "phy": {
+    "prompts": 160,
+    "clips": 640,
+    "file": "cg-phy.zip",
+    "bytes": 54229081,
+    "sha256": "ebbddb90b3b86752da9432306a426645b04b7bb323fb3ec98fef59de8ab1af09"
+  },
+  "comp": {
+    "prompts": 1400,
+    "clips": 5600,
+    "file": "cg-comp.zip",
+    "bytes": 562591064,
+    "sha256": "c01057104ee6a25cbc148ee5c268a2f9699ff8c765853db0e0b8bc1ea7982bb4"
+  },
+  "tc": {
+    "prompts": 150,
+    "clips": 600,
+    "file": "cg-tc.zip",
+    "bytes": 53535476,
+    "sha256": "734f9b0272b1ed0b3274558bedfd8170abb1c9fbbeefa6abd4c4da60250ba4a6"
+  },
+  "gen": {
+    "prompts": 800,
+    "clips": 3200,
+    "file": "cg-gen.zip",
+    "bytes": 310642100,
+    "sha256": "ed2a634b3c2ea38130feca79ce88c8f12b9a00ac51f29ebcd6185c1f63adaf29"
+  },
+  "count": {
+    "prompts": 405,
+    "clips": 1620,
+    "file": "cg-count.zip",
+    "bytes": 184746411,
+    "sha256": "a8de08cf1240720c130e223208c4fa372275f02f6ce59a01acbc000dcec37f5b"
+  },
+  "eval": {
+    "prompts": 700,
+    "clips": 2800,
+    "file": "cg-eval.zip",
+    "bytes": 258097781,
+    "sha256": "552d10222c6291e5912686d8cf840dcdb2afe227abf89cec4fbf519fba91e61a"
+  }
+}
