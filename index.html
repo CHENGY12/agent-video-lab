@@ -5,7 +5,7 @@
 <title>Agent Video Lab · 写代码做视频，改几次才有效？</title>
 <meta name="description" content="五套公开视频基准的 2,754 道任务，11,016 段程序动画。新增官方评审复核、模型对照、动作物理及 3,592 段新片。">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="full/style.css?v=3">
-</head>
+<style>.new04{display:grid;grid-template-columns:25% 1fr auto;gap:4%;align-items:center;border:1px solid #50463d;border-radius:16px;overflow:hidden;background:#221f1b;padding-right:3%;margin-bottom:36px}.new04 .kicker,.new04 span{color:#f8bf78}.new04 img{width:100%;height:100%;object-fit:cover;min-height:160px}.new04 h3{margin:4px 0}.new04 p{margin:0;font-size:15px;color:#c0beb5}.new04:hover{border-color:#f8bf78}@media(max-width:720px){.new04{grid-template-columns:1fr;padding:0 0 20px;gap:12px}.new04>div,.new04 span{padding:0 18px}.new04 img{height:158px}.new04 h3{font-size:22px}}</style></head>
 <body>
 <header><div class="shell navbar"><a href="#top" class="brand"><img alt="" src="assets/mark.svg">Agent Video Lab</a>
 <nav><a style="color:var(--accent)" href="evidence/index.html">模型对照 ↗</a><a href="#results">轮次效应</a><a href="#explore">对照放映</a><a href="#protocol">评测边界</a><a href="pilot.html">先导实验与 VBench ↗</a></nav>
@@ -15,11 +15,12 @@
 <div class="lead"><div class="kicker"><i></i> STUDY 02　/　LLM × CODE × TOOLS</div>
 <h1>写代码做视频，<br><em>越改越好吗？</em></h1>
 <p>让智能体渲染短片，回看画面，再改三次程序。<br>在 2,676 道原题上，平均匹配分从 <b>2.43</b> 升到 <b>2.61</b>，<br>但有 <b class="coral">41.2%</b> 的题目得分下降。</p>
-<div class="actions"><a class="primary" href="#explore">逐题看四版 <span>↓</span></a><a href="evidence/index.html#diffusion">扩散模型对照 ↗</a></div></div>
+<div class="actions"><a class="primary" href="#explore">逐题看四版 <span>↓</span></a><a href="realism/index.html" style="color:#f8bf78">写实 CG 试片 ↗</a></div></div>
 <div class="feature film"><div class="deck"><span><i></i> 同步回放　 /　<small id="heroID"></small></span><span>04 S　 12 FPS</span></div>
 <div class="quad"><video muted playsinline loop preload="auto" id="heroVid" aria-label="四轮视频同步播放"></video><b>R0</b><b>R1</b><b>R2</b><b>R3</b></div>
 <div class="deck"><button class="play" id="heroPlay" aria-label="播放或暂停">Ⅱ</button><a href="#explore" id="heroName"></a><div class="radios" id="heroChoices"></div></div></div>
 </section>
+<a class="shell new04" href="realism/index.html"><img loading="lazy" src="realism/still/pond-film-47.jpg" alt="带落叶的雨中池面"><div><div class="kicker">STUDY 04　 /　 PURE CG</div><h3>代码离实拍有多远？</h3><p>四支试片，十六个版本。拖动对照，细看材质、光线与景深。</p></div><span>进入放映室 ↗</span></a>
 <div class="shell facts"><div><b>05</b><span>公开题库<br>逐行覆盖</span></div><div><b>2,754</b><span>生成任务<br>含 78 道改写</span></div><div><b>11,016</b><span>原片文件<br>四轮全部解码</span></div><div><b>10,109</b><span>不同像素序列<br>保留未变化版本</span></div></div>
 <div class="shell">
 <a href="evidence/index.html" class="study03"><div><div class="kicker">STUDY 03　 /　 新评测</div>

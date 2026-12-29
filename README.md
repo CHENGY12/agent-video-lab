@@ -1,5 +1,13 @@
 # Agent Video Lab
 
+## How close can code get to live action?
+
+[Screening room](https://chengy12.github.io/agent-video-lab/realism/) · [Revised edit](realism/cut.mp4) · [Four-way comparison](realism/compare.mp4) · [Report](realism/report.pdf) · [Reproduction kit](realism/render-kit.zip)
+
+Four hand-tuned 3D studies revisit prompts from VideoPhy, EvalCrafter, VideoPhy-2 and PhyGenBench. Each has a basic render, a detailed pinhole view, a camera treatment and a previous 2D control. Two additional edits respond to visual feedback. The renderer uses code, scanned assets and procedural simulation without diffusion or source footage.
+
+In 60 stills matched for resolution and sample cap within scene, the mean CLIP photograph-versus-render contrast rose by 19.26 units with detailed lighting and surfaces, then by 7.90 with the camera treatment. The units are 1,000 times a cosine difference. The pairwise model chose the camera treatment over the old animation on all four prompts. Eight of 24 comparisons were order-sensitive. These selected shots supply no human ratings or benchmark-wide estimate.
+
 ## Diffusion models and the code renderer
 
 [Explore the comparisons](https://chengy12.github.io/agent-video-lab/evidence/#diffusion) · [Report, pages 13–15](https://chengy12.github.io/agent-video-lab/evidence/report.pdf#page=13) · [Paired differences](evidence/contrasts.csv) · [Published scores and sources](evidence/paper-scores.csv)

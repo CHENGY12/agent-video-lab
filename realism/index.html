@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101110">
+<title>代码离实拍有多远？ · Agent Video Lab</title>
+<meta name="description" content="四支纯 CG 试片，十六段同题视频。从果皮反光到水面涟漪，拖动分界、逐帧细看或参加匿名自测。">
+<link rel="stylesheet" href="screen.css"><link rel="icon" href="./mark.svg">
+</head>
+<body>
+<header><div class="rail"><a href="../index.html" class="brand"><img src="./mark.svg" alt=""> Agent Video Lab</a><nav><a href="#studio">镜头对照</a><a href="#test">盲选</a><a href="#results">结果</a><a href="#files">数据</a></nav><a href="report.pdf" class="gold">实验报告 ↗</a></div></header>
+<main>
+<section class="top">
+<div class="intro"><small><i></i> STUDY 04　 /　 PURE CG</small><h1>代码离实拍<em>有多远？</em></h1>
+<p>同一道题，从二维动画到有材质、光线和景深的三维镜头。<br>四支手工调校的试片，全部由代码渲染，无实拍视频或扩散生成。</p></div>
+<div class="see"><a class="cta" href="cut.mp4">▶　看 16 秒精修版</a><a href="compare.mp4">四版同屏 ↗</a></div>
+</section>
+<section id="studio">
+<div class="stage">
+<div class="player" id="player">
+<div class="viewport" id="view">
+<video muted playsinline loop id="front" aria-label="主画面"></video>
+<video muted playsinline loop id="back" aria-label="左侧画面" hidden></video>
+<div class="label" id="leftTag" hidden></div><div class="label right" id="rightTag" hidden></div>
+<div id="cut" hidden><div><b>◂　▸</b></div><input id="wipe" type="range" value="50" min="0" max="100" step=".1" aria-label="拖动左右比较"></div>
+</div>
+<div class="controls">
+<button id="play" aria-label="播放或暂停">▶</button><output id="time">0.00</output><input type="range" id="scrub" min="0" max="3.95833" value="0" step="any" aria-label="定位播放时间">
+<button id="prev" aria-label="上一帧">Ⅰ◂</button><button id="next" aria-label="下一帧">▸Ⅰ</button><button id="speed" aria-label="切换播放速度">1×</button><button id="screen" title="全屏" aria-label="全屏">⛶</button>
+</div>
+</div>
+<aside><div id="shots" aria-label="切换题目"></div>
+<div class="notes"><small id="bench"></small><h2 id="name"></h2><p id="note"></p><p class="flaw" id="flaw"></p></div>
+</aside>
+</div>
+<div class="switch">
+<div id="modes"><button data-mode="old">原动画</button><button data-mode="base">基础 3D</button><button data-mode="pinhole">材质与布光</button><button data-mode="film" class="on">摄影版</button></div>
+<div class="dual"><button id="split" aria-pressed="false">◧　拖动对比</button><label id="leftLabel" hidden>左侧 <select id="left" aria-label="左侧版本"></select></label></div>
+<a href="" id="source" class="gold">原片 ↗</a>
+</div>
+<div class="caption"><span id="explain"></span><span id="resolution"></span></div>
+</section>
+<section class="part" id="plates">
+<small>01　 /　 CONTROLLED FRAMES</small><h2>固定画质预算，再看光线。</h2>
+<p>同一镜头内，三版用相同的原生分辨率和采样上限重渲或保留原帧。选一个时刻，打开大图检查反射、焦点和边缘。自适应采样的实际光线数仍会变化。</p>
+<div class="row"><select id="matchScene" aria-label="静帧场景"></select><div id="times"></div></div>
+<div id="triptych"></div>
+<div class="caption"><span id="matched"></span><a href="#studio" id="go">回到这个镜头 ↑</a></div>
+</section>
+<section class="part" id="lights">
+<small>LIGHT STUDY　 /　 M0302</small>
+<h2>同一滴雨，四十种天光。</h2>
+<p>固定第 29 帧，只换环境光贴图及方向。亮天空会把水纹勾出来，也可能淹没叶脉。定稿把树冠的亮缝转到落点旁，给水花留出一块暗底。</p>
+<div class="lightbox"><img id="sky" src="lights/monbachtal_riverbank-1262.jpg" loading="lazy" alt="雨滴与落叶在不同环境光下的光线试验"><div><button class="cta" id="chosen">返回定稿方向　↺</button>
+<div id="mapButtons"></div><div class="caption" id="skyText" aria-live="polite"></div></div></div>
+<div class="caption">每行一张 HDR 环境图，相邻方向差 45°。预览固定曝光系数，环境图本身的亮度不同。定稿另做了角度微调。</div>
+</section>
+<section class="part" id="edits">
+<small>DIRECTOR’S CUT　 /　 TWO REVISIONS</small>
+<h2>一轮回看，改了两个细节。</h2>
+<p>独立审片智能体只看了打乱顺序的三维版本静帧。它在四题里都把摄影版排在第一，判断水面时把握最低。根据它指出的问题，我们选了两处做局部修改。下方补拍独立于主实验。</p>
+<div class="row" id="retouch"><button class="on">雨落池面</button><button>热咖啡</button><button id="rerun">▶　同步播放</button></div>
+<div class="pair shots2"><div><video id="before" playsinline muted loop preload="none" poster="still/pond-film-47.jpg"></video><a id="early">摄影版 ↗</a></div><div><video id="after" playsinline muted loop preload="none" poster="still/pond-refine-47.jpg"></video><a id="late">精修版 ↗</a></div></div>
+<p id="comment"></p><div class="caption"><span id="editScore"></span><a href="film.mp4">主实验摄影版合辑 ↗</a></div>
+</section>
+<section class="part" id="test">
+<small>02　 /　 LOCAL A/B</small><h2>哪边更像摄影机拍的？</h2>
+<p>两段来自同一题目。每次打乱左右顺序，先看运动再揭晓版本。试试只看材质和布光的版本，能否胜过加了景深的版本。</p>
+<div class="row"><select id="blindScene" aria-label="盲选场景"></select><select id="blindMode" aria-label="盲选范围"><option>三维版本中随机选两段</option><option>材质与布光／摄影版</option><option>基础 3D／材质与布光</option><option>原动画／摄影版</option></select><button id="draw" class="cta">抽取一组　→</button></div>
+<div id="trial" hidden>
+<div class="pair"><div><video id="a" loop muted playsinline></video><button data-vote="0">A 更像实拍</button></div><div><video id="b" loop muted playsinline></video><button data-vote="1">B 更像实拍</button></div></div>
+<div class="row"><button id="replay">↻　重播</button><button data-vote="2">分不出来</button><strong role="status" id="answer"></strong></div>
+</div>
+<div class="caption">仅供自己比较。选择留在本页内存中，刷新即清空，不会上传或计入下方结果。</div>
+</section>
+<section class="part" id="results">
+<small>03　 /　 EVIDENCE</small><h2>画面变了多少？</h2>
+<p id="finding"></p>
+<div class="row" id="tabs"><button class="on">视频抽帧</button><button>同预算静帧</button><button>模型两两选择</button></div>
+<div class="scroll"><table id="scores"></table></div>
+<p id="about"></p>
+<details><summary>评估方法与局限</summary>
+<p>原动画取自 PhyGenBench、VideoPhy、EvalCrafter 的第三轮修订，以及 VideoPhy-2 的修订版。原动画为 12 fps，其余为 24 fps，均为 4 秒。画面设计、时间线及算力投入有变化。播放器同步的是播放时间，只有三维版之间共用场景动作。</p>
+<p>CLIP ViT-B/32 每 0.25 秒抽一帧，共 16 帧。先缩到 512 × 288，再用模型自带预处理。用两个摄影描述的平均余弦相似度，减去四个渲染和动画描述的平均值，乘 1,000。负值表示仍更接近渲染或动画描述。另用每版五张压缩前静帧，做同预算核对。四题平均下来，材质与布光带来的变化为 +19.26，镜头效果带来的变化为 +7.90。匹配的题材词和全部原始分数可下载。</p>
+<p>Qwen2.5-VL-3B-Instruct 每版取第 0.50、2.00 和 3.25 秒，缩到每帧 320 × 180，拼成上下两排，仅给出问题和画面。比较 A、B 的首字元概率。交换上下位置后必须选中同一版本才计入。24 组配对共 48 次判断。无结论包含位置偏好，不能视作平局。</p>
+<p>两项模型检查都针对外观，无法衡量整段运动、真实流体行为或观众判断。每题按已知描述分别设计，题材与方法同时改变，样本仅四题。没有真人评分、相同场景的实拍真值或全量基准结论。</p></details>
+</section>
+<section class="part" id="files"><small>04　 /　 RESEARCH KIT</small><h2>复查这次试拍。</h2>
+<div class="files"><a href="report.pdf">图文报告 <span>PDF ↗</span></a><a href="https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fchengy12.github.io%2Fagent-video-lab%2Frealism%2Foverleaf.zip">导入 Overleaf <span>LaTeX ↗</span></a><a href="overleaf.zip">报告源文件 <span>ZIP ↓</span></a><a href="render-kit.zip">渲染与评估脚本 <span>ZIP ↓</span></a><a href="measurements.json">逐帧数据与配对记录 <span>JSON ↗</span></a><a href="clips.csv">视频参数与校验值 <span>CSV ↓</span></a></div>
+<p>使用的扫描资产与环境光来自 <a href="https://ambientcg.com/">ambientCG</a> 和 <a href="https://polyhaven.com/">Poly Haven</a>。具体来源、着色与运动近似见报告和渲染脚本。</p>
+</section>
+</main>
+<footer class="rail"><a href="../index.html">← Agent Video Lab</a><a href="https://github.com/CHENGY12/agent-video-lab/tree/main/realism">GitHub ↗</a><a href="#studio">回到放映室 ↑</a></footer>
+<script src="data.js"></script><script src="screen.js"></script>
+</body></html>
