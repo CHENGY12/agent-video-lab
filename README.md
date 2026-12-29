@@ -1,5 +1,13 @@
 # Agent Video Lab
 
+## Diffusion models and the code renderer
+
+[Explore the comparisons](https://chengy12.github.io/agent-video-lab/evidence/#diffusion) · [Report, pages 13–15](https://chengy12.github.io/agent-video-lab/evidence/report.pdf#page=13) · [Paired differences](evidence/contrasts.csv) · [Published scores and sources](evidence/paper-scores.csv)
+
+On the same 579 VideoPhy-2 prompts, the revised program passed both automatic tests on 11, compared with 84–114 for five published diffusion models. Among 154 object interactions, the program passed none. The interactive panel lets you inspect matched successes and failures for each comparison. A separate check pairs human and automatic labels on 2,895 identical reference clips. The program has no human labels.
+
+Explicit layouts score higher than several published T2V-CompBench baselines. The code can read selected task annotations, and generation conditions differ. The paper tables, same-prompt comparisons and same-video judge audit are reported separately.
+
 ## Study 03 · Which improvements survive a change of evaluator?
 
 [Interactive comparisons](https://chengy12.github.io/agent-video-lab/evidence/) · [Updated paper](evidence/report.pdf) · [中文实验摘要](evidence/summary-zh.md) · [Open in Overleaf](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fchengy12.github.io%2Fagent-video-lab%2Fevidence%2Foverleaf.zip) · [Code and score tables](evidence/evidence.zip) · [New videos](https://github.com/CHENGY12/agent-video-lab/releases/tag/study-03)

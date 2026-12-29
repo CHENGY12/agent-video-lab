@@ -4,19 +4,27 @@
 <meta name="description" content="用多种评分器复核 11,016 段代码生成的视频，加入 3,592 段新动画与逐题模型对照。查阅官方评测覆盖、逐条分数与失败案例。">
 <link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="../index.html"><img alt="" src="../assets/mark.svg">Agent Video Lab</a><nav><a href="#audit">五套复核</a><a href="#actions">动作物理</a><a href="#search">语义检索</a><a href="#screen">对照放映</a><a href="#files">数据</a></nav><a class="pdf" href="report.pdf">研究报告 ↗</a></div></header>
+<header><div class="wrap bar"><a class="brand" href="../index.html"><img alt="" src="../assets/mark.svg">Agent Video Lab</a><nav><a href="#diffusion">扩散模型</a><a href="#audit">五套复核</a><a href="#actions">动作物理</a><a href="#search">语义检索</a><a href="#screen">对照放映</a><a href="#files">数据</a></nav><a class="pdf" href="report.pdf">研究报告 ↗</a></div></header>
 <main>
 <div class="wrap hero">
 <div><div class="eyebrow"><i></i> STUDY 03　/　评测复核</div>
 <h1>越改越像，<br>也越<em>合理</em>吗？</h1>
 <p>在 VideoPhy 的 344 道原题上，代码修改三轮后，视频更贴近文字描述，物理常识得分却下降了。</p>
-<div class="buttons"><a class="cta" href="#audit">查看五套评分　↓</a><a href="#screen">逐题看视频　↘</a></div></div>
+<div class="buttons"><a class="cta" href="#diffusion">对比扩散模型　↓</a><a href="#screen">逐题看视频　↘</a></div></div>
 <div class="plot card"><div class="rail"><b>VideoCon-Physics</b><span>344 × 4　/　0–100</span></div>
 <div id="curve"></div>
 <div class="duo"><div>语义贴合度 <b>+6.05</b><span>95% CI　+3.42 至 +8.69</span></div><div>物理常识 <b>−2.48</b><span>95% CI　−4.04 至 −0.94</span></div></div>
 </div>
 </div>
 <div class="strip"><div class="wrap totals"><div><b>11,016</b>五套基准原视频</div><div><b>3,592</b>三组新增视频</div><div><b>3,200</b>公开模型视频重测</div><div><b>1,796</b>新增逐题双版预览</div></div></div>
+<section id="diffusion" class="wrap">
+<div class="eyebrow"><i></i> DIFFUSION　/　公开论文与同题复算</div>
+<h2>画对数量，能做对动作吗？</h2>
+<p>在计数和空间布局上，代码绘图的分数高于多篇论文报告的扩散模型。在同题动作测试中，Agent 只通过 11 道，五个模型分别通过 84 到 114 道。下方可以逐题查看差异。</p>
+<div class="choices" id="diffTabs"></div>
+<article id="diffBody" class="card" aria-live="polite"></article>
+<div class="read"><a href="report.pdf#page=13">报告第 13–15 页 ↗</a><a href="contrasts.csv" download>同题差值及区间 CSV ↓</a><a href="paper-scores.csv" download>论文原表摘录 CSV ↓</a><a href="evidence.zip">逐题数据与代码 ↓</a></div>
+</section>
 <section id="audit" class="wrap">
 <div class="eyebrow">01　/　EVALUATOR AUDIT</div>
 <h2>同一批视频，换把尺子</h2>
@@ -56,7 +64,7 @@
 <h3 id="caption"></h3><small id="info"></small>
 <div class="labels"><b id="left"></b><b id="right"></b></div>
 <video controls loop muted playsinline preload="metadata" id="movie" aria-label="两次实验同步回放"></video>
-<div class="labels stats"><b id="before"></b><b id="after"></b></div><div id="trail"></div>
+<div class="labels stats"><b id="before"></b><b id="after"></b></div><div id="trail"></div><div id="sameFilm"></div>
 <div class="rail"><span>04 S　/　12 FPS</span><a id="copy" href="#screen">复制本题链接</a></div>
 </div></div>
 </section>
@@ -69,4 +77,4 @@
 </section></div>
 </main>
 <footer class="wrap bar"><a href="../index.html">← Agent Video Lab</a><a href="https://github.com/CHENGY12/agent-video-lab">GitHub ↗</a><a href="#">回到顶部 ↑</a></footer>
-<script src="evidence.js"></script><script src="film.js"></script><script src="main.js"></script></body></html>
+<script src="evidence.js"></script><script src="film.js"></script><script src="main.js"></script><script src="diffusion.js"></script></body></html>

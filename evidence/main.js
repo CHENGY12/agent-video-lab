@@ -122,7 +122,7 @@ function actions(i){
  }
  const t=v.matched?.Agent0.effects;
  const changes=t?note(`全体 591 题修改后，联合通过率变化 ${interval(t.joint)} 个百分点（95% 区间）。语义通过率变化 ${sgn(t.sa.delta)}，物理通过率变化 ${sgn(t.pc.delta)} 个百分点。`):'';
- $('vp').innerHTML=`<p>官方 VideoPhy-2 AutoEval 分别给出 1–5 分。语义与物理均达到 4 分记为联合通过。对照使用${link(r.source,'作者发布的逐条自动分')}。公开模型用扩写提示生成，我们用原始提示生成，双方按原题评分。</p>`+
+ $('vp').innerHTML=`<p>官方 VideoPhy-2 AutoEval 分别给出 1–5 分。语义与物理均达到 4 分记为联合通过。对照使用${link(r.source,'作者发布的逐条自动分')}。我们用原题生成。项目页概括为扩写提示，${link('https://openreview.net/pdf?id=HA8KSQW7SO#page=6','论文脚注 7')}列出 HunyuanVideo 和 VideoCrafter2 两个例外。逐条分数无法核实生成提示。双方均按原题评分。</p>`+
  table(['模型','题数','语义 %','物理 %','联合 %','联合通过数'],rows)+changes+note('初版有 98 道题的程序没有安排任何前景对象或文字。物理项 98 道全部通过，语义项 0 道通过。只看物理分会高估这类背景片段。'+link('#pair-V0001','看空背景实例'))+
  detail('哪些题目能够直接配对？',`<p>共 3,397 条公开记录。按规范化题文与动作匹配。Sora 只有 60 道，Ray2 只有 394 道。切到共同题可固定分母。困难题按非空动作标签统一，原表个别难度标签在不同模型间不一致，因此这里的困难集汇总可能与官网不同。</p>`+
  (v.matched?table(['修改版对照','共同题','Agent 联合 %','对照联合 %','差 · 95% CI'],Object.entries(v.matched).map(([k,m])=>row([labels[k],m.first.n,fmt(m.first.joint),fmt(m.second.joint),interval(m.effects.joint)]))):''))
@@ -167,6 +167,7 @@ function show(k,autoplay){
  $('trail').innerHTML=isC?t.s[0].map((n,j)=>`<i title="交叉路径 · 第 ${j+1} 帧检测到 ${n} 个" class="${n===+t.t[1]?'':'bad'}"></i>`).join(''):'';
  $('copy').href='#pair-'+k;$('copy').textContent='复制本题链接';
  movie.src='compare/'+k+'.mp4';
+ if(window.diffFilm)window.diffFilm(k);
  if(autoplay&&!matchMedia('(prefers-reduced-motion: reduce)').matches)movie.play().catch(()=>{})
 }
 function filter(id='',autoplay=true){
