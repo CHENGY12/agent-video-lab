@@ -11,6 +11,7 @@
 <script defer src="metrics.js"></script>
 <script defer src="packages.js"></script>
 <script defer src="localMovies.js"></script>
+<script defer src="chart.js"></script>
 <script defer src="screen.js"></script>
 </head>
 <body>
@@ -19,7 +20,7 @@
 <section class="intro">
 <div class="eyeline">STUDY 06　 /　 BLIND REVIEW</div>
 <div class="duo top"><h1>改到第 10 次，<br>还差在哪<span>？</span></h1>
-<div><p>让一个没看过评分规则的代理审片。它只看题目和这一版视频，发现问题就退回重拍。通过即停，改满十次仍没通过的也参加评测。</p><a class="cta" href="#studio">看初稿和退修记录　↓</a> <a href="../scale/">上轮实验 ↗</a></div></div>
+<div><p>让一个没看过评分规则的代理审片。它只看题目和这一版视频，发现问题就退回重拍。通过即停，改满十次仍没通过的也参加评测。另抽 80 对影片隐藏顺序复看，19 对末稿更好，20 对初稿更好，41 对持平。</p><a class="cta" href="#studio">看初稿和退修记录　↓</a> <a href="../scale/">上轮实验 ↗</a></div></div>
 <div class="filmroll" id="roll" aria-label="点击样片查看审片记录"></div>
 <div class="counts" id="totals"></div>
 </section>
@@ -50,16 +51,18 @@
 <div class="duo"><p>初稿记为第 0 版。已经通过的片子不再重拍。预算曲线保留它们的最终版本，让每一个预算点都覆盖相同的题目。</p><select id="cohort" aria-label="选择统计分组"><option value="original">七套公开题 · 未改写</option><option value="all">全部题目</option><option value="adapted">改写题</option><option value="custom">自建压力测试</option></select></div>
 <div class="board">
 <div class="row chartTitle"><strong>累计放行率</strong><small id="base"></small></div>
-<div id="bars"></div><div id="detail"></div><div id="readout"></div></div>
+<div id="bars"></div><div id="detail"></div><div id="readout"></div>
+<div id="effects" hidden><div class="row"><strong>改动和分数一起看</strong><select id="axis" aria-label="选择对比指标"></select></div>
+<div id="line"></div><div id="range" aria-live="polite"></div><div class="faint" id="scope"></div><div class="faint" id="axisNote"></div></div></div>
 <h3>逐项检查</h3>
 <div class="faint">比较初稿与末稿收到的意见。同一段片子可以有多个问题。某项意见消失，也可能是其他问题挡住了判断。</div>
 <div id="issues"></div>
 </section>
-<section id="bench"><div class="eyeline">03　 /　 PAIRED RESULTS</div><h2>哪些问题修好了？</h2>
+<section id="bench"><div class="eyeline">03　 /　 PAIRED RESULTS</div><h2>修改让哪些分数变好了？</h2>
 <div id="metrics"></div></section>
 <section id="archive"><div class="eyeline">04　 /　 OPEN MATERIALS</div><h2>复查每一次决定</h2>
 <div class="duo"><p>每次提交都有新的随机编号。Qwen2.5-VL-3B 读取按时间排列的 8 帧，运动程序核查全部 48 帧。检查代理看不到题库、前几版视频、修改次数和分数。所有成片均由代码与图形工具生成，分辨率为 512 × 288，每秒 12 帧，时长 4 秒。</p><p>制作端使用程序化场景与部分题面标注，按退修标签、意见和问题时段选择预写的调整方案。部分方案使用此前的渲染帧或动画作为输入。审片代理可能误认物体、漏看短动作，也可能把材质风格当成主体错误。放行率只描述这套代理的判断。</p></div>
-<div class="row downloads"><a href="report.pdf">报告 PDF</a><a href="overleaf.zip">Overleaf 源码</a><a href="survival.csv">分轮统计</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/download/study-06/inspection.zip">逐题记录与检查代码</a><a href="unresolved.csv.gz">未通过原因</a><a href="README.md">检查细则</a><a href="TRIALS.md">开发样片记录</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/tag/study-06">完整数据与代码 ↗</a></div>
+<div class="row downloads"><a href="report.pdf">报告 PDF</a><a href="summary-zh.md">中文摘要</a><a href="overleaf.zip">Overleaf 源码</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/download/study-06/scores.zip">评分和复算包</a><a href="survival.csv">分轮统计</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/download/study-06/inspection.zip">逐题记录与检查代码</a><a href="unresolved.csv.gz">未通过原因</a><a href="README.md">检查细则</a><a href="TRIALS.md">开发样片记录</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/tag/study-06">完整数据与代码 ↗</a></div>
 <div id="packs"></div>
 <p class="faint">有 1 题发生角色命名冲突，另 8 题的重拍与此前画面重复。这 9 题启用了补救程序，未送审的重复画面不占修改次数。<a href="technical.json">查看异常记录</a>。视频归档包含每题的全部版本、原始审片记录与文件校验值。<a href="start.json">查看开拍前登记的代码版本</a> · <a href="seal.json">查看评分前封存清单</a></p>
 </section>

@@ -27,7 +27,7 @@ function table(headers,rows,node){
  w.append(t);node.append(w)
 }
 const accepted=list.filter(v=>v.status!=='failed').length
-for(const [n,k]of [[list.length,'同题重拍'],[list.reduce((v,a)=>v+a.h.length,0),'次独立审片'],[accepted,'部通过检查'],[list.length-accepted,'部改满仍未通过']]){
+for(const [n,k]of [[list.length,'同题重拍'],[list.reduce((v,a)=>v+a.h.length,0),'次自动审片'],[accepted,'部通过检查'],[list.length-accepted,'部改满仍未通过']]){
  const block=el('div');block.append(el('b',fmt(n)),k);$('totals').append(block)
 }
 for(const [v,name]of Object.entries(suites)){
@@ -158,7 +158,7 @@ for(const k of R.featured){
  b.onclick=()=>{for(const id of ['query','status','issue','suite'])$(id).value='';filter(byId[k]);$('studio').scrollIntoView()}
  $('pins').append(b)
 }
-const roll=[...new Set(['K0645','V0422','V0556','G00335','P0038',...R.featured].filter(k=>byId[k]?.play))].slice(0,5)
+const roll=[...new Set(['M0041','M0287','V0538','V0558','V0422',...R.featured].filter(k=>byId[k]?.play))].slice(0,5)
 for(const k of roll){
  const btn=el('button'),vid=el('video'),name=el('span',k)
  const r=byId[k].h.length-1
@@ -170,7 +170,7 @@ for(const k of roll){
  btn.onclick=()=>{vid.pause();for(const id of ['query','status','issue','suite'])$(id).value='';filter(byId[k]);$('studio').scrollIntoView()}
  btn.append(vid,name);$('roll').append(btn)
 }
-set('policy','网页自带 '+R.featured.length+' 题的全部版本，包含按固定哈希抽取的不同退修类型、上轮案例和额外发现的漏检。其余题目提供首末版画面与逐版审片原文。制作记录描述所用的程序，具体改动因场景而异。')
+set('policy','网页自带 '+R.featured.length+' 题的全部版本，包含按固定哈希抽取的不同退修类型、上轮案例和复核时挑出的实例。其余题目提供首末版画面与逐版审片原文。制作记录描述所用的程序，具体改动因场景而异。')
 filter(byId[query.get('id')]||byId[R.featured[0]],false,query.has('v')?+query.get('v'):undefined)
 sync()
 function curve(){
@@ -184,7 +184,9 @@ function curve(){
   return {first,closed,submitted,rate:100*closed/n}
  })
  set('base',fmt(n)+' 题 · 点击柱形查看各轮')
+ const inspect=plotPath(key,focus)
  function focus(i){
+  inspect(i)
   const v=vals[i]
   for(const [j,b]of [...$('bars').children].entries())b.classList.toggle('selected',i===j)
   set('detail',(i?'第 '+i+' 次修改':'初稿')+'送审 '+fmt(v.submitted)+' 段，新通过 '+fmt(v.first)+' 段，累计通过 '+fmt(v.closed)+' / '+fmt(n)+'（'+fmt(v.rate,2)+'%）。')
@@ -218,6 +220,14 @@ if(S){
   target.append(el('h3',section.title),el('p',section.description))
   if(section.rows)table(section.cols,section.rows,target)
   if(section.note)target.append(el('div',section.note,'faint'))
+  if(section.links?.length){
+   const ul=el('div',null,'row cites')
+   for(const [caption,href]of section.links){
+    const a=el('a',caption+' ↗')
+    a.href=href;ul.append(a)
+   }
+   target.append(ul)
+  }
  }
 }
 if(R.packs.length)table(['题库','范围','题数','版本总数','完整档案'],R.packs.map(p=>{

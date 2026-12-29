@@ -1,5 +1,13 @@
 # Agent Video Lab
 
+## Can an independent reviewer fix a video in ten revisions?
+
+[Study 06 screening room](https://chengy12.github.io/agent-video-lab/inspection/) · [Report](inspection/report.pdf) · [Overleaf source](inspection/overleaf.zip) · [All submissions](https://github.com/CHENGY12/agent-video-lab/releases/tag/study-06) · [Scores and replay](https://github.com/CHENGY12/agent-video-lab/releases/download/study-06/scores.zip)
+
+The agent saw the brief and current film. It was blind to the benchmark rules, previous versions, ratings and revision count. It accepted 86 drafts and 136 later cuts. The 4,328 remaining films reached ten edits. We kept their last cuts in every applicable test and released [7,551 unresolved findings](inspection/unresolved.csv.gz). The 48,350 submissions use graphics code, shared assets, some prompt annotations and a library of revision strategies. The producer sometimes revisits earlier procedural footage. No diffusion model generated the submitted films.
+
+An independent AI compared 80 anonymized pairs from drafts flagged for subject or motion problems. It preferred 19 final versions and 20 drafts, with 41 ties. In a separate sample, another AI accepted only four of 40 previously approved films and requested edits to 28. Eight were uncertain. Both checks are exploratory and lack human ground truth. Compare a [recovered spinner](https://chengy12.github.io/agent-video-lab/inspection/?id=M0041#studio), a [lost ink pour](https://chengy12.github.io/agent-video-lab/inspection/?id=M0287#studio) and a [mistaken approval](https://chengy12.github.io/agent-video-lab/inspection/?id=V0538#studio). Open a video archive directly in the screening room to play every version in that suite. Files stay on your device.
+
 ## When should a video agent change tools?
 
 [Eight paired examples](scale/examples.mp4) · [Blind comparisons](https://chengy12.github.io/agent-video-lab/scale/blind.html) · [Study 05 screening room](https://chengy12.github.io/agent-video-lab/scale/) · [Report](scale/report.pdf) · [Overleaf source](scale/overleaf.zip) · [Data](scale/data.zip) · [Render kit](scale/render-kit.zip) · [Full movies](https://github.com/CHENGY12/agent-video-lab/releases/tag/study-05)
