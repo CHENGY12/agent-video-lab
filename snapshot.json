@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-30T07:37:41+00:00",
+ "updated": "2026-12-30T07:40:25+00:00",
  "total": 4550,
- "first_cuts": 36,
- "submitted": 45,
- "reviewed": 44,
+ "first_cuts": 38,
+ "submitted": 48,
+ "reviewed": 48,
  "passed": 9,
  "unresolved": 0,
  "closed": 9,
- "scored": 35,
- "scored_cuts": 44,
+ "scored": 38,
+ "scored_cuts": 48,
  "rendering": 6,
  "pending": 4541,
- "routed": 667,
+ "routed": 670,
  "suites": [
   {
    "suite": "comp",
    "total": 1400,
-   "first_cuts": 2,
-   "submitted": 3,
-   "reviewed": 3,
+   "first_cuts": 3,
+   "submitted": 4,
+   "reviewed": 4,
    "passed": 1,
    "unresolved": 0,
    "closed": 1,
-   "scored": 2,
-   "scored_cuts": 3,
-   "rendering": 1,
+   "scored": 3,
+   "scored_cuts": 4,
+   "rendering": 0,
    "pending": 1399,
    "routed": 30
   },
@@ -46,17 +46,17 @@
   {
    "suite": "eval",
    "total": 700,
-   "first_cuts": 3,
-   "submitted": 4,
-   "reviewed": 4,
+   "first_cuts": 4,
+   "submitted": 6,
+   "reviewed": 6,
    "passed": 1,
    "unresolved": 0,
    "closed": 1,
-   "scored": 3,
-   "scored_cuts": 4,
-   "rendering": 3,
+   "scored": 4,
+   "scored_cuts": 6,
+   "rendering": 1,
    "pending": 699,
-   "routed": 13
+   "routed": 14
   },
   {
    "suite": "gen",
@@ -69,9 +69,9 @@
    "closed": 0,
    "scored": 2,
    "scored_cuts": 3,
-   "rendering": 0,
+   "rendering": 1,
    "pending": 800,
-   "routed": 10
+   "routed": 11
   },
   {
    "suite": "mat",
@@ -86,7 +86,7 @@
    "scored_cuts": 11,
    "rendering": 0,
    "pending": 340,
-   "routed": 109
+   "routed": 110
   },
   {
    "suite": "phy",
@@ -99,7 +99,7 @@
    "closed": 1,
    "scored": 3,
    "scored_cuts": 3,
-   "rendering": 0,
+   "rendering": 2,
    "pending": 159,
    "routed": 62
   },
@@ -108,12 +108,12 @@
    "total": 150,
    "first_cuts": 4,
    "submitted": 6,
-   "reviewed": 5,
+   "reviewed": 6,
    "passed": 0,
    "unresolved": 0,
    "closed": 0,
-   "scored": 3,
-   "scored_cuts": 5,
+   "scored": 4,
+   "scored_cuts": 6,
    "rendering": 0,
    "pending": 150,
    "routed": 9
@@ -137,29 +137,29 @@
  "budgets": [
   {
    "edit": 0,
-   "submitted": 36,
-   "reviewed": 35,
+   "submitted": 38,
+   "reviewed": 38,
    "accepted": 9,
-   "returned": 26,
+   "returned": 29,
    "cumulative_accepted": 9,
-   "carry_n": 35,
+   "carry_n": 38,
    "paired_n": 0,
-   "clip_n": 35,
-   "clip_mean": 0.2948420247861317,
+   "clip_n": 38,
+   "clip_mean": 0.29050329053088236,
    "clip_delta": null
   },
   {
    "edit": 1,
-   "submitted": 8,
-   "reviewed": 8,
+   "submitted": 9,
+   "reviewed": 9,
    "accepted": 0,
-   "returned": 8,
+   "returned": 9,
    "cumulative_accepted": 9,
-   "carry_n": 17,
-   "paired_n": 8,
-   "clip_n": 17,
-   "clip_mean": 0.3115991967565873,
-   "clip_delta": -0.0048844702541828156
+   "carry_n": 18,
+   "paired_n": 9,
+   "clip_n": 18,
+   "clip_mean": 0.308703632818328,
+   "clip_delta": -0.004267205794652303
   },
   {
    "edit": 2,
@@ -282,17 +282,17 @@
  "cohorts": {
   "original": {
    "total": 4066,
-   "first_cuts": 27,
-   "submitted": 35,
-   "reviewed": 34,
+   "first_cuts": 29,
+   "submitted": 38,
+   "reviewed": 38,
    "passed": 9,
    "unresolved": 0,
    "closed": 9,
-   "scored": 26,
-   "scored_cuts": 34,
+   "scored": 29,
+   "scored_cuts": 38,
    "rendering": 5,
    "pending": 4057,
-   "routed": 262
+   "routed": 265
   },
   "adapted": {
    "total": 79,
@@ -338,35 +338,34 @@
   },
   "fresh_original": {
    "total": 4061,
-   "first_cuts": 22,
-   "submitted": 28,
-   "reviewed": 27,
+   "first_cuts": 24,
+   "submitted": 31,
+   "reviewed": 31,
    "passed": 6,
    "unresolved": 0,
    "closed": 6,
-   "scored": 21,
-   "scored_cuts": 27,
+   "scored": 24,
+   "scored_cuts": 31,
    "rendering": 5,
    "pending": 4055,
-   "routed": 257
+   "routed": 260
   }
  },
  "states": {
   "passed": 9,
-  "ready": 649,
+  "ready": 651,
+  "queued": 3878,
   "rendering": 6,
-  "queued": 3881,
-  "preflight": 2,
-  "awaiting": 1,
+  "preflight": 4,
   "authoring": 2
  },
  "queue_errors": 0,
  "active": [
   "C130",
-  "E0182",
   "E0565",
-  "E0587",
-  "K1106",
+  "G01537",
+  "P0019",
+  "P0126",
   "V0371"
  ]
 }
