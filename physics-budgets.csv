@@ -1,5 +1,5 @@
 suite,edit,metric,actual,paired_n,adjacent_change,held,available,fixed_mean,draft_pairs,draft_change
-mat,0,mean_x100,6,0,,0,6,45.345052083333336,6,0.0
+mat,0,mean_x100,7,0,,0,7,44.893973214285715,7,0.0
 mat,1,mean_x100,1,1,-8.984375,2,3,38.484700520833336,3,-2.9947916666666665
 mat,2,mean_x100,1,1,13.28125,2,3,42.911783854166664,3,1.4322916666666667
 mat,3,mean_x100,0,0,,2,2,31.16455078125,2,0.0

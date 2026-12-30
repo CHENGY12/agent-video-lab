@@ -1,45 +1,45 @@
 {
- "updated": "2026-12-30T07:07:51+00:00",
+ "updated": "2026-12-30T07:20:01+00:00",
  "total": 4550,
- "first_cuts": 23,
- "submitted": 25,
- "reviewed": 25,
+ "first_cuts": 26,
+ "submitted": 29,
+ "reviewed": 29,
  "passed": 6,
  "unresolved": 0,
  "closed": 6,
- "scored": 23,
- "scored_cuts": 25,
+ "scored": 26,
+ "scored_cuts": 29,
  "rendering": 6,
  "pending": 4544,
- "routed": 651,
+ "routed": 656,
  "suites": [
   {
    "suite": "comp",
    "total": 1400,
-   "first_cuts": 1,
-   "submitted": 1,
-   "reviewed": 1,
+   "first_cuts": 2,
+   "submitted": 2,
+   "reviewed": 2,
    "passed": 1,
    "unresolved": 0,
    "closed": 1,
-   "scored": 1,
-   "scored_cuts": 1,
+   "scored": 2,
+   "scored_cuts": 2,
    "rendering": 0,
    "pending": 1399,
-   "routed": 27
+   "routed": 28
   },
   {
    "suite": "count",
    "total": 405,
-   "first_cuts": 7,
-   "submitted": 7,
-   "reviewed": 7,
+   "first_cuts": 8,
+   "submitted": 8,
+   "reviewed": 8,
    "passed": 0,
    "unresolved": 0,
    "closed": 0,
-   "scored": 7,
-   "scored_cuts": 7,
-   "rendering": 3,
+   "scored": 8,
+   "scored_cuts": 8,
+   "rendering": 2,
    "pending": 405,
    "routed": 405
   },
@@ -54,21 +54,21 @@
    "closed": 1,
    "scored": 2,
    "scored_cuts": 2,
-   "rendering": 1,
+   "rendering": 2,
    "pending": 699,
-   "routed": 10
+   "routed": 11
   },
   {
    "suite": "gen",
    "total": 800,
    "first_cuts": 2,
-   "submitted": 2,
-   "reviewed": 2,
+   "submitted": 3,
+   "reviewed": 3,
    "passed": 0,
    "unresolved": 0,
    "closed": 0,
    "scored": 2,
-   "scored_cuts": 2,
+   "scored_cuts": 3,
    "rendering": 0,
    "pending": 800,
    "routed": 9
@@ -76,17 +76,17 @@
   {
    "suite": "mat",
    "total": 344,
-   "first_cuts": 6,
-   "submitted": 8,
-   "reviewed": 8,
+   "first_cuts": 7,
+   "submitted": 9,
+   "reviewed": 9,
    "passed": 2,
    "unresolved": 0,
    "closed": 2,
-   "scored": 6,
-   "scored_cuts": 8,
-   "rendering": 1,
+   "scored": 7,
+   "scored_cuts": 9,
+   "rendering": 0,
    "pending": 342,
-   "routed": 108
+   "routed": 109
   },
   {
    "suite": "phy",
@@ -99,9 +99,9 @@
    "closed": 0,
    "scored": 0,
    "scored_cuts": 0,
-   "rendering": 0,
+   "rendering": 1,
    "pending": 160,
-   "routed": 60
+   "routed": 61
   },
   {
    "suite": "tc",
@@ -131,35 +131,35 @@
    "scored_cuts": 2,
    "rendering": 0,
    "pending": 589,
-   "routed": 25
+   "routed": 26
   }
  ],
  "budgets": [
   {
    "edit": 0,
-   "submitted": 23,
-   "reviewed": 23,
+   "submitted": 26,
+   "reviewed": 26,
    "accepted": 6,
-   "returned": 17,
+   "returned": 20,
    "cumulative_accepted": 6,
-   "carry_n": 23,
+   "carry_n": 26,
    "paired_n": 0,
-   "clip_n": 23,
-   "clip_mean": 0.29457177675288654,
+   "clip_n": 26,
+   "clip_mean": 0.2978163820046645,
    "clip_delta": null
   },
   {
    "edit": 1,
-   "submitted": 1,
-   "reviewed": 1,
+   "submitted": 2,
+   "reviewed": 2,
    "accepted": 0,
-   "returned": 1,
+   "returned": 2,
    "cumulative_accepted": 6,
-   "carry_n": 7,
-   "paired_n": 1,
-   "clip_n": 7,
-   "clip_mean": 0.3147960092340197,
-   "clip_delta": -0.012270838022232056
+   "carry_n": 8,
+   "paired_n": 2,
+   "clip_n": 8,
+   "clip_mean": 0.310045812278986,
+   "clip_delta": -0.006125003099441528
   },
   {
    "edit": 2,
@@ -282,17 +282,17 @@
  "cohorts": {
   "original": {
    "total": 4066,
-   "first_cuts": 16,
-   "submitted": 18,
-   "reviewed": 18,
+   "first_cuts": 18,
+   "submitted": 21,
+   "reviewed": 21,
    "passed": 6,
    "unresolved": 0,
    "closed": 6,
-   "scored": 16,
-   "scored_cuts": 18,
-   "rendering": 3,
+   "scored": 18,
+   "scored_cuts": 21,
+   "rendering": 4,
    "pending": 4060,
-   "routed": 246
+   "routed": 251
   },
   "adapted": {
    "total": 79,
@@ -310,15 +310,15 @@
   },
   "custom": {
    "total": 405,
-   "first_cuts": 7,
-   "submitted": 7,
-   "reviewed": 7,
+   "first_cuts": 8,
+   "submitted": 8,
+   "reviewed": 8,
    "passed": 0,
    "unresolved": 0,
    "closed": 0,
-   "scored": 7,
-   "scored_cuts": 7,
-   "rendering": 3,
+   "scored": 8,
+   "scored_cuts": 8,
+   "rendering": 2,
    "pending": 405,
    "routed": 405
   },
@@ -338,33 +338,33 @@
   },
   "fresh_original": {
    "total": 4061,
-   "first_cuts": 11,
-   "submitted": 13,
-   "reviewed": 13,
+   "first_cuts": 13,
+   "submitted": 16,
+   "reviewed": 16,
    "passed": 3,
    "unresolved": 0,
    "closed": 3,
-   "scored": 11,
-   "scored_cuts": 13,
-   "rendering": 1,
+   "scored": 13,
+   "scored_cuts": 16,
+   "rendering": 2,
    "pending": 4058,
-   "routed": 241
+   "routed": 246
   }
  },
  "states": {
   "passed": 6,
   "rendering": 6,
-  "queued": 3899,
-  "preflight": 6,
-  "ready": 633
+  "ready": 643,
+  "queued": 3894,
+  "preflight": 1
  },
  "queue_errors": 0,
  "active": [
   "C038",
   "C085",
-  "C179",
   "E0065",
-  "M0302",
+  "E0587",
+  "P0019",
   "T0050"
  ]
 }
