@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-30T07:03:06+00:00",
+ "updated": "2026-12-30T07:07:51+00:00",
  "total": 4550,
- "first_cuts": 19,
- "submitted": 21,
- "reviewed": 21,
+ "first_cuts": 23,
+ "submitted": 25,
+ "reviewed": 25,
  "passed": 6,
  "unresolved": 0,
  "closed": 6,
- "scored": 19,
- "scored_cuts": 21,
+ "scored": 23,
+ "scored_cuts": 25,
  "rendering": 6,
  "pending": 4544,
- "routed": 650,
+ "routed": 651,
  "suites": [
   {
    "suite": "comp",
@@ -39,7 +39,7 @@
    "closed": 0,
    "scored": 7,
    "scored_cuts": 7,
-   "rendering": 0,
+   "rendering": 3,
    "pending": 405,
    "routed": 405
   },
@@ -61,29 +61,29 @@
   {
    "suite": "gen",
    "total": 800,
-   "first_cuts": 1,
-   "submitted": 1,
-   "reviewed": 1,
+   "first_cuts": 2,
+   "submitted": 2,
+   "reviewed": 2,
    "passed": 0,
    "unresolved": 0,
    "closed": 0,
-   "scored": 1,
-   "scored_cuts": 1,
-   "rendering": 1,
+   "scored": 2,
+   "scored_cuts": 2,
+   "rendering": 0,
    "pending": 800,
    "routed": 9
   },
   {
    "suite": "mat",
    "total": 344,
-   "first_cuts": 5,
-   "submitted": 7,
-   "reviewed": 7,
+   "first_cuts": 6,
+   "submitted": 8,
+   "reviewed": 8,
    "passed": 2,
    "unresolved": 0,
    "closed": 2,
-   "scored": 5,
-   "scored_cuts": 7,
+   "scored": 6,
+   "scored_cuts": 8,
    "rendering": 1,
    "pending": 342,
    "routed": 108
@@ -101,20 +101,20 @@
    "scored_cuts": 0,
    "rendering": 0,
    "pending": 160,
-   "routed": 59
+   "routed": 60
   },
   {
    "suite": "tc",
    "total": 150,
-   "first_cuts": 1,
-   "submitted": 1,
-   "reviewed": 1,
+   "first_cuts": 3,
+   "submitted": 3,
+   "reviewed": 3,
    "passed": 0,
    "unresolved": 0,
    "closed": 0,
-   "scored": 1,
-   "scored_cuts": 1,
-   "rendering": 3,
+   "scored": 3,
+   "scored_cuts": 3,
+   "rendering": 1,
    "pending": 150,
    "routed": 7
   },
@@ -137,15 +137,15 @@
  "budgets": [
   {
    "edit": 0,
-   "submitted": 19,
-   "reviewed": 19,
+   "submitted": 23,
+   "reviewed": 23,
    "accepted": 6,
-   "returned": 13,
+   "returned": 17,
    "cumulative_accepted": 6,
-   "carry_n": 19,
+   "carry_n": 23,
    "paired_n": 0,
-   "clip_n": 19,
-   "clip_mean": 0.2953735574295646,
+   "clip_n": 23,
+   "clip_mean": 0.29457177675288654,
    "clip_delta": null
   },
   {
@@ -282,17 +282,17 @@
  "cohorts": {
   "original": {
    "total": 4066,
-   "first_cuts": 12,
-   "submitted": 14,
-   "reviewed": 14,
+   "first_cuts": 16,
+   "submitted": 18,
+   "reviewed": 18,
    "passed": 6,
    "unresolved": 0,
    "closed": 6,
-   "scored": 12,
-   "scored_cuts": 14,
-   "rendering": 6,
+   "scored": 16,
+   "scored_cuts": 18,
+   "rendering": 3,
    "pending": 4060,
-   "routed": 245
+   "routed": 246
   },
   "adapted": {
    "total": 79,
@@ -318,7 +318,7 @@
    "closed": 0,
    "scored": 7,
    "scored_cuts": 7,
-   "rendering": 0,
+   "rendering": 3,
    "pending": 405,
    "routed": 405
   },
@@ -338,32 +338,33 @@
   },
   "fresh_original": {
    "total": 4061,
-   "first_cuts": 7,
-   "submitted": 9,
-   "reviewed": 9,
+   "first_cuts": 11,
+   "submitted": 13,
+   "reviewed": 13,
    "passed": 3,
    "unresolved": 0,
    "closed": 3,
-   "scored": 7,
-   "scored_cuts": 9,
-   "rendering": 4,
+   "scored": 11,
+   "scored_cuts": 13,
+   "rendering": 1,
    "pending": 4058,
-   "routed": 240
+   "routed": 241
   }
  },
  "states": {
   "passed": 6,
   "rendering": 6,
-  "queued": 3900,
-  "ready": 638
+  "queued": 3899,
+  "preflight": 6,
+  "ready": 633
  },
  "queue_errors": 0,
  "active": [
+  "C038",
+  "C085",
+  "C179",
   "E0065",
-  "G00726",
-  "M0080",
-  "T0040",
-  "T0050",
-  "T0071"
+  "M0302",
+  "T0050"
  ]
 }
