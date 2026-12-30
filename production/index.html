@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111918"><meta name="description" content="Agent Video Lab 第七次实验。逐题设计 3D 视频，独立审片，最多修改十次。对照同题旧版和公开模型数据。">
+<title>每一条，重新拍 · Agent Video Lab 07</title>
+<link rel="icon" href="../assets/mark.svg"><link href="film.css" rel="stylesheet">
+</head>
+<body>
+<header><a href="../" class="logo"><i></i> AGENT VIDEO LAB</a><nav><a href="#screen">放映</a><a href="#queue">进度</a><a href="#revision">修改</a><a href="#results">对照</a></nav><a class="outline" id="pdf" href="https://github.com/CHENGY12/agent-video-lab/blob/study-07-data/report.pdf">进度报告 ↗</a></header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <img src="lead.jpg" alt="V0173 蒲公英的种子随风散开，新版第 52 帧附近">
+  <div class="herotext"><small>STUDY 07　 /　 PRODUCTION LOG</small><h1 id="title">每一条，<br>重新拍。</h1>
+  <p>把 4,550 道视频题交给制作团队。逐题选工具、搭场景、定动作，交由看不到评分规则的独立模型审片。退回后，最多再改十次。</p>
+  <a href="#screen" class="go">看同题对照　↓</a></div>
+  <span class="slate">V0173　/　VIDEOPHY-2　/　R0</span>
+</section>
+<div class="stamp"><div><i></i><strong id="state">进度快照</strong></div><time id="time"></time></div>
+<div id="numbers" class="tiles"></div>
+<section id="screen">
+  <div class="heading"><div><small>01　 /　 SCREENING ROOM</small><h2>同一道题，两版镜头</h2></div>
+  <p>六个选例含通过与退回。选择咖啡杯，可以看第一次与第二次修改。两版按时间对齐，各自遵循原提示。</p></div>
+  <div id="cases" class="tabs"></div>
+  <div class="cinema">
+   <div class="brief"><span id="caseid"></span><p id="prompt" lang="en"></p></div>
+   <div id="pair"><figure><video id="old" muted playsinline preload="metadata" aria-label="第六轮终稿"></video><figcaption id="before"></figcaption></figure>
+   <figure><video id="new" muted playsinline preload="metadata" poster="lead.jpg" aria-label="第七轮当前选片"></video><figcaption id="after"></figcaption></figure></div>
+   <div class="control"><button id="play" aria-label="播放或暂停">播放</button><button id="prev" aria-label="上一帧">−1</button><input type="range" aria-label="画面位置" min="0" max="47" value="0" id="seek"><button id="next" aria-label="下一帧">+1</button><output id="tc">0.00 s</output><button id="rate" aria-label="切换播放倍速">1×</button></div>
+   <div class="foot"><div id="cuts" class="tabs"></div><p id="ruling"></p><a id="full" href="#">720p 原片 ↓</a></div>
+  </div>
+  <p class="caption">固定选片记录送审当时的状态。网页预览压缩至 448 × 252、12 帧/秒。新版源文件为 1280 × 720、24 帧/秒、4 秒。审片与物理评分相互独立。</p>
+</section>
+<section id="queue">
+  <div class="heading"><div><small>02　 /　 WORK IN PROGRESS</small><h2>已经拍到哪里</h2></div><p>原始提示 4,066 道，改写 79 道，另有自建计数题 405 道。上一轮的五道开发样片在这里重新渲染，另标为开发题。</p></div>
+  <div class="progressbox"><div id="lists"></div><aside><b>一条视频怎样结案</b><ol>
+   <li><em>01</em><div>逐题设计<p>专用脚本处理水、布料、骨骼与光学。其他题由本地导演写出物体、材质和运动轨迹，试帧后交给 Blender Cycles。</p></div></li>
+   <li><em>02</em><div>独立审片<p>审片端仅接收提示、匿名视频及校验信息。Qwen2.5-VL 看 16 帧，运动程序另查 95 对相邻帧，可能漏看短暂问题。</p></div></li>
+   <li><em>03</em><div>通过或留档<p>通过就停止。第十次修改仍被退回，保留影片和具体理由。渲染故障另计。审片意见不含测试分数。</p></div></li>
+  </ol></aside></div>
+  <p class="caption" id="runtime"></p>
+</section>
+<section id="revision">
+ <div class="heading"><div><small>03　 /　 EDIT HISTORY</small><h2>多改一次，有用吗？</h2></div><p>选中轮次查看实际修改。只有上次被退回的题会继续修改，后续每轮看到的题都可能更难。</p></div>
+ <div class="sheet"><div class="tabs" id="edits"></div><div id="round"></div></div>
+ <p class="caption">CLIP 余弦衡量画面和文本的相关性，不能直接评价真实感。相邻差只用实际被改、前后均已测的同一道题。固定轮数允许沿用早已通过的版本，仍在等待的题留空。</p>
+</section>
+<section id="results">
+ <div class="heading"><div><small>04　 /　 MATCHED SAMPLES</small><h2>放到同一批题上</h2></div><p>先选样本，再读指标。同题子集很小，开发题、出片顺序、审片存活都会影响结果，不能推断全量名次。</p></div>
+ <div class="sheet"><div class="tabs" id="panels"></div><div class="result"><div><h3 id="metric"></h3><p id="note"></p></div><div id="bars"></div></div></div>
+ <details><summary>论文原表与公开逐题记录有何区别？</summary><p>图中公开模型值来自已发布的逐题输出，按相同题号或文本重新求交。没有为它们重新生成视频。VideoPhy 的两项概率先取平均再乘 100。VideoPhy‑2 的联合通过率要求语义与物理均达到 4/5。07 取每题最近已评分的版本，包含未结案题。PhyGenBench 的迁移诊断不作为该套官方成绩。</p>
+ <p>论文里的原始样本、采样次数和测度可能不同。<a href="https://arxiv.org/abs/2503.06800">VideoPhy‑2 论文</a>、<a href="https://huggingface.co/datasets/videophysics/videophy2_test">公开逐题数据</a>和<a href="https://github.com/CHENGY12/agent-video-lab/blob/study-07-data/paper.csv">论文原表摘录</a>保留各自口径。研究报告另列上一轮全量对照。</p></details>
+</section>
+<footer><small>STUDY 07　 /　 OPEN MATERIALS</small><h2>沿着记录复核</h2>
+<div class="links"><a id="paper" href="https://github.com/CHENGY12/agent-video-lab/blob/study-07-data/report.pdf">报告 PDF ↗</a><a id="source" href="https://github.com/CHENGY12/agent-video-lab/raw/study-07-data/overleaf.zip">Overleaf 源包 ↓</a><a id="import" href="https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2FCHENGY12%2Fagent-video-lab%2Fstudy-07-data%2Foverleaf.zip">导入 Overleaf ↗</a><a href="https://github.com/CHENGY12/agent-video-lab/tree/study-07-data">数据与核验文件 ↗</a><a href="https://github.com/CHENGY12/agent-video-lab/releases/tag/study-07">原片与制作记录 ↗</a><a href="../inspection/">上一轮全量结果 ↗</a></div>
+<p>工作流参考 <a href="https://github.com/ruibin666/Ahuangs-skills">Ahuangs-skills</a>、<a href="https://github.com/DLR-RM/BlenderProc">BlenderProc</a>、<a href="https://github.com/princeton-vl/infinigen">Infinigen</a> 和 <a href="https://github.com/google-research/kubric">Kubric</a>。场景与动画由代码驱动，生成阶段未混入扩散视频。</p>
+</footer></main>
+<script src="screen.js"></script><script src="fallback.js"></script><script src="view.js"></script></body></html>

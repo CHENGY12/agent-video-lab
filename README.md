@@ -1,5 +1,11 @@
 # Agent Video Lab
 
+## Study 07 · Per-prompt production in progress
+
+[Screening room](https://chengy12.github.io/agent-video-lab/production/) · [Progress report](https://github.com/CHENGY12/agent-video-lab/blob/study-07-data/report.pdf) · [Data and Overleaf source](https://github.com/CHENGY12/agent-video-lab/tree/study-07-data) · [Selected original movies](https://github.com/CHENGY12/agent-video-lab/releases/tag/study-07)
+
+4,550 briefs were registered for fresh four-second 720p renders. Each returned submission is eligible for up to ten edits. The independent visual editor sees the current movie and brief without downstream scores or review history. The dashboard separates produced, reviewed, accepted and unresolved cases. Early paired results include development work and unfinished cases. The six fixed examples are illustrative. See the timestamped data branch for partial coverage, comparisons with the earlier pipelines, and separately labelled public model records.
+
 ## Can an independent reviewer fix a video in ten revisions?
 
 [Study 06 screening room](https://chengy12.github.io/agent-video-lab/inspection/) · [Report](inspection/report.pdf) · [Overleaf source](inspection/overleaf.zip) · [All submissions](https://github.com/CHENGY12/agent-video-lab/releases/tag/study-06) · [Scores and replay](https://github.com/CHENGY12/agent-video-lab/releases/download/study-06/scores.zip)
