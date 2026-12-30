@@ -1,0 +1,13 @@
+panel,n,model,metric,mean
+all,4550,Study 05 selected A,CLIP cosine,0.2766867318716678
+all,4550,Study 06 draft,CLIP cosine,0.2585166966800506
+all,4550,Study 06 terminal,CLIP cosine,0.25963774378155613
+original,4066,Study 05 selected A,CLIP cosine,0.27575416624384796
+original,4066,Study 06 draft,CLIP cosine,0.2562016667243857
+original,4066,Study 06 terminal,CLIP cosine,0.2578417624356532
+adapted,79,Study 05 selected A,CLIP cosine,0.2680656438386893
+adapted,79,Study 06 draft,CLIP cosine,0.24268722024899494
+adapted,79,Study 06 terminal,CLIP cosine,0.24752594417409052
+custom,405,Study 05 selected A,CLIP cosine,0.2877308745811015
+custom,405,Study 06 draft,CLIP cosine,0.2848461792424873
+custom,405,Study 06 terminal,CLIP cosine,0.28003105815546014
