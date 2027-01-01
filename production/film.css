@@ -5,3 +5,12 @@
 
 .proof{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:1fr 3fr;gap:23px;align-items:center}.proof p{font-size:14px;margin-top:5px}.proof b{font-size:17px}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.strip a{display:block;min-width:0;position:relative;border-radius:10px;overflow:hidden;border:1px solid transparent;background:#162321}.strip a:hover{border-color:var(--mint)}.strip img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}.strip span{display:block;font:12px/1.5 var(--mono);padding:7px 10px;color:var(--mint)}.strip a:first-child span{color:var(--gold)}.strip a:first-child{background:#28231a}
 @media(max-width:980px){.proof{grid-template-columns:1fr;gap:14px}}@media(max-width:600px){.strip{grid-template-columns:1fr 1fr}}.bar span{overflow-wrap:anywhere}
+#physics{margin-top:36px;scroll-margin-top:95px}#physics h3{margin:6px 0 19px;font-size:clamp(24px,3vw,36px)}
+#physcards{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-variant-numeric:tabular-nums}
+#physcards article{background:var(--panel);padding:clamp(16px,2vw,26px);border:1px solid var(--line);border-radius:15px;--accent:var(--mint);font-size:14px;line-height:1.7}
+#physcards article+article{--accent:var(--gold)}#physcards article>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#physcards div b{font-size:20px}#physcards span,#physcards article>b,#physics a{color:var(--accent,var(--mint))}
+#physcards p{font-size:14px;line-height:1.5;margin:7px 0 0}#physcards p+p{margin-top:19px}
+#physcards progress{appearance:none;width:100%;display:block;height:6px;border:none;margin:12px 0;border-radius:9px;overflow:hidden;background:var(--line);accent-color:var(--accent)}
+#physcards progress::-webkit-progress-bar{background:var(--line)}#physcards progress::-webkit-progress-value{background:var(--accent)}#physcards progress::-moz-progress-bar{background:var(--accent)}
+@media(max-width:850px){#physcards{grid-template-columns:1fr}#physcards article,#physcards p{font-size:13px}#physcards div b{font-size:18px}}

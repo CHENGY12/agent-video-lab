@@ -115,6 +115,22 @@ function comparison(i){
   return row
  }))
 }
+function showPhysics(s,parts){
+ $('physics').hidden=!parts
+ if(!parts)return
+ $('physcards').replaceChildren(...['mat','phy'].map(key=>{
+  const x=s.suites.find(item=>item.suite===key), a=parts[key]
+  const box=document.createElement('article')
+  const score=key==='mat'
+   ?'语义 '+format(a.semantic,3)+' · 物理 '+format(a.physical,3)+'（置信度 × 100）'
+   :'单帧 '+format(a.single,3)+' · 多帧 '+format(a.multi,3)+'（各满分 3）'
+  box.innerHTML='<div><b>'+labels[key]+'</b><span>已结案 '+format(x.closed)+' / '+format(x.total)+'</span></div>'+
+    '<progress aria-label="'+labels[key]+' 结案进度" value="'+Number(x.closed)+'" max="'+Number(x.total)+'"></progress>'+
+    '<p>通过 '+format(x.passed)+'　十改未过 '+format(x.unresolved)+'　待结案 '+format(x.total-x.closed)+'</p>'+
+    '<p>'+ (key==='mat'?'VideoCon-Physics':'PhyGenEval 两个分项')+' · 已评 '+format(a.n)+' 条</p><b>'+score+'</b>'
+  return box
+ }))
+}
 function paint(payload,isRemote=false){
  if(payload?.version!==1||payload.status.total!==4550||payload.review.length!==11)return
  data=payload
@@ -124,6 +140,7 @@ function paint(payload,isRemote=false){
  $('numbers').innerHTML=[[s.first_cuts,'已出首稿 / 4,550'],[s.reviewed,'审片次数'],[s.passed,'通过题数'],[s.unresolved,'十改仍退回'],[s.pending,'待结案题数']].map(v=>'<div><b>'+format(v[0])+'</b><span>'+v[1]+'</span></div>').join('')
  $('lists').innerHTML='<div class="line head"><span>测试集</span><span>总题数</span><span>已出首稿</span><span>已结案</span></div>'+s.suites.map(x=>'<div class="line"><span>'+labels[x.suite]+'</span><span>'+format(x.total)+'</span><span>'+format(x.first_cuts)+'</span><span>'+format(x.closed)+'</span></div>').join('')
  $('runtime').textContent='快照时，'+format(s.routed)+' 题已有可用场景方案，'+format(s.rendering)+' 题正在渲染，'+format(s.queue_errors)+' 题有待排查的技术错误。已结案等于通过加十改后仍未通过。'
+ showPhysics(s,data.native)
  revision(round);comparison(panel)
 }
 round=Math.max(0,...fallback.review.filter(x=>+x.reviewed>0).map(x=>+x.edit))
