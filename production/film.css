@@ -14,3 +14,16 @@
 #physcards progress{appearance:none;width:100%;display:block;height:6px;border:none;margin:12px 0;border-radius:9px;overflow:hidden;background:var(--line);accent-color:var(--accent)}
 #physcards progress::-webkit-progress-bar{background:var(--line)}#physcards progress::-webkit-progress-value{background:var(--accent)}#physcards progress::-moz-progress-bar{background:var(--accent)}
 @media(max-width:850px){#physcards{grid-template-columns:1fr}#physcards article,#physcards p{font-size:13px}#physcards div b{font-size:18px}}
+#benchmodes button:last-child{margin-left:auto}#benchgrid{margin-top:16px;font-variant-numeric:tabular-nums}
+.bmline{display:grid;grid-template-columns:minmax(180px,1.55fr) minmax(88px,.77fr) repeat(4,minmax(64px,.58fr)) minmax(152px,1.24fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding:15px 0;text-align:right;font-size:15px}
+.bmline:first-child{border:0}.bmline>*:first-child,.bmref,.bmhead>*:last-child{text-align:left}
+.bmline strong,.bmline span{display:block}.bmline strong{font-size:16px;letter-spacing:-.02em}
+.bmline>div:first-child span,.bmref,.bmhead,.bmscope,.bmvalue:before{font-size:13px;line-height:1.55}
+.bmref,.bmhead,.bmscope,.bmvalue:before{color:var(--muted)}.bmvalue:nth-child(5){font-weight:700}.bmref,.bmhead>*:last-child{padding-left:8px}
+.bmup{color:var(--mint)}.bmdown{color:#ff9e87}
+@media(max-width:1000px){
+ .bmline{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;padding:19px 0}
+ .bmline>div:first-child{grid-column:span 3}.bmvalue{text-align:left}.bmvalue:before{display:block;content:attr(data-label)}.bmcount{font-size:13px}
+ .bmhead{display:none}.bmref{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px 16px;padding:0}.bmref:before{content:'公开模型'}
+}
+@media(max-width:520px){#benchmodes button:last-child{margin-left:0}.bmline{font-size:14px}.bmcount{line-height:1.4}.bmline>div:first-child{grid-column:span 2}.bmcount{grid-column:span 2}}

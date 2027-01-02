@@ -131,6 +131,58 @@ function showPhysics(s,parts){
   return box
  }))
 }
+let benchMode=0,benchExpanded=false
+function showBenchmarks(mode){
+ const rows=data.comparison
+ $('benchmarks').hidden=!rows?.length
+ if(!rows?.length)return
+ benchMode=mode
+ tabs('benchmodes',['最新已测','仅终稿'],mode,showBenchmarks)
+ const more=document.createElement('button')
+ more.type='button'
+ more.textContent=benchExpanded?'只看主指标':'显示全部分项'
+ more.setAttribute('aria-expanded',String(benchExpanded))
+ more.onclick=()=>{benchExpanded=!benchExpanded;showBenchmarks(benchMode);$('benchmodes').lastChild.focus({preventScroll:true})}
+ $('benchmodes').append(more)
+ $('benchhint').textContent=mode?'通过和十改未过的影片都计入终稿。尚未评分的终稿留空。样本较少时请谨慎解读。':'每题每项只计最新有分的一版，可能仍在修改。切换后的样本会变化，分差无法衡量修改收益。'
+ const primary=new Set(['mat_avg','mshare_avg','native_single','native_multi','vshare_joint','tc_main','tc_success','r1','r5','VQA_A','VQA_T','warping_error','count_visible','count','judge','spatial','motion','numeracy'])
+ const refs=['CogVideoX-5B','Wan2.1-T2V-14B','Kling release','Gen2','Pika_v1','VideoCrafter2','HunyuanVideo-13B','Cosmos-Diffusion-7B','Modelscope','Floor33','CogVideoX-2B','LaVIE']
+ const label={'Wan2.1-T2V-14B':'Wan2.1-14B','Kling release':'Kling','Pika_v1':'Pika v1'}
+ const box=$('benchgrid')
+ box.replaceChildren()
+ const add=(parent,tag,text,cls='')=>{
+  const node=document.createElement(tag)
+  node.className=cls
+  node.textContent=text
+  parent.append(node)
+  return node
+ }
+ const head=add(box,'div','','bmline bmhead')
+ const names=['题集与指标','已测 / 可比','第 05 轮','第 06 轮','第 07 轮','相对 06','公开模型参考']
+ names.forEach(name=>add(head,'span',name))
+ for(const r of rows){
+  if(r.mode!==(mode?'terminal':'latest')||(!benchExpanded&&!primary.has(r.code)))continue
+  const line=add(box,'div','','bmline')
+  line.dataset.code=r.code
+  const desc=add(line,'div','')
+  add(desc,'strong',r.bench)
+  add(desc,'span',r.metric+' '+r.unit+(r.goal==='down'?' ↓':' ↑'))
+  add(desc,'span',r.scope,'bmscope')
+  const n=add(line,'div',format(r.n)+' / '+format(r.limit),'bmcount')
+  add(n,'span',r.kind==='paper'?'第七轮已测':'终稿 '+format(r.terminal),'bmscope')
+  const f=k=>format(r[k],Number(r.places),k==='delta06')
+  ;['study05','study06','study07','delta06'].forEach((k,i)=>{
+   const better=(r.goal==='down'?-1:1)*Number(r[k])
+   let c=k==='delta06'&&better!==0?(better>0?' bmup':' bmdown'):''
+   const cell=add(line,'div',f(k),'bmvalue'+c)
+   cell.dataset.label=names[i+2]
+  })
+  const ref=add(line,'div','','bmref')
+  const active=refs.filter(k=>r[k]!==''&&r[k]!=null)
+  if(!active.length)ref.textContent='—'
+  for(const k of active.slice(0,benchExpanded?undefined:2))add(ref,'span',(label[k]||k)+' '+f(k))
+ }
+}
 function paint(payload,isRemote=false){
  if(payload?.version!==1||payload.status.total!==4550||payload.review.length!==11)return
  data=payload
@@ -141,6 +193,7 @@ function paint(payload,isRemote=false){
  $('lists').innerHTML='<div class="line head"><span>测试集</span><span>总题数</span><span>已出首稿</span><span>已结案</span></div>'+s.suites.map(x=>'<div class="line"><span>'+labels[x.suite]+'</span><span>'+format(x.total)+'</span><span>'+format(x.first_cuts)+'</span><span>'+format(x.closed)+'</span></div>').join('')
  $('runtime').textContent='快照时，'+format(s.routed)+' 题已有可用场景方案，'+format(s.rendering)+' 题正在渲染，'+format(s.queue_errors)+' 题有待排查的技术错误。已结案等于通过加十改后仍未通过。'
  showPhysics(s,data.native)
+ showBenchmarks(benchMode)
  revision(round);comparison(panel)
 }
 round=Math.max(0,...fallback.review.filter(x=>+x.reviewed>0).map(x=>+x.edit))

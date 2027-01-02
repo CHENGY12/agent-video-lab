@@ -6,7 +6,7 @@
 <link rel="icon" href="../assets/mark.svg"><link href="film.css" rel="stylesheet">
 </head>
 <body>
-<header><a href="../" class="logo"><i></i> AGENT VIDEO LAB</a><nav><a href="#screen">放映</a><a href="#queue">进度</a><a href="./rounds/index.html">逐轮盲选</a><a href="#revision">修改</a><a href="#results">对照</a></nav><a class="outline" id="pdf" href="https://github.com/CHENGY12/agent-video-lab/blob/study-07-data/report.pdf">进度报告 ↗</a></header>
+<header><a href="../" class="logo"><i></i> AGENT VIDEO LAB</a><nav><a href="#screen">放映</a><a href="#queue">进度</a><a href="./rounds/index.html">逐轮盲选</a><a href="#revision">修改</a><a href="#benchmarks">对照</a></nav><a class="outline" id="pdf" href="https://github.com/CHENGY12/agent-video-lab/blob/study-07-data/report.pdf">进度报告 ↗</a></header>
 <main>
 <section class="hero" aria-labelledby="title">
   <img src="lead.jpg" alt="V0173 蒲公英的种子随风散开，新版第 52 帧附近">
@@ -51,8 +51,23 @@
  <div class="sheet"><div class="tabs" id="edits"></div><div id="round"></div></div>
  <p class="caption">CLIP 余弦衡量画面和文本的相关性，不能直接评价真实感。相邻差只用实际被改、前后均已测的同一道题。固定轮数允许沿用早已通过的版本，仍在等待的题留空。</p>
 </section>
+<section id="benchmarks" hidden>
+ <div class="heading"><div><small>04　 /　 BENCHMARKS</small><h2>各题集的主要指标</h2></div>
+ <p>每行都按相同题号比较。第六轮使用终稿，第七轮可切换版本范围。切换后，之前各轮和公开模型也会按新样本重算。</p></div>
+ <div class="sheet">
+  <div class="tabs" id="benchmodes" aria-label="第七轮统计范围"></div>
+  <p id="benchhint" class="caption"></p>
+  <div id="benchgrid" aria-live="polite"></div>
+ </div>
+ <p class="caption">↑ 越高越好，↓ 越低越好。百分比的变化按百分点计。检索、TC、视觉计数和六帧符合度采用本地诊断。PhyGenEval 暂缺自然度和总分。<a href="https://github.com/CHENGY12/agent-video-lab/blob/study-07-data/benchmark-comparison.csv">下载完整对比表 ↗</a></p>
+ <details><summary>哪些数字不能直接排名？</summary>
+  <p>当前版本的完成顺序受题目难度、调度和退回次数影响。两个版本范围的分差无法代表修改收益。公开模型沿用公开逐题评分或公开影片重测，生成提示和预算可能不同。第五轮采用选片 A，PhyGenEval 和 EvalCrafter 采用 CG R3。</p>
+  <p>T2V-CompBench 的空间关系、运动绑定和数量三项引用<a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/727855c31df8821fd18d41c23daebf10-Paper-Conference.pdf#page=6">论文汇总</a>，仅供参考。第六轮每项 200 题，第七轮每项满 200 题且通过核验后才列分。六帧符合度只衡量提示匹配。</p>
+  <p><a href="../data/vbench.json">VBench 独立会话</a>在 918 题上按可用记录得出质量 87.22、语义 60.70、加权 81.91。45 条颜色记录缺测。该实验按不同随机种子生成，单独解读。</p>
+ </details>
+</section>
 <section id="results">
- <div class="heading"><div><small>04　 /　 MATCHED SAMPLES</small><h2>放到同一批题上</h2></div><p>先选样本，再读指标。同题子集很小，开发题、出片顺序、审片存活都会影响结果，不能推断全量名次。</p></div>
+ <div class="heading"><div><small>05　 /　 MATCHED SAMPLES</small><h2>放到同一批题上</h2></div><p>以下比较按每题最新已测版本汇总。开发题、出片顺序和提前通过都会影响结果，不能据此推断全量名次。</p></div>
  <div class="sheet"><div class="tabs" id="panels"></div><div class="result"><div><h3 id="metric"></h3><p id="note"></p></div><div id="bars"></div></div></div>
  <details><summary>论文原表与公开逐题记录有何区别？</summary><p>图中公开模型值来自已发布的逐题输出，按相同题号或文本重新求交。没有为它们重新生成视频。VideoPhy 的两项概率先取平均再乘 100。VideoPhy‑2 的联合通过率要求语义与物理均达到 4/5。07 取每题最近已评分的版本，包含未结案题。PhyGenBench 的迁移诊断不作为该套官方成绩。</p>
  <p>论文里的原始样本、采样次数和测度可能不同。<a href="https://arxiv.org/abs/2503.06800">VideoPhy‑2 论文</a>、<a href="https://huggingface.co/datasets/videophysics/videophy2_test">公开逐题数据</a>和<a href="https://github.com/CHENGY12/agent-video-lab/blob/study-07-data/paper.csv">论文原表摘录</a>保留各自口径。研究报告另列上一轮全量对照。</p></details>
